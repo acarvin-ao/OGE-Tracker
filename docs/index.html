@@ -32,6 +32,7 @@ a { color: var(--buy); }
 
 header.top { padding: 40px 0 24px; }
 h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; max-width: 18ch; }
+.updated { margin: -4px 0 14px; font-size: 0.95rem; font-weight: 600; color: var(--ink); }
 .lede { color: var(--muted); max-width: 70ch; margin: 0; }
 .lede strong { color: var(--ink); font-weight: 600; }
 
@@ -162,6 +163,7 @@ footer { padding: 30px 0 60px; border-top: 1px solid var(--rule); margin-top: 40
 
 <header class="top wrap">
   <h1>Who’s trading the same companies</h1>
+  <p class="updated" id="updated"></p>
   <p class="lede" id="lede">Loading disclosure data…</p>
 </header>
 
@@ -218,6 +220,9 @@ footer { padding: 30px 0 60px; border-top: 1px solid var(--rule); margin-top: 40
       <h2>Latest reports</h2>
       <p class="sub">Most recently posted by OGE.</p>
       <div class="panel"><ul class="filings" id="filings"></ul></div>
+      <h2 style="margin-top: 26px">Available only by request</h2>
+      <p class="sub">Every tracked official with reports OGE doesn’t post online. OGE releases these on request, using Form 201 (the Request link).</p>
+      <div class="panel"><ul class="filings" id="requests"></ul></div>
     </div>
   </section>
 
@@ -233,7 +238,6 @@ footer { padding: 30px 0 60px; border-top: 1px solid var(--rule); margin-top: 40
 
 <footer class="wrap">
   <p class="note">Source: periodic transaction reports (OGE Form 278-T) posted by the U.S. Office of Government Ethics, parsed automatically. Officials report amounts as ranges, not exact figures, and report trades up to 45 days after they happen. Scanned reports are read by OCR and can contain errors; rows marked “check” deserve a look at the original filing, which every row links to. A trade appearing near a federal action is a pattern worth examining, not evidence of wrongdoing.</p>
-  <p class="note" id="generated"></p>
 </footer>
 
 <dialog class="drawer" id="drawer" aria-labelledby="d-title">
@@ -307,7 +311,8 @@ async function load() {
     if (ev.ok) EVENTS = ((await ev.json()).events || []).filter((e) => e.date);
   } catch { /* events are optional */ }
   PEOPLE = DATA.people.filter((p) => DATA.transactions.some((t) => t.person === p.name));
-  $("generated").textContent = `Data updated ${new Date(DATA.generated).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}.`;
+  $("updated").textContent = `Most recent update: ${formatUpdated(DATA.generated)}`;
+  renderRequests();
   DATA.transactions.forEach((t) => { t.sector = t.sector || "Unclassified"; });
   const sectorNames = [...new Set(DATA.transactions.map((t) => t.sector))].sort();
   $("f-sector").innerHTML += sectorNames.map((n) => `<option>${esc(n)}</option>`).join("");
@@ -323,6 +328,29 @@ async function load() {
   $("d-close").onclick = () => $("drawer").close();
   $("drawer").addEventListener("click", (e) => { if (e.target === $("drawer")) $("drawer").close(); });
   render();
+}
+
+// "9:30pm ET, November 30, 2026", in US Eastern time. Older data files
+// stored the time without a time zone; those were written in UTC.
+function formatUpdated(stamp) {
+  const when = new Date(/[zZ]|[+-]\d\d:\d\d$/.test(stamp) ? stamp : stamp + "Z");
+  if (isNaN(when)) return "unknown";
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", hour: "numeric", minute: "2-digit", hour12: true,
+    month: "long", day: "numeric", year: "numeric" }).formatToParts(when).map((p) => [p.type, p.value]));
+  return `${parts.hour}:${parts.minute}${parts.dayPeriod.toLowerCase()} ET, ${parts.month} ${parts.day}, ${parts.year}`;
+}
+
+function renderRequests() {
+  const people = DATA.people.map((p) => {
+    const all = DATA.filings.filter((f) => f.person === p.name);
+    const req = all.filter((f) => f.needs_request).sort((a, b) => b.posted.localeCompare(a.posted));
+    return { p, all, req };
+  }).filter((x) => x.req.length);
+  $("requests").innerHTML = people.length ? people.map(({ p, all, req }) => `<li><strong>${esc(p.name)}</strong>, ${esc(p.role)}<br>
+      <span class="when">${req.length === all.length ? `All ${all.length} report${all.length === 1 ? "" : "s"}` : `${req.length} of ${all.length} reports`} by request</span>
+      <ul class="evlist" style="margin-top:4px">${req.map((f) => `<li class="when">${fmtDate(f.posted)}: ${esc(f.doc_type)}${f.url ? ` · <a href="${esc(f.url)}" target="_blank" rel="noopener">Request</a>` : ""}</li>`).join("")}</ul></li>`).join("")
+    : `<li>None. Every report on file for the tracked officials is posted online.</li>`;
 }
 
 function fillPersonOptions() {
