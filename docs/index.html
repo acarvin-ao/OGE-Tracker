@@ -32,6 +32,11 @@ a { color: var(--buy); }
 
 header.top { padding: 40px 0 24px; }
 h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; max-width: 18ch; }
+.request-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.request-grid > li { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-l); padding: 12px 14px; font-size: 0.88rem; }
+.request-grid .evlist li { padding: 5px 0; font-size: 0.82rem; }
+.request-grid .evlist li:last-child { border-bottom: 0; }
+.request-grid .when { color: var(--muted); }
 .updated { margin: -4px 0 14px; font-size: 0.95rem; font-weight: 600; color: var(--ink); }
 .lede { color: var(--muted); max-width: 70ch; margin: 0; }
 .lede strong { color: var(--ink); font-weight: 600; }
@@ -220,9 +225,6 @@ footer { padding: 30px 0 60px; border-top: 1px solid var(--rule); margin-top: 40
       <h2>Latest reports</h2>
       <p class="sub">Most recently posted by OGE.</p>
       <div class="panel"><ul class="filings" id="filings"></ul></div>
-      <h2 style="margin-top: 26px">Available only by request</h2>
-      <p class="sub">Every tracked official with reports OGE doesn’t post online. OGE releases these on request, using Form 201 (the Request link).</p>
-      <div class="panel"><ul class="filings" id="requests"></ul></div>
     </div>
   </section>
 
@@ -233,6 +235,11 @@ footer { padding: 30px 0 60px; border-top: 1px solid var(--rule); margin-top: 40
       <div class="scroll" id="tx"></div>
       <div class="pager"><button class="btn" id="prev">Previous</button><span id="page-info"></span><button class="btn" id="next">Next</button></div>
     </div>
+  </section>
+  <section aria-labelledby="h-requests">
+    <h2 id="h-requests">Available only by request</h2>
+    <p class="sub">Every tracked official with reports OGE doesn’t post online. OGE releases these on request, using Form 201 (the Request link).</p>
+    <ul class="request-grid" id="requests"></ul>
   </section>
 </main>
 
