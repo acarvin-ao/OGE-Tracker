@@ -250,7 +250,7 @@ footer { padding: 30px 0 60px; border-top: 1px solid var(--rule); margin-top: 40
 <dialog class="drawer" id="drawer" aria-labelledby="d-title">
   <div class="drawer-head">
     <div><h3 id="d-title"></h3><div class="ticker" id="d-sub"></div></div>
-    <button class="btn" id="d-close">Close</button>
+    <div style="display:flex; gap:8px; flex-shrink:0"><button class="btn" id="d-copy" title="Copy a link that opens this view">Copy link</button><button class="btn" id="d-close">Close</button></div>
   </div>
   <div class="drawer-body" id="d-body"></div>
 </dialog>
@@ -333,8 +333,20 @@ async function load() {
   $("prev").onclick = () => { page--; renderTable(); };
   $("next").onclick = () => { page++; renderTable(); };
   $("d-close").onclick = () => $("drawer").close();
+  $("d-copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); $("d-copy").textContent = "Copied"; }
+    catch { window.prompt("Copy this link:", location.href); }
+    setTimeout(() => { $("d-copy").textContent = "Copy link"; }, 1500);
+  };
+  // Closing the panel drops its link from the address bar.
+  $("drawer").addEventListener("close", () => {
+    if (location.hash) history.pushState(null, "", location.pathname + location.search);
+    document.title = BASE_TITLE;
+  });
+  window.addEventListener("popstate", route);
   $("drawer").addEventListener("click", (e) => { if (e.target === $("drawer")) $("drawer").close(); });
   render();
+  route();
 }
 
 // "9:30pm ET, November 30, 2026", in US Eastern time. Older data files
@@ -590,7 +602,56 @@ function monthsChart(rows) {
   return `<div class="months"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Trades per month">${bars}</svg></div>`;
 }
 
+// ---- Permalinks --------------------------------------------------------
+// Each panel has its own address, e.g. #company/NVDA, #official/pete-hegseth,
+// #sector/oil-gas or #sector/oil-gas/pete-hegseth. Links open with the
+// page's default filters.
+const BASE_TITLE = document.title;
+const slug = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+let routing = false;
+
+function setRoute(path, title) {
+  document.title = `${title} · ${BASE_TITLE}`;
+  if (routing) return;            // opened from a link: the address is already right
+  const target = "#" + path;
+  if (location.hash !== target) history.pushState(null, "", target);
+}
+
+function route() {
+  const [kind, a, b] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (!kind) { if ($("drawer").open) $("drawer").close(); return; }
+  routing = true;
+  try {
+    const everything = DATA.transactions;
+    if (kind === "company" && a) {
+      const match = (rows) => groupByCompany(rows).find((g) => (g.ticker && g.ticker.toLowerCase() === a.toLowerCase()) || slug(g.company) === a);
+      const g = match(FILTERED) || match(everything);
+      g ? openCompany(g) : notFound(`No company matching “${a}” in the data.`);
+    } else if (kind === "official" && a) {
+      const p = DATA.people.find((x) => slug(x.name) === a);
+      p ? openPerson(p.name) : notFound(`No tracked official matching “${a}”.`);
+    } else if (kind === "sector" && a) {
+      const sector = [...new Set(everything.map((t) => t.sector))].find((x) => slug(x) === a);
+      const p = b ? DATA.people.find((x) => slug(x.name) === b) : null;
+      sector ? openSector(sector, p ? p.name : undefined) : notFound(`No sector matching “${a}”.`);
+    } else {
+      notFound("That link doesn’t point to anything on this page.");
+    }
+  } finally {
+    routing = false;
+  }
+}
+
+function notFound(message) {
+  document.title = BASE_TITLE;
+  $("d-title").textContent = "Not found";
+  $("d-sub").textContent = "";
+  $("d-body").innerHTML = `<p class="note">${esc(message)} The data may have changed since the link was made.</p>`;
+  if (!$("drawer").open) $("drawer").showModal();
+}
+
 function openPerson(name) {
+  setRoute(`official/${slug(name)}`, name);
   const p = personOf(name);
   const scope = applyFilters({ ignoreAgency: true, ignorePerson: true });
   const rows = scope.filter((t) => t.person === name);
@@ -676,6 +737,7 @@ function renderSectors() {
 }
 
 function openSector(sector, onlyPerson) {
+  setRoute(`sector/${slug(sector)}${onlyPerson ? "/" + slug(onlyPerson) : ""}`, onlyPerson ? `${onlyPerson}: ${sector}` : sector);
   const rows = FILTERED.filter((t) => t.sector === sector && (!onlyPerson || t.person === onlyPerson));
   const people = new Map();
   rows.forEach((t) => { const c = people.get(t.person) || { buy: 0, sell: 0, other: 0 }; c[t.type === "buy" ? "buy" : t.type === "sell" ? "sell" : "other"]++; people.set(t.person, c); });
@@ -702,6 +764,7 @@ function openSector(sector, onlyPerson) {
 }
 
 function openCompany(g) {
+  setRoute(`company/${g.ticker || slug(g.company)}`, g.company);
   const events = eventsFor(g.key, g.company).sort((a, b) => a.date.localeCompare(b.date));
   const rows = g.rows.filter((t) => t.date).sort((a, b) => a.date.localeCompare(b.date));
   $("d-title").textContent = g.company;
