@@ -35,6 +35,7 @@ Usage:  python cantor_watch.py [--skip-holdings] [--skip-deals] [--max-docs N]
 
 import argparse
 import csv
+import traceback
 import html
 import json
 import os
@@ -162,8 +163,12 @@ def sec_get(url, as_json=False, tries=4):
                 log(f"  ! SEC returned {e.code} for {url}; waiting {pause}s")
                 time.sleep(pause)
                 continue
-            raise
-        except (urllib.error.URLError, TimeoutError) as e:
+            log(f"  ! SEC returned {e.code} for {url}")
+            return None
+        except ValueError as e:   # a page that should have been JSON wasn't
+            log(f"  ! unreadable response from {url}: {e}")
+            return None
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             log(f"  ! {e} for {url}; retrying")
             time.sleep(2 ** attempt * 2)
     log(f"  ! gave up on {url}")
@@ -267,7 +272,10 @@ def parse_13f(cik, accession):
         if n.lower() == "primary_doc.xml" or n.lower().startswith("primary"):
             text = sec_get(base + n)
             if text:
-                cover = ET.fromstring(text.encode())
+                try:
+                    cover = ET.fromstring(text.encode())
+                except ET.ParseError as e:
+                    log(f"  ! couldn't parse {n} in {accession}: {e}")
     if cover is not None:
         amend_type = child_text(cover, "amendmentType")
         for el in cover.iter():
@@ -689,14 +697,22 @@ def main():
     args = ap.parse_args()
 
     UA = os.environ.get("SEC_USER_AGENT", "").strip()
-    if not UA or "@" not in UA:
-        log("! Set the repository variable SEC_USER_AGENT to \"Your Name you@example.com\". The SEC blocks requests without one.")
+    if not UA:
+        log("! SEC_USER_AGENT is empty. In the repo, go to Settings > Secrets and variables > Actions > Variables")
+        log("  and make sure SEC_USER_AGENT exists, set to \"Your Name you@example.com\". The SEC blocks requests without one.")
         return 1
+    if "@" not in UA:
+        log("! SEC_USER_AGENT has no email address; the SEC may block requests. Use \"Your Name you@example.com\".")
+    log(f"Using SEC_USER_AGENT \"{UA}\"")
     CACHE.mkdir(parents=True, exist_ok=True)
 
     old = read_json(OUT, {})
     watch = load_watchlist()
-    sec_list = load_sec_tickers()
+    try:
+        sec_list = load_sec_tickers()
+    except Exception:
+        log("! couldn't load the SEC company list:\n" + traceback.format_exc())
+        sec_list = []
     out = {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "filers": [{"cik": f["cik"], "name": f["name"], "short": f.get("short", f["name"]), "note": f["note"]} for f in FILERS],
            "watchlist": watch}
@@ -707,31 +723,43 @@ def main():
         log(f"! filer check failed: {e}")
         out["filers_on_edgar"] = old.get("filers_on_edgar", [])
 
-    if args.skip_holdings:
-        for k in ("reports", "positions", "complete_tickers"):
-            out[k] = old.get(k, [])
-    else:
-        reports, rows = collect_holdings()
-        cusips = map_cusips(rows, sec_list)
-        keep = {w["ticker"] for w in watch} | official_tickers()
-        out["reports"] = reports
-        out["positions"] = build_positions(rows, cusips, keep)
-        out["complete_tickers"] = sorted(keep)   # every quarter recorded for these, held or not
-        unmapped = sorted({(r["cusip"], r["issuer"]) for r in rows if r["cusip"] not in cusips and r["value"] > 5e6})
-        with (CACHE / "unmapped_cusips.csv").open("w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
-            w.writerow(["cusip", "issuer"])
-            w.writerows(unmapped)
-        log(f"Kept {len(out['positions']):,} positions; {len(unmapped)} CUSIPs over $5M have no ticker yet (oge_data/cantor/unmapped_cusips.csv)")
+    problems = []
+    for k in ("reports", "positions", "complete_tickers", "deals"):
+        out[k] = old.get(k, [])   # kept if a section below fails
 
-    if args.skip_deals:
-        out["deals"] = old.get("deals", [])
-    else:
-        out["deals"] = collect_deals(watch, sec_list, args.max_docs)
-        log(f"{len(out['deals'])} filings name Cantor in a deal role")
+    if not args.skip_holdings:
+        try:
+            reports, rows = collect_holdings()
+            cusips = map_cusips(rows, sec_list)
+            keep = {w["ticker"] for w in watch} | official_tickers()
+            out["reports"] = reports
+            out["positions"] = build_positions(rows, cusips, keep)
+            out["complete_tickers"] = sorted(keep)   # every quarter recorded for these, held or not
+            unmapped = sorted({(r["cusip"], r["issuer"]) for r in rows if r["cusip"] not in cusips and r["value"] > 5e6})
+            with (CACHE / "unmapped_cusips.csv").open("w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                w.writerow(["cusip", "issuer"])
+                w.writerows(unmapped)
+            log(f"Kept {len(out['positions']):,} positions; {len(unmapped)} CUSIPs over $5M have no ticker yet (oge_data/cantor/unmapped_cusips.csv)")
+        except Exception:
+            problems.append("holdings")
+            log("! The holdings step failed; keeping the previous holdings data. Details:")
+            log(traceback.format_exc())
+
+    if not args.skip_deals:
+        try:
+            out["deals"] = collect_deals(watch, sec_list, args.max_docs)
+            log(f"{len(out['deals'])} filings name Cantor in a deal role")
+        except Exception:
+            problems.append("deals")
+            log("! The deals step failed; keeping the previous deals data. Details:")
+            log(traceback.format_exc())
 
     write_json(OUT, out, compact=True)
     log(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size/1024:,.0f} KB)")
+    if problems:
+        log(f"! Finished with problems in: {', '.join(problems)}. Search this log for '!' lines.")
+        return 1
     return 0
 
 
