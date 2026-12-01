@@ -53,7 +53,20 @@ jobs:
           git add oge_data docs
           if git diff --cached --quiet; then
             echo "Nothing new to commit."
-          else
-            git commit -m "OGE filings update $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git push
+            exit 0
           fi
+          git commit -m "OGE filings update $(date -u +'%Y-%m-%d %H:%M UTC')"
+          # If something was pushed to main while this ran (for example, a file
+          # uploaded through the website), put this commit on top of it and retry.
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "Push rejected; fetching the newer commits and trying again ($attempt of 3)."
+            if ! git pull --rebase; then
+              git rebase --abort
+              echo "The newer commits changed the same files as this run. Run the workflow again."
+              exit 1
+            fi
+            sleep 5
+          done
+          echo "Couldn't push after 3 tries. Run the workflow again."
+          exit 1
