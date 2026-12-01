@@ -38,6 +38,12 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
         run: python parse_278t.py
+      - name: Check Cantor Fitzgerald filings
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }}
+        run: python cantor_watch.py
 
       - name: Check Cantor Fitzgerald filings
         continue-on-error: true
