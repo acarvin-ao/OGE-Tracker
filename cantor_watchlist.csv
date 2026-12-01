@@ -1,0 +1,47 @@
+ticker,category,name
+NVDA,Chips,Nvidia
+AMD,Chips,Advanced Micro Devices
+AVGO,Chips,Broadcom
+TSM,Chips,Taiwan Semiconductor
+INTC,Chips,Intel
+MU,Chips,Micron Technology
+QCOM,Chips,Qualcomm
+ARM,Chips,Arm Holdings
+MRVL,Chips,Marvell Technology
+ASML,Chips,ASML
+AMAT,Chips,Applied Materials
+LRCX,Chips,Lam Research
+KLAC,Chips,KLA
+SMCI,AI hardware and cloud,Super Micro Computer
+DELL,AI hardware and cloud,Dell Technologies
+ANET,AI hardware and cloud,Arista Networks
+ORCL,AI hardware and cloud,Oracle
+MSFT,AI hardware and cloud,Microsoft
+GOOGL,AI hardware and cloud,Alphabet
+META,AI hardware and cloud,Meta Platforms
+AMZN,AI hardware and cloud,Amazon
+PLTR,AI hardware and cloud,Palantir
+CRWV,AI hardware and cloud,CoreWeave
+NBIS,AI hardware and cloud,Nebius Group
+GRRR,AI hardware and cloud,Gorilla Technology
+APLD,Data centers and power,Applied Digital
+EQIX,Data centers and power,Equinix
+DLR,Data centers and power,Digital Realty
+VRT,Data centers and power,Vertiv
+CEG,Data centers and power,Constellation Energy
+VST,Data centers and power,Vistra
+TLN,Data centers and power,Talen Energy
+OKLO,Data centers and power,Oklo
+IREN,Crypto mining and AI hosting,IREN
+BTDR,Crypto mining and AI hosting,Bitdeer
+CORZ,Crypto mining and AI hosting,Core Scientific
+CIFR,Crypto mining and AI hosting,Cipher Mining
+WULF,Crypto mining and AI hosting,TeraWulf
+HUT,Crypto mining and AI hosting,Hut 8
+MARA,Crypto mining and AI hosting,MARA Holdings
+RIOT,Crypto mining and AI hosting,Riot Platforms
+CLSK,Crypto mining and AI hosting,CleanSpark
+GLXY,Crypto mining and AI hosting,Galaxy Digital
+HIVE,Crypto mining and AI hosting,HIVE Digital
+BITF,Crypto mining and AI hosting,Bitfarms
+MSTR,Crypto mining and AI hosting,Strategy (bitcoin treasury)
