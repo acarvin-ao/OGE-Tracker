@@ -170,6 +170,7 @@ footer { padding: 30px 0 60px; border-top: 1px solid var(--rule); margin-top: 40
   <h1>Who’s trading the same companies</h1>
   <p class="updated" id="updated"></p>
   <p class="lede" id="lede">Loading disclosure data…</p>
+  <p class="lede" style="margin-top:10px"><a href="cantor.html">Cantor Fitzgerald tracker: the Commerce Secretary’s former firm’s holdings and deals in Nvidia, AI and chip companies</a></p>
 </header>
 
 <div class="filters" role="region" aria-label="Filters">
@@ -266,6 +267,7 @@ const normOrg = (s) => String(s || "").toUpperCase().replace(/\(.*?\)/g, " ").re
   .split(/\s+/).filter((w) => w && !["INC", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "PLC", "LLC", "THE", "HOLDINGS", "GROUP", "CLASS", "CL", "A", "B", "COMMON", "STOCK"].includes(w)).join(" ");
 const keyOf = (t) => t.ticker || "~" + normOrg(t.company);
 
+let CANTOR = null;
 let DATA = null, EVENTS = [], PEOPLE = [], FILTERED = [], page = 0, DEPTS = [], MEASURE = "count";
 const NON_COMPANY = ["Funds", "Municipal & other bonds", "Unclassified"];
 const personOf = (name) => DATA.people.find((x) => x.name === name) || { name, role: "", agency: "" };
@@ -317,6 +319,10 @@ async function load() {
     const ev = await fetch("data/events.json", { cache: "no-cache" });
     if (ev.ok) EVENTS = ((await ev.json()).events || []).filter((e) => e.date);
   } catch { /* events are optional */ }
+  try {
+    const cf = await fetch("data/cantor.json", { cache: "no-cache" });
+    if (cf.ok) CANTOR = await cf.json();
+  } catch { /* the Cantor data is optional */ }
   PEOPLE = DATA.people.filter((p) => DATA.transactions.some((t) => t.person === p.name));
   $("updated").textContent = `Most recent update: ${formatUpdated(DATA.generated)}`;
   renderRequests();
@@ -794,8 +800,30 @@ function openCompany(g) {
     ? `<h4>Federal actions</h4><ul class="evlist">${events.map((e) => `<li><span class="cat">${esc(e.category || "action")}</span>${fmtDate(e.date)}: ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}${e.source ? ` <span class="ticker">${esc(e.source)}</span>` : ""}</li>`).join("")}</ul>`
     : `<h4>Federal actions</h4><p class="note">None recorded yet. Contracts, investigations and regulatory actions added to data/events.json will appear here and on the timeline above.</p>`;
   $("drawer").scrollTop = 0;
-  $("d-body").innerHTML = `${svg}<h4>Transactions</h4><div class="scroll"><table class="tx"><thead><tr><th>Traded</th><th>Official</th><th>Direction</th><th>Asset</th><th>Amount</th><th>Source</th></tr></thead><tbody>${txRows([...g.rows].sort((a, b) => (b.date || "").localeCompare(a.date || "")))}</tbody></table></div>${evHtml}`;
+  $("d-body").innerHTML = `${svg}<h4>Transactions</h4><div class="scroll"><table class="tx"><thead><tr><th>Traded</th><th>Official</th><th>Direction</th><th>Asset</th><th>Amount</th><th>Source</th></tr></thead><tbody>${txRows([...g.rows].sort((a, b) => (b.date || "").localeCompare(a.date || "")))}</tbody></table></div>${evHtml}${cantorHtml(g.ticker)}`;
   if (!$("drawer").open) $("drawer").showModal();
+}
+
+// Cantor Fitzgerald's reported holdings and deals for one ticker, from data/cantor.json.
+function cantorHtml(ticker) {
+  if (!CANTOR || !ticker) return "";
+  const pos = (CANTOR.positions || []).filter((p) => p.ticker === ticker);
+  const deals = (CANTOR.deals || []).filter((d) => d.ticker === ticker && d.role !== "Named in filing");
+  if (!pos.length && !deals.length) return "";
+  const parts = [];
+  if (pos.length) {
+    const latest = pos.map((p) => p.period).sort().pop();
+    const newest = (CANTOR.reports || []).map((r) => r.period).sort().pop();
+    const sum = (kind) => pos.filter((p) => p.period === latest && p.kind === kind).reduce((a, p) => ({ n: a.n + p.shares, v: a.v + p.value }), { n: 0, v: 0 });
+    const sh = sum("shares"), pu = sum("put"), ca = sum("call");
+    const opts = [pu.n ? `put options covering ${pu.n.toLocaleString()} shares` : "", ca.n ? `call options covering ${ca.n.toLocaleString()} shares` : ""].filter(Boolean).join(" and ");
+    parts.push(`${latest === newest ? "In its latest 13F report, for" : "Cantor’s most recent report of a position was for"} the quarter ending ${fmtDate(latest)}${latest === newest ? ", Cantor" : ", when it"} reported ${sh.n ? `holding ${sh.n.toLocaleString()} shares (${money(sh.v)})` : "no shares"}${opts ? `, plus ${opts}` : ""}.`);
+  }
+  if (deals.length) {
+    const d = deals[0];
+    parts.push(`${deals.length} filing${deals.length === 1 ? " names" : "s name"} Cantor in a deal for this company, most recently a ${esc(d.form)} on ${fmtDate(d.date)} (${esc(d.role.toLowerCase())}${d.size ? `, up to ${money(d.size)}` : ""}).`);
+  }
+  return `<h4>Cantor Fitzgerald</h4><p class="note">${parts.join(" ")} <a href="cantor.html#company/${encodeURIComponent(ticker)}">See Cantor’s full record for ${esc(ticker)}</a></p>`;
 }
 
 load();

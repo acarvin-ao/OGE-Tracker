@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantor Fitzgerald: holdings and deals in AI and chips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --ink: #16202e; --muted: #5b6675; --rule: #cfd5dd;
+  --buy: #1f5fad; --sell: #c4561d; --exch: #6b5ca5; --mark: #f5e05a; --mark-ink: #16202e;
+  --event: #2c7a4b; --put: #8f3f71; --call: #0f7d86; --held: #3d4a5c;
+  --radius-s: 4px; --radius-l: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11161d; --surface: #19212b; --ink: #e6eaf0; --muted: #98a3b1; --rule: #2d3743;
+    --buy: #79aef2; --sell: #f2925a; --exch: #b3a6f0; --mark: #6b5f17; --mark-ink: #fff6c2;
+    --event: #6fcf97; --put: #e08ac0; --call: #5fcfd6; --held: #b9c3d0;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 15px/1.5 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+a { color: var(--buy); }
+:focus-visible { outline: 3px solid var(--buy); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+header.top { padding: 28px 0 24px; }
+.crumb { font-size: 0.9rem; margin: 0 0 18px; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; max-width: 20ch; }
+.updated { margin: -4px 0 14px; font-size: 0.95rem; font-weight: 600; }
+.lede { color: var(--muted); max-width: 72ch; margin: 0 0 10px; }
+.lede strong { color: var(--ink); font-weight: 600; }
+
+.filters { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 10px 0; }
+.filters .wrap { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+.filters label { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--muted); gap: 3px; }
+.filters select { font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-s); padding: 5px 8px; }
+.filters .check { flex-direction: row; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--ink); padding-bottom: 6px; }
+@media (max-width: 700px) { .filters { position: static; } }
+
+section { margin: 36px 0; }
+h2 { font-size: 1.35rem; margin: 0 0 4px; font-weight: 800; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0 0 14px; max-width: 75ch; font-size: 0.93rem; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-l); }
+.scroll { overflow-x: auto; }
+.pad { padding: 14px 16px; }
+.note { color: var(--muted); font-size: 0.85rem; max-width: 80ch; }
+.message { padding: 28px 20px; color: var(--muted); }
+.b { color: var(--buy); font-weight: 600; }
+.s { color: var(--sell); font-weight: 600; }
+.ev { color: var(--event); font-weight: 600; }
+.pu { color: var(--put); font-weight: 600; }
+.ca { color: var(--call); font-weight: 600; }
+.ticker { color: var(--muted); font-size: 0.82rem; margin-left: 4px; }
+
+/* The Nvidia chart: shares, puts and calls on separate tracks, same scale */
+.qchart svg { width: 100%; height: auto; display: block; min-width: 620px; }
+.qchart text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.qchart text.val { fill: var(--ink); font-weight: 600; }
+.qchart text.track { fill: var(--ink); font-weight: 600; font-size: 12px; }
+.qchart .bar { cursor: pointer; }
+.legend { display: flex; gap: 16px; font-size: 0.82rem; color: var(--muted); margin: 8px 0 0; flex-wrap: wrap; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+
+table { border-collapse: collapse; width: 100%; }
+.tx th, .tx td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: left; font-size: 0.88rem; vertical-align: top; }
+.tx th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+.tx td.n, .tx th.n { text-align: right; white-space: nowrap; }
+.tx tbody tr.click { cursor: pointer; }
+.tx tbody tr.click:hover td { background: color-mix(in srgb, var(--buy) 6%, var(--surface)); }
+.flag { display: inline-block; font-size: 0.75rem; color: var(--sell); border: 1px solid currentColor; border-radius: 99px; padding: 0 7px; margin-left: 4px; white-space: nowrap; }
+.role { font-size: 0.78rem; border: 1px solid var(--rule); border-radius: 99px; padding: 1px 8px; white-space: nowrap; }
+.quote { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 3px; max-width: 70ch; }
+
+/* Positions grid */
+.grid th, .grid td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: right; font-size: 0.82rem; white-space: nowrap; }
+.grid thead th { color: var(--muted); font-weight: 600; background: var(--surface); }
+.grid .co { text-align: left; position: sticky; left: 0; background: var(--surface); min-width: 190px; white-space: normal; z-index: 1; }
+.grid tbody tr { cursor: pointer; }
+.grid tbody tr:hover td, .grid tbody tr:hover th { background: color-mix(in srgb, var(--buy) 6%, var(--surface)); }
+.grid td.zero { color: var(--rule); }
+.grid td .chg { display: block; font-size: 0.72rem; font-weight: 600; }
+.grid td .opt { display: block; font-size: 0.72rem; }
+.grid td.na { color: var(--muted); font-style: italic; }
+tr.grp th { text-align: left; font-size: 0.78rem; color: var(--muted); font-weight: 600; padding: 14px 8px 4px; background: var(--surface); position: sticky; left: 0; }
+.co-name { font-weight: 600; }
+
+/* Timeline */
+.timeline svg { width: 100%; height: auto; display: block; min-width: 620px; }
+.timeline text { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.timeline .mk { cursor: pointer; }
+.tl-controls { display: flex; gap: 10px; align-items: end; padding: 12px 16px 0; flex-wrap: wrap; }
+.tl-controls label { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--muted); gap: 3px; }
+.tl-controls select { font: inherit; font-size: 0.9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-s); padding: 5px 8px; }
+
+.limits { max-width: 75ch; }
+.limits p { margin: 0 0 10px; }
+.limits strong { font-weight: 600; }
+.warn { background: var(--mark); color: var(--mark-ink); border-radius: var(--radius-s); padding: 8px 12px; font-size: 0.88rem; margin: 10px 0 0; max-width: 80ch; }
+
+button.btn { font: inherit; font-size: 0.88rem; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-s); padding: 4px 12px; cursor: pointer; }
+button.link { all: unset; cursor: pointer; }
+button.link:hover, button.link:focus-visible { text-decoration: underline; }
+
+/* Company drawer, as on the main page */
+dialog.drawer { margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(760px, 100%); border: 0; border-left: 1px solid var(--rule); padding: 0; background: var(--surface); color: var(--ink); }
+dialog.drawer::backdrop { background: rgba(10, 15, 22, 0.45); }
+.drawer-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding: 22px 24px 8px; position: sticky; top: 0; background: var(--surface); z-index: 2; }
+.drawer-head h3 { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; }
+.drawer-body { padding: 0 24px 32px; }
+h4 { margin: 22px 0 6px; font-size: 1rem; }
+.evlist { list-style: none; padding: 0; margin: 0; }
+.evlist li { padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
+.cat { font-size: 0.75rem; color: var(--event); border: 1px solid currentColor; border-radius: 99px; padding: 0 7px; margin-right: 6px; }
+.units { list-style: none; padding: 0; margin: 0; font-size: 0.88rem; }
+.units li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--rule); }
+
+footer { padding: 30px 0 60px; border-top: 1px solid var(--rule); margin-top: 40px; }
+@media (prefers-reduced-motion: no-preference) { dialog.drawer[open] { animation: slide 0.18s ease-out; } }
+@keyframes slide { from { transform: translateX(30px); opacity: 0.6; } }
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <p class="crumb"><a href="./">← Officials’ trades tracker</a></p>
+  <h1>Cantor Fitzgerald’s stakes and deals in AI and chips</h1>
+  <p class="updated" id="updated"></p>
+  <p class="lede">Commerce Secretary Howard Lutnick ran Cantor Fitzgerald until he joined the cabinet in February 2025, then transferred his ownership to family members; his sons run the firm now. Commerce controls which advanced chips can be exported and to whom. This page follows two public records of Cantor’s business in the companies those decisions affect: <strong>the stocks it reports holding</strong> each quarter, and <strong>the stock sales it arranges</strong> for chip, AI, data-center and crypto-mining companies.</p>
+  <p class="lede" id="lede">Loading SEC data…</p>
+</header>
+
+<div class="filters" role="region" aria-label="Filters">
+  <div class="wrap">
+    <label>Cantor filer <select id="f-filer"><option value="">All Cantor filers</option></select></label>
+    <label>Companies <select id="f-cat"><option value="">All categories</option></select></label>
+    <label class="check"><input type="checkbox" id="f-opt" checked> Show put and call options</label>
+  </div>
+</div>
+
+<main class="wrap">
+  <section aria-labelledby="h-nvda">
+    <h2 id="h-nvda">Nvidia, quarter by quarter</h2>
+    <p class="sub">Shares Cantor reported holding at each quarter’s end, with the put and call options it reported beside them on the same scale. Options are counted by the number of shares they cover. They are contracts, not shares owned, so the three are never added together. Select a bar for that quarter’s filing.</p>
+    <div class="panel pad">
+      <div class="qchart scroll" id="nvda-chart"></div>
+      <div class="legend" id="nvda-legend"></div>
+    </div>
+    <div class="panel scroll" style="margin-top:12px" id="nvda-table"></div>
+  </section>
+
+  <section aria-labelledby="h-pos">
+    <h2 id="h-pos">AI, chip and data-center positions</h2>
+    <p class="sub">Shares held at each quarter’s end in every company on the watch list Cantor has reported, with the change from the quarter before (<span class="b">▲</span> more, <span class="s">▼</span> fewer). <span class="pu">P</span> and <span class="ca">C</span> show shares covered by put and call options. Select a company to see its full record.</p>
+    <div class="panel scroll" id="grid"></div>
+    <p class="note">The watch list is set in cantor_watchlist.csv. Value is the market value Cantor reported as of the quarter’s end, not what it paid.</p>
+  </section>
+
+  <section aria-labelledby="h-deals">
+    <h2 id="h-deals">Stock sales Cantor arranged</h2>
+    <p class="sub">Filings from watch-list companies that name Cantor as a sales agent, underwriter or placement agent: registration statements, prospectuses, and the 8-K or 6-K reports announcing sales agreements. In an at-the-market offering, Cantor sells a company’s new shares into the market over time and earns a commission; the size is the most the company may sell, not what it has sold.</p>
+    <div class="panel scroll" id="deals"></div>
+    <details style="margin-top:14px">
+      <summary><strong id="other-count">Other companies to check</strong></summary>
+      <p class="sub" style="margin-top:8px">Found by keyword searches (“data center”, “bitcoin mining”, “GPU”, “semiconductor”) in filings that also name Cantor, from companies in tech, mining or power industries that aren’t on the watch list. Some will be unrelated. Add the relevant ones to cantor_watchlist.csv.</p>
+      <div class="panel scroll" id="deals-other"></div>
+    </details>
+  </section>
+
+  <section aria-labelledby="h-time">
+    <h2 id="h-time">One timeline</h2>
+    <p class="sub">Federal actions, Cantor’s deals, and large changes in its holdings (a quarter-to-quarter change of at least a quarter of the position and $5 million) on one axis. Holdings changes sit at the quarter’s end; the trades behind them could have happened any time in that quarter.</p>
+    <div class="panel">
+      <div class="tl-controls"><label>Company <select id="tl-co"><option value="">All watch-list companies</option></select></label></div>
+      <div class="timeline scroll pad" id="timeline"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-top">
+    <h2 id="h-top">Largest positions in the latest reports</h2>
+    <p class="sub" id="top-sub">Every kind of holding, for context: most of Cantor’s biggest positions are not in AI or chips.</p>
+    <div class="panel scroll" id="top"></div>
+  </section>
+
+  <section aria-labelledby="h-limits" class="limits">
+    <h2 id="h-limits">What these records can’t show</h2>
+    <p><strong>A 13F is a snapshot, filed late.</strong> It lists long positions in U.S.-listed stocks and some options on the last day of each quarter, and is due up to 45 days later. It says nothing about trades in between.</p>
+    <p><strong>It leaves out most of the picture.</strong> Swaps, short sales, most derivatives, and the strike prices and expiry dates of options aren’t reported, so the holdings here are not Cantor’s net exposure. Cantor says its Nvidia stock is mainly held to hedge equity swaps it writes for clients.</p>
+    <p><strong>Acting as a sales agent is not ownership.</strong> Cantor earns fees for selling a company’s shares; it doesn’t hold them as an investment.</p>
+    <p><strong>Timing is not intent.</strong> A holdings change or a deal near a policy decision is worth examining, not evidence that anyone acted on inside knowledge.</p>
+    <p><strong>Reading filings by machine misses things.</strong> Deal roles and sizes are found by pattern matching. Rows marked “check” deserve a look at the original filing, which every row links to.</p>
+    <h4>Cantor entities that file 13F reports</h4>
+    <ul class="evlist" id="filers"></ul>
+    <div id="filer-warn"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="note">Sources: Form 13F reports and company filings from SEC EDGAR, read automatically by cantor_watch.py; CUSIP-to-ticker matching by OpenFIGI. Federal actions come from data/events.json. Nothing on this page is evidence of wrongdoing by anyone.</p>
+</footer>
+
+<dialog class="drawer" id="drawer" aria-labelledby="d-title">
+  <div class="drawer-head">
+    <div><h3 id="d-title"></h3><div class="ticker" id="d-sub"></div></div>
+    <div style="display:flex; gap:8px; flex-shrink:0"><button class="btn" id="d-copy" title="Copy a link that opens this view">Copy link</button><button class="btn" id="d-close">Close</button></div>
+  </div>
+  <div class="drawer-body" id="d-body"></div>
+</dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n) => n >= 1e9 ? "$" + (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + "B" : n >= 1e6 ? "$" + (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + "M" : n >= 1e3 ? "$" + Math.round(n / 1e3) + "K" : "$" + n;
+const count = (n) => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 2).replace(/\.?0+$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(n);
+const fmtDate = (d) => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "unknown date";
+const qLabel = (p) => `Q${Math.ceil(+p.slice(5, 7) / 3)} ’${p.slice(2, 4)}`;
+const qLong = (p) => `${qLabel(p).replace(" ’", " 20")} (${fmtDate(p)})`;
+const normOrg = (s) => String(s || "").toUpperCase().replace(/\(.*?\)/g, " ").replace(/[^A-Z0-9 ]/g, " ")
+  .split(/\s+/).filter((w) => w && !["INC", "CORP", "CORPORATION", "CO", "COMPANY", "LTD", "LIMITED", "PLC", "LLC", "THE", "HOLDINGS", "GROUP", "CLASS", "CL", "A", "B", "COMMON", "STOCK"].includes(w)).join(" ");
+const pct = (a, b) => b ? Math.round((a - b) / b * 100) : null;
+const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+let D = null, EVENTS = [], WATCH = new Map(), COMPLETE = new Set();
+const KIND_LABEL = { shares: "Shares", put: "Puts", call: "Calls", principal: "Bonds (principal)" };
+const KIND_COLOR = { shares: "var(--held)", put: "var(--put)", call: "var(--call)" };
+
+async function load() {
+  try {
+    const res = await fetch("data/cantor.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`data/cantor.json returned ${res.status}`);
+    D = await res.json();
+  } catch (err) {
+    $("lede").textContent = location.protocol === "file:"
+      ? "This page needs to be served over the web to load its data. Open it through GitHub Pages, or run “python -m http.server” in the docs folder and visit http://localhost:8000/cantor.html."
+      : `The Cantor data didn’t load (${err.message}). It appears after the workflow runs cantor_watch.py for the first time.`;
+    return;
+  }
+  try {
+    const ev = await fetch("data/events.json", { cache: "no-cache" });
+    if (ev.ok) EVENTS = ((await ev.json()).events || []).filter((e) => e.date);
+  } catch { /* events are optional */ }
+  (D.watchlist || []).forEach((w) => WATCH.set(w.ticker, w));
+  COMPLETE = new Set(D.complete_tickers || [...WATCH.keys()]);
+  $("updated").textContent = `Most recent update: ${formatUpdated(D.generated)}`;
+  $("f-filer").innerHTML += D.filers.map((f) => `<option value="${f.cik}">${esc(f.name)}</option>`).join("");
+  const cats = [...new Set((D.watchlist || []).map((w) => w.category).filter(Boolean))];
+  $("f-cat").innerHTML += cats.map((c) => `<option>${esc(c)}</option>`).join("");
+  ["f-filer", "f-cat", "f-opt"].forEach((id) => $(id).addEventListener("input", render));
+  $("tl-co").addEventListener("input", renderTimeline);
+  $("d-close").onclick = () => $("drawer").close();
+  $("d-copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); $("d-copy").textContent = "Copied"; }
+    catch { window.prompt("Copy this link:", location.href); }
+    setTimeout(() => { $("d-copy").textContent = "Copy link"; }, 1500);
+  };
+  $("drawer").addEventListener("close", () => {
+    if (location.hash) history.pushState(null, "", location.pathname + location.search);
+    document.title = BASE_TITLE;
+  });
+  $("drawer").addEventListener("click", (e) => { if (e.target === $("drawer")) $("drawer").close(); });
+  window.addEventListener("popstate", route);
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-co]");
+    if (el) openCompany(el.dataset.co);
+  });
+  renderFilers();
+  render();
+  route();
+}
+
+function formatUpdated(stamp) {
+  const when = new Date(/[zZ]|[+-]\d\d:\d\d$/.test(stamp) ? stamp : stamp + "Z");
+  if (isNaN(when)) return "unknown";
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", hour: "numeric", minute: "2-digit", hour12: true,
+    month: "long", day: "numeric", year: "numeric" }).formatToParts(when).map((p) => [p.type, p.value]));
+  return `${parts.hour}:${parts.minute}${parts.dayPeriod.toLowerCase()} ET, ${parts.month} ${parts.day}, ${parts.year}`;
+}
+
+// ---- Data helpers --------------------------------------------------------
+const filerSel = () => $("f-filer").value ? +$("f-filer").value : null;
+const showOpt = () => $("f-opt").checked;
+const reports = () => D.reports.filter((r) => !filerSel() || r.filer === filerSel());
+const quarters = () => [...new Set(reports().map((r) => r.period))].sort();
+const positions = () => D.positions.filter((p) => !filerSel() || p.filer === filerSel());
+const nameOf = (t) => (WATCH.get(t) || {}).name || (D.positions.find((p) => p.ticker === t) || {}).issuer || (D.deals.find((d) => d.ticker === t) || {}).company || t;
+const catOf = (t) => (WATCH.get(t) || {}).category || "";
+
+// Per quarter totals for one ticker and kind, summed across the selected filers.
+// null = no record for that quarter (only possible for tickers outside the watch list).
+function series(ticker, kind) {
+  const qs = quarters(), map = new Map(qs.map((q) => [q, COMPLETE.has(ticker) ? { shares: 0, value: 0 } : null]));
+  positions().forEach((p) => {
+    if (p.ticker !== ticker || p.kind !== kind || !map.has(p.period)) return;
+    const m = map.get(p.period) || { shares: 0, value: 0 };
+    m.shares += p.shares; m.value += p.value; map.set(p.period, m);
+  });
+  return qs.map((q) => ({ period: q, ...(map.get(q) || { shares: null, value: null }) }));
+}
+const reportFor = (period) => reports().filter((r) => r.period === period);
+function eventsFor(ticker) {
+  const n = normOrg(nameOf(ticker));
+  return EVENTS.filter((e) => (e.ticker && e.ticker.toUpperCase() === ticker) || (!e.ticker && e.org && n && normOrg(e.org) === n));
+}
+const dealsFor = (ticker) => D.deals.filter((d) => d.ticker === ticker);
+
+// ---- Rendering -----------------------------------------------------------
+function render() {
+  const qs = quarters(), rs = reports();
+  const latest = qs[qs.length - 1];
+  const watchDeals = D.deals.filter((d) => d.source === "watch");
+  $("lede").innerHTML = qs.length
+    ? `${rs.length} quarterly reports from ${qLabel(qs[0])} to ${qLabel(latest)} (the latest, as of ${fmtDate(latest)}, was filed ${fmtDate(rs.filter((r) => r.period === latest).map((r) => r.filed).sort().pop())}), and <strong>${watchDeals.length} filings</strong> naming Cantor in deals for watch-list companies.`
+    : "No 13F reports have been read yet.";
+  renderChart();
+  renderGrid();
+  renderDeals();
+  fillTimelineOptions();
+  renderTimeline();
+  renderTop();
+}
+
+function quarterChart(ticker, compact = false) {
+  const qs = quarters();
+  const kinds = ["shares", ...(showOpt() ? ["put", "call"] : [])];
+  const S = Object.fromEntries(kinds.map((k) => [k, series(ticker, k)]));
+  const tracks = kinds.filter((k) => k === "shares" || S[k].some((x) => x.shares));
+  if (!qs.length) return `<p class="message">No reports yet.</p>`;
+  const W = 760, L = 64, R = 12, top = 14, trackH = compact ? 74 : 104, gap = 14, bottom = 34;
+  const H = top + tracks.length * (trackH + gap) + bottom;
+  const step = (W - L - R) / qs.length, bw = Math.min(46, step * 0.62);
+  const max = Math.max(1, ...tracks.flatMap((k) => S[k].map((x) => x.shares || 0)));
+  const xc = (i) => L + step * i + step / 2;
+  let out = "";
+  tracks.forEach((k, ti) => {
+    const y0 = top + ti * (trackH + gap) + trackH;      // baseline
+    out += `<text class="track" x="0" y="${y0 - trackH / 2 + 4}">${KIND_LABEL[k]}</text>`;
+    out += `<line x1="${L}" x2="${W - R}" y1="${y0}" y2="${y0}" stroke="var(--rule)"/>`;
+    S[k].forEach((x, i) => {
+      if (x.shares === null) {
+        out += `<text x="${xc(i)}" y="${y0 - 4}" text-anchor="middle">n/a</text>`;
+        return;
+      }
+      const h = x.shares ? Math.max(2, (x.shares / max) * (trackH - 30)) : 0;
+      const prev = i ? S[k][i - 1].shares : null;
+      const ch = prev !== null && i ? pct(x.shares, prev) : null;
+      const tip = `${qLong(x.period)}: ${x.shares.toLocaleString()} ${k === "shares" ? "shares" : "shares covered by " + KIND_LABEL[k].toLowerCase()}, reported value ${money(x.value)}${ch !== null && prev ? `, ${ch >= 0 ? "+" : ""}${ch}% from the quarter before` : ""}`;
+      if (h) out += `<rect class="bar" data-q="${x.period}" x="${(xc(i) - bw / 2).toFixed(1)}" y="${(y0 - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${KIND_COLOR[k]}" ${k === "shares" ? "" : `fill-opacity="0.85"`}><title>${esc(tip)}</title></rect>`;
+      out += `<text class="val" x="${xc(i)}" y="${(y0 - h - (k === "shares" && ch !== null && prev ? 16 : 4)).toFixed(1)}" text-anchor="middle">${x.shares ? count(x.shares) : "0"}</text>`;
+      if (k === "shares" && ch !== null && prev && x.shares !== prev) {
+        out += `<text x="${xc(i)}" y="${(y0 - h - 4).toFixed(1)}" text-anchor="middle" style="fill:var(${ch > 0 ? "--buy" : "--sell"});font-weight:600;font-size:10px">${ch > 0 ? "▲" : "▼"}${Math.abs(ch)}%</text>`;
+      }
+    });
+  });
+  // Federal actions, placed between the quarter ends they fall between.
+  const ends = qs.map((q) => new Date(q).getTime());
+  const xAt = (d) => {
+    const t = new Date(d).getTime();
+    if (t < ends[0] - 92 * 864e5 || t > ends[ends.length - 1]) return null;
+    let i = ends.findIndex((e) => e >= t);
+    const prevEnd = i > 0 ? ends[i - 1] : ends[0] - 91 * 864e5;
+    return L + step * i + step * ((t - prevEnd) / (ends[i] - prevEnd));
+  };
+  const yBottom = top + tracks.length * (trackH + gap) - gap;
+  eventsFor(ticker).forEach((e) => {
+    const x = xAt(e.date);
+    if (x === null) return;
+    out += `<line x1="${x}" x2="${x}" y1="${top - 6}" y2="${yBottom}" stroke="var(--event)" stroke-dasharray="2 3"/><rect x="${x - 5}" y="${top - 11}" width="10" height="10" fill="var(--event)"><title>${esc(fmtDate(e.date) + ": " + e.title)}</title></rect>`;
+  });
+  dealsFor(ticker).forEach((d) => {
+    const x = xAt(d.date);
+    if (x === null) return;
+    out += `<path d="M${x} ${top - 12} l6 6 l-6 6 l-6 -6z" fill="var(--ink)"><title>${esc(`${fmtDate(d.date)}: ${d.form}, Cantor as ${d.role.toLowerCase()}${d.size ? ", up to " + money(d.size) : ""}`)}</title></path>`;
+  });
+  qs.forEach((q, i) => { out += `<text x="${xc(i)}" y="${H - 12}" text-anchor="middle">${qLabel(q)}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(nameOf(ticker))} shares and options reported by Cantor each quarter">${out}</svg>`;
+}
+
+function legendHtml(ticker) {
+  const has = (k) => showOpt() && series(ticker, k).some((x) => x.shares);
+  return `<span><span class="sw" style="background:var(--held)"></span>Shares held</span>${has("put") ? `<span><span class="sw" style="background:var(--put)"></span>Puts (shares covered)</span>` : ""}${has("call") ? `<span><span class="sw" style="background:var(--call)"></span>Calls (shares covered)</span>` : ""}${eventsFor(ticker).length ? `<span class="ev">■ federal action</span>` : ""}${dealsFor(ticker).length ? `<span>◆ deal naming Cantor</span>` : ""}`;
+}
+
+function quarterTable(ticker) {
+  const sh = series(ticker, "shares"), pu = series(ticker, "put"), ca = series(ticker, "call");
+  const opt = showOpt();
+  const rows = sh.map((x, i) => {
+    const prev = i ? sh[i - 1].shares : null, ch = prev !== null && x.shares !== null && prev ? pct(x.shares, prev) : null;
+    const reps = reportFor(x.period);
+    const links = reps.length === 1
+      ? `<a href="${esc(reps[0].url)}" target="_blank" rel="noopener">${fmtDate(reps[0].filed)}</a>${amendFlag(reps[0])}`
+      : reps.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener" title="Filed ${esc(fmtDate(r.filed))}">${esc(filerShort(r.filer))}</a>${amendFlag(r)}`).join("<br>");
+    return `<tr><td>${qLong(x.period)}</td><td class="n">${x.shares === null ? "n/a" : x.shares.toLocaleString()}</td><td class="n">${ch === null ? (i && prev === 0 && x.shares ? `<span class="b">new</span>` : i && prev && x.shares === 0 ? `<span class="s">sold out</span>` : "") : `<span class="${ch >= 0 ? "b" : "s"}">${ch >= 0 ? "▲" : "▼"}${Math.abs(ch)}%</span>`}</td><td class="n">${x.value ? money(x.value) : ""}</td>${opt ? `<td class="n pu">${pu[i].shares ? pu[i].shares.toLocaleString() : ""}</td><td class="n ca">${ca[i].shares ? ca[i].shares.toLocaleString() : ""}</td>` : ""}<td>${links}</td></tr>`;
+  }).reverse();
+  return `<table class="tx"><thead><tr><th>Quarter end</th><th class="n">Shares held</th><th class="n">Change</th><th class="n">Reported value</th>${opt ? `<th class="n">Puts cover</th><th class="n">Calls cover</th>` : ""}<th>${filerSel() || D.filers.length === 1 ? "Filed" : "Reports"}</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+
+const filerShort = (cik) => { const f = D.filers.find((x) => x.cik === cik); return f ? (f.short || f.name) : String(cik); };
+const amendFlag = (r) => r.amended ? `<span class="flag" title="This quarter's report was amended; the figures include the amendment">amended</span>` : "";
+
+function renderChart() {
+  $("nvda-chart").innerHTML = quarterChart("NVDA");
+  $("nvda-legend").innerHTML = legendHtml("NVDA");
+  $("nvda-table").innerHTML = quarterTable("NVDA");
+  $("nvda-chart").querySelectorAll(".bar").forEach((b) => b.addEventListener("click", () => {
+    const r = reportFor(b.dataset.q)[0];
+    if (r) window.open(r.url, "_blank", "noopener");
+  }));
+}
+
+function renderGrid() {
+  const qs = quarters(), cat = $("f-cat").value;
+  const held = new Set(positions().filter((p) => WATCH.has(p.ticker)).map((p) => p.ticker));
+  const tickers = [...WATCH.values()].filter((w) => held.has(w.ticker) && (!cat || w.category === cat));
+  if (!tickers.length) { $("grid").innerHTML = `<p class="message">Cantor hasn’t reported holding any companies in this category.</p>`; return; }
+  const groups = [...new Set(tickers.map((w) => w.category))];
+  let body = "";
+  groups.forEach((g) => {
+    body += `<tr class="grp"><th colspan="${qs.length + 1}">${esc(g || "Other")}</th></tr>`;
+    tickers.filter((w) => w.category === g).forEach((w) => {
+      const sh = series(w.ticker, "shares"), pu = series(w.ticker, "put"), ca = series(w.ticker, "call");
+      const cells = sh.map((x, i) => {
+        const prev = i ? sh[i - 1].shares : null, ch = prev ? pct(x.shares, prev) : (i && x.shares && prev === 0 ? "new" : null);
+        const opts = showOpt() ? [pu[i].shares ? `<span class="pu">P ${count(pu[i].shares)}</span>` : "", ca[i].shares ? `<span class="ca">C ${count(ca[i].shares)}</span>` : ""].join("") : "";
+        const chg = ch === "new" ? `<span class="chg b">new</span>` : ch && ch !== 0 ? `<span class="chg ${ch > 0 ? "b" : "s"}">${ch > 0 ? "▲" : "▼"}${Math.abs(ch)}%</span>` : (i && prev && !x.shares ? `<span class="chg s">sold out</span>` : "");
+        const title = `${w.name}, ${qLong(x.period)}: ${x.shares.toLocaleString()} shares, ${money(x.value)}`;
+        return `<td class="${x.shares || opts ? "" : "zero"}" title="${esc(title)}">${x.shares ? count(x.shares) : "–"}${chg}${opts.replace(/<span class="(pu|ca)">/g, '<span class="opt $1">')}</td>`;
+      }).join("");
+      body += `<tr data-co="${esc(w.ticker)}"><th class="co" scope="row"><span class="co-name">${esc(w.name)}</span><span class="ticker">${esc(w.ticker)}</span></th>${cells}</tr>`;
+    });
+  });
+  $("grid").innerHTML = `<table class="grid"><thead><tr><th class="co">Company</th>${qs.map((q) => `<th title="${esc(qLong(q))}">${qLabel(q)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
+}
+
+function dealRows(list) {
+  return list.map((d) => {
+    const unclear = d.role === "Named in filing";
+    const nm = (WATCH.get(d.ticker) || {}).name || d.company;
+    const company = d.ticker ? `<button class="link co-name" data-co="${esc(d.ticker)}">${esc(nm)}</button><span class="ticker">${esc(d.ticker)}</span>` : `<span class="co-name">${esc(nm)}</span>`;
+    return `<tr><td style="white-space:nowrap">${fmtDate(d.date)}</td><td>${company}${d.quote ? `<span class="quote">“${esc(d.quote)}”</span>` : ""}</td><td>${esc(d.form)}</td><td><span class="role">${esc(unclear ? "Role not found" : d.role)}</span>${unclear ? `<span class="flag" title="Cantor is named, but the script couldn't tell in what role">check</span>` : ""}</td><td class="n">${d.size ? `<span title="${esc(d.size_text || "")}">${money(d.size)}</span>` : `<span class="note">not stated</span>`}</td><td><a href="${esc(d.url)}" target="_blank" rel="noopener">Document</a> · <a href="${esc(d.index_url)}" target="_blank" rel="noopener">Filing</a></td></tr>`;
+  }).join("");
+}
+const dealTable = (rows) => `<table class="tx"><thead><tr><th>Filed</th><th>Company</th><th>Form</th><th>Cantor’s role</th><th class="n">Size</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+function renderDeals() {
+  const cat = $("f-cat").value;
+  const watch = D.deals.filter((d) => d.source === "watch" && (!cat || catOf(d.ticker) === cat));
+  const other = D.deals.filter((d) => d.source !== "watch");
+  $("deals").innerHTML = watch.length ? dealTable(dealRows(watch)) : `<p class="message">No filings found${cat ? " in this category" : ""} yet.</p>`;
+  $("other-count").textContent = `Other companies to check (${other.length} filing${other.length === 1 ? "" : "s"})`;
+  $("deals-other").innerHTML = other.length ? dealTable(dealRows(other)) : `<p class="message">None found.</p>`;
+}
+
+// Large quarter-to-quarter share changes in watch-list companies.
+function holdingChanges(onlyTicker) {
+  const out = [];
+  const tickers = onlyTicker ? [onlyTicker] : [...WATCH.keys()];
+  tickers.forEach((t) => {
+    const sh = series(t, "shares");
+    sh.forEach((x, i) => {
+      if (!i || x.shares === null || sh[i - 1].shares === null) return;
+      const prev = sh[i - 1], dv = Math.abs(x.value - prev.value);
+      const big = prev.shares ? Math.abs(x.shares - prev.shares) / prev.shares >= 0.25 : x.shares > 0;
+      if (big && dv >= 5e6) out.push({ date: x.period, ticker: t, up: x.shares > prev.shares, from: prev.shares, to: x.shares, value: x.value });
+    });
+  });
+  return out;
+}
+
+function fillTimelineOptions() {
+  const keep = $("tl-co").value;
+  const ts = [...new Set([...positions().filter((p) => WATCH.has(p.ticker)).map((p) => p.ticker), ...D.deals.filter((d) => d.ticker && d.source === "watch").map((d) => d.ticker)])].sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+  $("tl-co").innerHTML = `<option value="">All watch-list companies</option>` + ts.map((t) => `<option value="${esc(t)}">${esc(nameOf(t))} (${esc(t)})</option>`).join("");
+  $("tl-co").value = ts.includes(keep) ? keep : "";
+}
+
+function renderTimeline() {
+  const t = $("tl-co").value, cat = $("f-cat").value;
+  const inCat = (tk) => !cat || catOf(tk) === cat;
+  const changes = holdingChanges(t || null).filter((c) => inCat(c.ticker));
+  const deals = D.deals.filter((d) => d.source === "watch" && (t ? d.ticker === t : inCat(d.ticker)));
+  const events = t ? eventsFor(t) : EVENTS.filter((e) => !cat || !e.ticker || inCat(e.ticker.toUpperCase()));
+  const dates = [...changes.map((c) => c.date), ...deals.map((d) => d.date), ...events.map((e) => e.date)].filter(Boolean).sort();
+  if (!dates.length) { $("timeline").innerHTML = `<p class="message">Nothing to show for this selection. Federal actions appear once they’re added to data/events.json.</p>`; return; }
+  const t0 = new Date(dates[0]).getTime() - 20 * 864e5, t1 = Math.max(new Date(dates[dates.length - 1]).getTime(), Date.now()) + 10 * 864e5;
+  const lanes = ["Federal actions", "Cantor deals", "Holdings changes"];
+  const W = 760, L = 120, R = 14, laneH = 44, H = lanes.length * laneH + 34;
+  const x = (d) => L + (new Date(d).getTime() - t0) / (t1 - t0) * (W - L - R);
+  const y = (lane) => lanes.indexOf(lane) * laneH + 24;
+  let m = "";
+  lanes.forEach((ln) => { m += `<line x1="${L}" x2="${W - R}" y1="${y(ln)}" y2="${y(ln)}" stroke="var(--rule)"/><text x="0" y="${y(ln) + 4}">${ln}</text>`; });
+  for (let yr = new Date(t0).getFullYear(); yr <= new Date(t1).getFullYear(); yr++) {
+    [0, 3, 6, 9].forEach((mo) => {
+      const d = new Date(yr, mo, 1).getTime();
+      if (d < t0 || d > t1) return;
+      const xx = L + (d - t0) / (t1 - t0) * (W - L - R);
+      m += `<line x1="${xx}" x2="${xx}" y1="8" y2="${H - 26}" stroke="var(--rule)" stroke-dasharray="${mo ? "1 4" : "none"}"/>`;
+      if (!mo || (W > 0 && mo === 6)) m += `<text x="${xx + 3}" y="${H - 10}">${mo ? "Jul" : "Jan " + yr}</text>`;
+    });
+  }
+  events.forEach((e) => { m += `<rect class="mk" ${e.ticker ? `data-co="${esc(e.ticker.toUpperCase())}"` : ""} x="${x(e.date) - 5}" y="${y("Federal actions") - 5}" width="10" height="10" fill="var(--event)"><title>${esc(`${fmtDate(e.date)}: ${e.title}${e.source ? " (" + e.source + ")" : ""}`)}</title></rect>`; });
+  deals.forEach((d) => { const cx = x(d.date), cy = y("Cantor deals"); m += `<path class="mk" data-co="${esc(d.ticker)}" d="M${cx} ${cy - 7} l7 7 l-7 7 l-7 -7z" fill="var(--ink)" fill-opacity="0.8"><title>${esc(`${fmtDate(d.date)}: ${d.company}, ${d.form}, Cantor as ${d.role.toLowerCase()}${d.size ? ", up to " + money(d.size) : ""}`)}</title></path>`; });
+  const sameDay = {};
+  changes.forEach((c) => { sameDay[c.date] = (sameDay[c.date] || 0) + 1; });
+  const seen = {};
+  changes.forEach((c) => {
+    // Several companies changing in the same quarter sit side by side.
+    const k = (seen[c.date] = (seen[c.date] || 0) + 1) - 1, n = sameDay[c.date];
+    const cx = x(c.date) + (k - (n - 1) / 2) * 9, cy = y("Holdings changes");
+    const pts = c.up ? `${cx - 6},${cy + 5} ${cx + 6},${cy + 5} ${cx},${cy - 7}` : `${cx - 6},${cy - 5} ${cx + 6},${cy - 5} ${cx},${cy + 7}`;
+    m += `<polygon class="mk" data-co="${esc(c.ticker)}" points="${pts}" fill="var(${c.up ? "--buy" : "--sell"})" opacity="0.85"><title>${esc(`${nameOf(c.ticker)}, quarter ending ${fmtDate(c.date)}: ${count(c.from)} → ${count(c.to)} shares`)}</title></polygon>`;
+  });
+  $("timeline").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Timeline of federal actions, Cantor deals and holdings changes">${m}</svg>
+    <div class="legend"><span class="ev">■ federal action</span><span>◆ deal naming Cantor</span><span class="b">▲ holding increased</span><span class="s">▼ holding cut</span><span>Hover or tap a mark for details; select it to open the company.</span></div>`;
+}
+
+function renderTop() {
+  const latestByFiler = new Map();
+  reports().forEach((r) => { if (!latestByFiler.has(r.filer) || latestByFiler.get(r.filer) < r.period) latestByFiler.set(r.filer, r.period); });
+  const rows = positions().filter((p) => latestByFiler.get(p.filer) === p.period && (showOpt() || p.kind === "shares" || p.kind === "principal"))
+    .sort((a, b) => b.value - a.value).slice(0, 15);
+  const filerName = (cik) => (D.filers.find((f) => f.cik === cik) || {}).name || cik;
+  $("top-sub").textContent = `The 15 largest by reported value in each filer’s latest report${latestByFiler.size ? ` (${[...latestByFiler.values()].map(qLabel).filter((v, i, a) => a.indexOf(v) === i).join(", ")})` : ""}, any industry, for context.`;
+  $("top").innerHTML = rows.length ? `<table class="tx"><thead><tr><th>Company</th><th>Kind</th><th class="n">Shares or shares covered</th><th class="n">Reported value</th><th>Filer</th></tr></thead><tbody>${rows.map((p) => `<tr ${p.ticker ? `class="click" data-co="${esc(p.ticker)}"` : ""}><td><span class="co-name">${esc(p.issuer)}</span>${p.ticker ? `<span class="ticker">${esc(p.ticker)}</span>` : ""}${WATCH.has(p.ticker) ? `<span class="flag" style="color:var(--mark-ink);background:var(--mark);border-color:var(--mark)">watch list</span>` : ""}</td><td class="${p.kind === "put" ? "pu" : p.kind === "call" ? "ca" : ""}">${KIND_LABEL[p.kind]}</td><td class="n">${p.shares.toLocaleString()}</td><td class="n">${money(p.value)}</td><td>${esc(filerName(p.filer))}</td></tr>`).join("")}</tbody></table>` : `<p class="message">No reports yet.</p>`;
+}
+
+function renderFilers() {
+  $("filers").innerHTML = D.filers.map((f) => {
+    const n = D.reports.filter((r) => r.filer === f.cik).length;
+    return `<li><strong>${esc(f.name)}</strong> <span class="ticker">CIK ${f.cik}, ${n} report${n === 1 ? "" : "s"} read</span><br><span class="note">${esc(f.note || "")}</span> <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${f.cik}&type=13F&dateb=&owner=include&count=40" target="_blank" rel="noopener">EDGAR filings</a></li>`;
+  }).join("");
+  const extra = (D.filers_on_edgar || []).filter((f) => !f.tracked);
+  $("filer-warn").innerHTML = extra.length ? `<p class="warn">Other filers with Cantor in the name have filed 13F reports since 2024 and aren’t included yet: ${extra.map((f) => `${esc(f.name)} (CIK ${f.cik})`).join("; ")}. Check whether they’re part of Cantor Fitzgerald before adding them to FILERS in cantor_watch.py.</p>` : "";
+}
+
+// ---- Company panel and permalinks (#company/TICKER) ------------------------
+const BASE_TITLE = document.title;
+let routing = false;
+function setRoute(path, title) {
+  document.title = `${title} · ${BASE_TITLE}`;
+  if (routing) return;
+  if (location.hash !== "#" + path) history.pushState(null, "", "#" + path);
+}
+function route() {
+  const [kind, a] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (!kind) { if ($("drawer").open) $("drawer").close(); return; }
+  routing = true;
+  try {
+    if (kind === "company" && a) openCompany(a.toUpperCase());
+    else notFound("That link doesn’t point to anything on this page.");
+  } finally { routing = false; }
+}
+function notFound(message) {
+  document.title = BASE_TITLE;
+  $("d-title").textContent = "Not found";
+  $("d-sub").textContent = "";
+  $("d-body").innerHTML = `<p class="note">${esc(message)} The data may have changed since the link was made.</p>`;
+  if (!$("drawer").open) $("drawer").showModal();
+}
+
+function openCompany(ticker) {
+  const has = D.positions.some((p) => p.ticker === ticker) || D.deals.some((d) => d.ticker === ticker) || WATCH.has(ticker);
+  if (!has) { notFound(`Cantor hasn’t reported holding ${ticker}, and no deal filings naming Cantor were found for it.`); return; }
+  setRoute(`company/${ticker}`, nameOf(ticker));
+  $("d-title").textContent = nameOf(ticker);
+  $("d-sub").textContent = [ticker, catOf(ticker)].filter(Boolean).join(", ");
+  const held = positions().some((p) => p.ticker === ticker);
+  const partial = !COMPLETE.has(ticker);
+  const latest = positions().filter((p) => p.ticker === ticker && p.kind === "shares").sort((a, b) => b.period.localeCompare(a.period))[0];
+  const units = latest && latest.units ? `<h4>Where the shares sat, ${qLabel(latest.period)}</h4><ul class="units">${latest.units.map(([u, n]) => `<li><span>${esc(u)}</span><span>${n.toLocaleString()}</span></li>`).join("")}</ul><p class="note">Cantor’s 13F splits holdings among its reporting units. A position shared by several units is listed under each.</p>` : "";
+  const deals = dealsFor(ticker), events = eventsFor(ticker).sort((a, b) => a.date.localeCompare(b.date));
+  $("d-body").innerHTML = `
+    ${held ? `<h4>Reported holdings</h4><div class="qchart scroll">${quarterChart(ticker, true)}</div><div class="legend">${legendHtml(ticker)}</div>
+      ${partial ? `<p class="note">This company isn’t on the watch list, so it’s recorded only in quarters when it was among Cantor’s 40 largest positions; “n/a” means not recorded, not zero.</p>` : ""}
+      <div class="scroll">${quarterTable(ticker)}</div>${units}` : `<h4>Reported holdings</h4><p class="note">Cantor hasn’t reported holding this company’s stock in any quarter since 2024${filerSel() ? " under the selected filer" : ""}.</p>`}
+    <h4>Deals naming Cantor</h4>
+    ${deals.length ? `<div class="scroll">${dealTable(dealRows(deals))}</div>` : `<p class="note">No filings found that name Cantor in a deal role.</p>`}
+    <h4>Federal actions</h4>
+    ${events.length ? `<ul class="evlist">${events.map((e) => `<li><span class="cat">${esc(e.category || "action")}</span>${fmtDate(e.date)}: ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>` : esc(e.title)}${e.source ? ` <span class="ticker">${esc(e.source)}</span>` : ""}</li>`).join("")}</ul>` : `<p class="note">None recorded yet. Actions added to data/events.json will appear here and on the charts.</p>`}
+    <h4>Officials’ trades</h4>
+    <p><a href="./#company/${encodeURIComponent(ticker)}">See whether tracked officials traded ${esc(ticker)}</a></p>`;
+  if (!$("drawer").open) $("drawer").showModal();
+  $("drawer").scrollTop = 0;
+}
+
+load();
+</script>
+</body>
+</html>
