@@ -2770,5 +2770,2789 @@
   "ticker": "RPD",
   "name": "RAPID7 INC",
   "source": "openfigi"
+ },
+ "30347G111": {
+  "ticker": "FACWW",
+  "name": "CARTESIAN GROWTH CORP -30",
+  "source": "openfigi"
+ },
+ "12503M108": {
+  "ticker": "CBOE",
+  "name": "CBOE GLOBAL MARKETS INC",
+  "source": "openfigi"
+ },
+ "746964105": {
+  "ticker": "QTTB",
+  "name": "Q32 BIO INC",
+  "source": "openfigi"
+ },
+ "14070B309": {
+  "ticker": "CAPR",
+  "name": "CAPRICOR THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "30054Y107": {
+  "ticker": "EVMN",
+  "name": "EVOMMUNE INC",
+  "source": "openfigi"
+ },
+ "G0344N123": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "69882P102": {
+  "ticker": "PPYA",
+  "name": "PAPAYA GROWTH OPPORTUNI-CL A",
+  "source": "openfigi"
+ },
+ "21037T109": {
+  "ticker": "CEG",
+  "name": "CONSTELLATION ENERGY",
+  "source": "openfigi"
+ },
+ "67079U306": {
+  "ticker": "NUTX",
+  "name": "NUTEX HEALTH INC",
+  "source": "openfigi"
+ },
+ "92939U106": {
+  "ticker": "WEC",
+  "name": "WEC ENERGY GROUP INC",
+  "source": "openfigi"
+ },
+ "055477103": {
+  "ticker": "BCAX",
+  "name": "BICARA THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "942749102": {
+  "ticker": "WTS",
+  "name": "WATTS WATER TECHNOLOGIES-A",
+  "source": "openfigi"
+ },
+ "02157Q109": {
+  "ticker": "ANRO",
+  "name": "ALTO NEUROSCIENCE INC",
+  "source": "openfigi"
+ },
+ "036752103": {
+  "ticker": "ELV",
+  "name": "ELEVANCE HEALTH INC",
+  "source": "openfigi"
+ },
+ "92826C839": {
+  "ticker": "V",
+  "name": "VISA INC-CLASS A SHARES",
+  "source": "openfigi"
+ },
+ "25461A460": {
+  "ticker": "YANG",
+  "name": "DIR DLY FT CHI BE 3X ETF-USD",
+  "source": "openfigi"
+ },
+ "35834F104": {
+  "ticker": "TE",
+  "name": "T1 ENERGY INC",
+  "source": "openfigi"
+ },
+ "742718109": {
+  "ticker": "PG",
+  "name": "PROCTER & GAMBLE CO/THE",
+  "source": "openfigi"
+ },
+ "05465P101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G6363K106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "82846H405": {
+  "ticker": "QXO",
+  "name": "QXO INC",
+  "source": "openfigi"
+ },
+ "G82745103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "37733W204": {
+  "ticker": "GSK",
+  "name": "GSK PLC-SPON ADR",
+  "source": "openfigi"
+ },
+ "29362U104": {
+  "ticker": "ENTG",
+  "name": "ENTEGRIS INC",
+  "source": "openfigi"
+ },
+ "G47918126": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "910873405": {
+  "ticker": "UMC",
+  "name": "UNITED MICROELECTRON-SP ADR",
+  "source": "openfigi"
+ },
+ "023634108": {
+  "ticker": "NWAX",
+  "name": "NEW AMERICA ACQUISITION-CL A",
+  "source": "openfigi"
+ },
+ "69349H107": {
+  "ticker": "TXNM",
+  "name": "TXNM ENERGY INC",
+  "source": "openfigi"
+ },
+ "092915107": {
+  "ticker": "BZAI",
+  "name": "BLAIZE HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "90385V107": {
+  "ticker": "UCTT",
+  "name": "ULTRA CLEAN HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "G5315G106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G04537109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "23804L903": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "48553T106": {
+  "ticker": "BZ",
+  "name": "KANZHUN LTD - ADR",
+  "source": "openfigi"
+ },
+ "30063P105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "Y62267409": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "77311W101": {
+  "ticker": "RKT",
+  "name": "ROCKET COS INC-CLASS A",
+  "source": "openfigi"
+ },
+ "71535D106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G5226N109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G9675P102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G9R39C111": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "00445A100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "007903957": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "844741108": {
+  "ticker": "LUV",
+  "name": "SOUTHWEST AIRLINES CO",
+  "source": "openfigi"
+ },
+ "776105108": {
+  "ticker": "REAX",
+  "name": "REAL REMAX GROUP INC",
+  "source": "openfigi"
+ },
+ "03879J100": {
+  "ticker": "ABUS",
+  "name": "ARBUTUS BIOPHARMA CORP",
+  "source": "openfigi"
+ },
+ "N5749R100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "405552100": {
+  "ticker": "HLN",
+  "name": "HALEON PLC-ADR",
+  "source": "openfigi"
+ },
+ "874054109": {
+  "ticker": "TTWO",
+  "name": "TAKE-TWO INTERACTIVE SOFTWRE",
+  "source": "openfigi"
+ },
+ "34959E109": {
+  "ticker": "FTNT",
+  "name": "FORTINET INC",
+  "source": "openfigi"
+ },
+ "471871202": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "921909768": {
+  "ticker": "VXUS",
+  "name": "VANGUARD TOTAL INTL STOCK",
+  "source": "openfigi"
+ },
+ "881624209": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "46434V514": {
+  "ticker": "CNYA",
+  "name": "ISHARES MSCI CHINA A ETF",
+  "source": "openfigi"
+ },
+ "05605H100": {
+  "ticker": "BWXT",
+  "name": "BWX TECHNOLOGIES INC",
+  "source": "openfigi"
+ },
+ "30226D106": {
+  "ticker": "EXTR",
+  "name": "EXTREME NETWORKS INC",
+  "source": "openfigi"
+ },
+ "10240L102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "790148100": {
+  "ticker": "JOE",
+  "name": "ST JOE CO/THE",
+  "source": "openfigi"
+ },
+ "19240Q201": {
+  "ticker": "COGT",
+  "name": "COGENT BIOSCIENCES INC",
+  "source": "openfigi"
+ },
+ "68236V302": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "253393102": {
+  "ticker": "DKS",
+  "name": "DICK'S SPORTING GOODS INC",
+  "source": "openfigi"
+ },
+ "835495102": {
+  "ticker": "SON",
+  "name": "SONOCO PRODUCTS CO",
+  "source": "openfigi"
+ },
+ "N70544106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "76954A953": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "858119100": {
+  "ticker": "STLD",
+  "name": "STEEL DYNAMICS INC",
+  "source": "openfigi"
+ },
+ "M53637100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "531229771": {
+  "ticker": "FWONA",
+  "name": "LIBERTY MEDIA CORP-CLASS A",
+  "source": "openfigi"
+ },
+ "067806109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "35969L108": {
+  "ticker": "YMM",
+  "name": "FULL TRUCK ALLIANCE -SPN ADR",
+  "source": "openfigi"
+ },
+ "57636Q104": {
+  "ticker": "MA",
+  "name": "MASTERCARD INC - A",
+  "source": "openfigi"
+ },
+ "G3473K126": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "500767306": {
+  "ticker": "KWEB",
+  "name": "KRANESH CSI CHINA INTERNET",
+  "source": "openfigi"
+ },
+ "23282W605": {
+  "ticker": "CYTK",
+  "name": "CYTOKINETICS INC",
+  "source": "openfigi"
+ },
+ "G31249108": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "103002101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G4035N111": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G4727U100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "149123101": {
+  "ticker": "CAT",
+  "name": "CATERPILLAR INC",
+  "source": "openfigi"
+ },
+ "038169207": {
+  "ticker": "APLD",
+  "name": "APPLIED DIGITAL CORP",
+  "source": "openfigi"
+ },
+ "92864M822": {
+  "ticker": "SOLZ",
+  "name": "SOLANA ETF",
+  "source": "openfigi"
+ },
+ "000847103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "138035704": {
+  "ticker": "CGC",
+  "name": "CANOPY GROWTH CORP",
+  "source": "openfigi"
+ },
+ "G7500M104": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "46138E800": {
+  "ticker": "CQQQ",
+  "name": "INVESCO CHINA TECHNOLOGY ETF",
+  "source": "openfigi"
+ },
+ "87583X109": {
+  "ticker": "TNGX",
+  "name": "TANGO THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "45866F104": {
+  "ticker": "ICE",
+  "name": "INTERCONTINENTAL EXCHANGE IN",
+  "source": "openfigi"
+ },
+ "76954A103": {
+  "ticker": "RIVN",
+  "name": "RIVIAN AUTOMOTIVE INC-A",
+  "source": "openfigi"
+ },
+ "91532F102": {
+  "ticker": "UMAC",
+  "name": "UNUSUAL MACHINES INC /US",
+  "source": "openfigi"
+ },
+ "G5331N101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "00287Y109": {
+  "ticker": "ABBV",
+  "name": "ABBVIE INC",
+  "source": "openfigi"
+ },
+ "25434V724": {
+  "ticker": "DFUV",
+  "name": "DIMENSIONAL US MARKETWIDE VA",
+  "source": "openfigi"
+ },
+ "29446M102": {
+  "ticker": "EQNR",
+  "name": "EQUINOR ASA-SPON ADR",
+  "source": "openfigi"
+ },
+ "68989M202": {
+  "ticker": "OUST",
+  "name": "OUSTER INC",
+  "source": "openfigi"
+ },
+ "G1110E107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "03753UAB2": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "92846Q107": {
+  "ticker": "COCO",
+  "name": "VITA COCO CO INC/THE",
+  "source": "openfigi"
+ },
+ "89422G107": {
+  "ticker": "TVTX",
+  "name": "TRAVERE THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "00123Q104": {
+  "ticker": "AGNC",
+  "name": "AGNC INVESTMENT CORP",
+  "source": "openfigi"
+ },
+ "21924U300": {
+  "ticker": "CRF",
+  "name": "CORNERSTONE TOTAL RETURN",
+  "source": "openfigi"
+ },
+ "294600101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G5S87A113": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "L6673X107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G6951A106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "13765N107": {
+  "ticker": "CNNE",
+  "name": "CANNAE HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "G63221124": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "74435K204": {
+  "ticker": "PUK",
+  "name": "PRUDENTIAL PLC-ADR",
+  "source": "openfigi"
+ },
+ "85207K107": {
+  "ticker": "PSLV",
+  "name": "SPROTT PHYSICAL SILVER TRUST",
+  "source": "openfigi"
+ },
+ "L8681T102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "37954Y871": {
+  "ticker": "URA",
+  "name": "GLOBAL X URANIUM ETF",
+  "source": "openfigi"
+ },
+ "G4828B100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "025816109": {
+  "ticker": "AXP",
+  "name": "AMERICAN EXPRESS CO",
+  "source": "openfigi"
+ },
+ "292562105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "88322Q108": {
+  "ticker": "TGTX",
+  "name": "TG THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "90466Y202": {
+  "ticker": "UNCY",
+  "name": "UNICYCIVE THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "91307C102": {
+  "ticker": "UTHR",
+  "name": "UNITED THERAPEUTICS CORP",
+  "source": "openfigi"
+ },
+ "92259N302": {
+  "ticker": "VELO",
+  "name": "VELO3D INC",
+  "source": "openfigi"
+ },
+ "808524854": {
+  "ticker": "SCHR",
+  "name": "SCHWAB INTERMEDIATE-TERM US",
+  "source": "openfigi"
+ },
+ "34631F102": {
+  "ticker": "FPS",
+  "name": "FORGENT POWER SOLUTIONS-CL A",
+  "source": "openfigi"
+ },
+ "G3218G117": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "53635D202": {
+  "ticker": "LQDA",
+  "name": "LIQUIDIA CORP",
+  "source": "openfigi"
+ },
+ "10586A108": {
+  "ticker": "GRO",
+  "name": "BRAZIL POTASH CORP",
+  "source": "openfigi"
+ },
+ "345370860": {
+  "ticker": "F",
+  "name": "FORD MOTOR CO",
+  "source": "openfigi"
+ },
+ "91733P107": {
+  "ticker": "USAR",
+  "name": "USA RARE EARTH INC",
+  "source": "openfigi"
+ },
+ "488445206": {
+  "ticker": "ZVRA",
+  "name": "ZEVRA THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "931427108": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "69608A958": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "68622P109": {
+  "ticker": "ORIC",
+  "name": "ORIC PHARMACEUTICALS INC",
+  "source": "openfigi"
+ },
+ "81758H106": {
+  "ticker": "SERV",
+  "name": "SERVE ROBOTICS INC",
+  "source": "openfigi"
+ },
+ "G0344N107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "46284V101": {
+  "ticker": "IRM",
+  "name": "IRON MOUNTAIN INC",
+  "source": "openfigi"
+ },
+ "896818101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "292671708": {
+  "ticker": "UUUU",
+  "name": "ENERGY FUELS INC",
+  "source": "openfigi"
+ },
+ "G3218G109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "46435G243": {
+  "ticker": "SUSB",
+  "name": "ISHARES ESG AWARE 1-5 YEAR U",
+  "source": "openfigi"
+ },
+ "L67359106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "25459W847": {
+  "ticker": "TNA",
+  "name": "DIR DAI SML CA BUL 3X ET-USD",
+  "source": "openfigi"
+ },
+ "171126204": {
+  "ticker": "PTHS",
+  "name": "PELTHOS THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "05338F306": {
+  "ticker": "AVTX",
+  "name": "AVALO THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "248356107": {
+  "ticker": "DNN",
+  "name": "DENISON MINES CORP",
+  "source": "openfigi"
+ },
+ "L00849106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "485859201": {
+  "ticker": "KPLT",
+  "name": "KATAPULT HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "88023B103": {
+  "ticker": "TEM",
+  "name": "TEMPUS AI INC-CL A",
+  "source": "openfigi"
+ },
+ "29280W109": {
+  "ticker": "NRGV",
+  "name": "ENERGY VAULT HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "G32901103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "867224107": {
+  "ticker": "SU",
+  "name": "SUNCOR ENERGY INC",
+  "source": "openfigi"
+ },
+ "00461U105": {
+  "ticker": "ACRS",
+  "name": "ACLARIS THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "02074J501": {
+  "ticker": "ACOG",
+  "name": "ALPHA COGNITION INC",
+  "source": "openfigi"
+ },
+ "780287108": {
+  "ticker": "RGLD",
+  "name": "ROYAL GOLD INC",
+  "source": "openfigi"
+ },
+ "056752908": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "92719V100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "032108649": {
+  "ticker": "SILJ",
+  "name": "AMPLIFY JUNIOR SILVER MINERS",
+  "source": "openfigi"
+ },
+ "13321L108": {
+  "ticker": "CCJ",
+  "name": "CAMECO CORP",
+  "source": "openfigi"
+ },
+ "548661107": {
+  "ticker": "LOW",
+  "name": "LOWE'S COS INC",
+  "source": "openfigi"
+ },
+ "746228303": {
+  "ticker": "PCYO",
+  "name": "PURE CYCLE CORP",
+  "source": "openfigi"
+ },
+ "46432F842": {
+  "ticker": "IEFA",
+  "name": "ISHARES CORE MSCI EAFE ETF",
+  "source": "openfigi"
+ },
+ "G8071C103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G4124C109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G1169T104": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "89677Q107": {
+  "ticker": "TCOM",
+  "name": "TRIP.COM GROUP LTD-ADR",
+  "source": "openfigi"
+ },
+ "714266103": {
+  "ticker": "PPTA",
+  "name": "PERPETUA RESOURCES CORP",
+  "source": "openfigi"
+ },
+ "G4R12K107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "77634L105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "983793100": {
+  "ticker": "XPO",
+  "name": "XPO INC",
+  "source": "openfigi"
+ },
+ "750917106": {
+  "ticker": "RMBS",
+  "name": "RAMBUS INC",
+  "source": "openfigi"
+ },
+ "833445109": {
+  "ticker": "SNOW",
+  "name": "SNOWFLAKE INC",
+  "source": "openfigi"
+ },
+ "834203959": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G92Y4F100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G24979109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "75585H206": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G7341A103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G0113G101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "97785W106": {
+  "ticker": "WOLF",
+  "name": "WOLFSPEED INC",
+  "source": "openfigi"
+ },
+ "74347M108": {
+  "ticker": "PUMP",
+  "name": "PROPETRO HOLDING CORP",
+  "source": "openfigi"
+ },
+ "36118W110": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G1051M100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "040919102": {
+  "ticker": "ARKB",
+  "name": "ARK 21SHARES BITCOIN ETF",
+  "source": "openfigi"
+ },
+ "92537N108": {
+  "ticker": "VRT",
+  "name": "VERTIV HOLDINGS CO-A",
+  "source": "openfigi"
+ },
+ "74767N107": {
+  "ticker": "HERE",
+  "name": "HERE GROUP LTD",
+  "source": "openfigi"
+ },
+ "589492107": {
+  "ticker": "MREO",
+  "name": "MEREO BIOPHARMA GROUP PL-ADR",
+  "source": "openfigi"
+ },
+ "004468500": {
+  "ticker": "QUIT",
+  "name": "ACHIEVE LIFE SCIENCES INC",
+  "source": "openfigi"
+ },
+ "82968B103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G2296A109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "035710839": {
+  "ticker": "NLY",
+  "name": "ANNALY CAPITAL MANAGEMENT IN",
+  "source": "openfigi"
+ },
+ "G32212105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G0701G109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "61559X104": {
+  "ticker": "MLTX",
+  "name": "MOONLAKE IMMUNOTHERAPEUTICS",
+  "source": "openfigi"
+ },
+ "03969F109": {
+  "ticker": "RCUS",
+  "name": "ARCUS BIOSCIENCES INC",
+  "source": "openfigi"
+ },
+ "M6000J135": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "39959A205": {
+  "ticker": "UPXI",
+  "name": "UPEXI INC",
+  "source": "openfigi"
+ },
+ "013091103": {
+  "ticker": "ACI",
+  "name": "ALBERTSONS COS INC - CLASS A",
+  "source": "openfigi"
+ },
+ "26603R106": {
+  "ticker": "DUOL",
+  "name": "DUOLINGO",
+  "source": "openfigi"
+ },
+ "67092P870": {
+  "ticker": "NUBD",
+  "name": "NUVEEN ESG US AGGREGATE BOND",
+  "source": "openfigi"
+ },
+ "55024U109": {
+  "ticker": "LITE",
+  "name": "LUMENTUM HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "G7537X107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "001744101": {
+  "ticker": "AMN",
+  "name": "AMN HEALTHCARE SERVICES INC",
+  "source": "openfigi"
+ },
+ "76200L309": {
+  "ticker": "RZLT",
+  "name": "REZOLUTE INC",
+  "source": "openfigi"
+ },
+ "620076307": {
+  "ticker": "MSI",
+  "name": "MOTOROLA SOLUTIONS INC",
+  "source": "openfigi"
+ },
+ "G6439S109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G4405D107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "645827205": {
+  "ticker": "IDR",
+  "name": "IDAHO STRATEGIC RESOURCES IN",
+  "source": "openfigi"
+ },
+ "74347G192": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G3730U107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "74267C106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "125523100": {
+  "ticker": "CI",
+  "name": "THE CIGNA GROUP",
+  "source": "openfigi"
+ },
+ "803607100": {
+  "ticker": "SRPT",
+  "name": "SAREPTA THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "464286806": {
+  "ticker": "EWG",
+  "name": "ISHARES MSCI GERMANY ETF",
+  "source": "openfigi"
+ },
+ "00444T209": {
+  "ticker": "TLPH",
+  "name": "TALPHERA INC",
+  "source": "openfigi"
+ },
+ "74347G440": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G4992A110": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "855244109": {
+  "ticker": "SBUX",
+  "name": "STARBUCKS CORP",
+  "source": "openfigi"
+ },
+ "862945300": {
+  "ticker": "ASST",
+  "name": "STRIVE INC-A",
+  "source": "openfigi"
+ },
+ "002942100": {
+  "ticker": "AARD",
+  "name": "AARDVARK THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "G1331A108": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "615369105": {
+  "ticker": "MCO",
+  "name": "MOODY'S CORP",
+  "source": "openfigi"
+ },
+ "77543R102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "37960A438": {
+  "ticker": "CLIP",
+  "name": "GLOBAL X 1-3 MONTH T-BILL",
+  "source": "openfigi"
+ },
+ "40637H109": {
+  "ticker": "HALO",
+  "name": "HALOZYME THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "78468R549": {
+  "ticker": "XES",
+  "name": "SS SPDR S&P OG EQP & SERV",
+  "source": "openfigi"
+ },
+ "05156D102": {
+  "ticker": "PUSA",
+  "name": "POWERUS CORP",
+  "source": "openfigi"
+ },
+ "68634K106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "Y7542C130": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "36317J209": {
+  "ticker": "GLXY",
+  "name": "GALAXY DIGITAL INC-A",
+  "source": "openfigi"
+ },
+ "68390D106": {
+  "ticker": "OR",
+  "name": "OR ROYALTIES INC",
+  "source": "openfigi"
+ },
+ "594972AU5": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "46434V613": {
+  "ticker": "IUSB",
+  "name": "ISHR CR UNVRSE USD BD ETF-UI",
+  "source": "openfigi"
+ },
+ "33739H101": {
+  "ticker": "FTGC",
+  "name": "FIRST TRUST GLOBAL TACTICAL",
+  "source": "openfigi"
+ },
+ "565788AF3": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "00123Q904": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "81369Y704": {
+  "ticker": "XLI",
+  "name": "SS INDUSTRIAL SELECT SECTOR",
+  "source": "openfigi"
+ },
+ "182744102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "46990A102": {
+  "ticker": "JRVR",
+  "name": "JAMES RIVER GROUP HOLDINGS I",
+  "source": "openfigi"
+ },
+ "46005L101": {
+  "ticker": "IMXI",
+  "name": "INTERNATIONAL MONEY EXPRESS",
+  "source": "openfigi"
+ },
+ "M46528101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "146869102": {
+  "ticker": "CVNA",
+  "name": "CARVANA CO",
+  "source": "openfigi"
+ },
+ "29446K106": {
+  "ticker": "EQ",
+  "name": "EQUILLIUM INC",
+  "source": "openfigi"
+ },
+ "92189F791": {
+  "ticker": "GDXJ",
+  "name": "VANECK JUNIOR GOLD MINERS",
+  "source": "openfigi"
+ },
+ "36467W109": {
+  "ticker": "GME",
+  "name": "GAMESTOP CORP-CLASS A",
+  "source": "openfigi"
+ },
+ "09264B107": {
+  "ticker": "BXDC",
+  "name": "BLACKSTONE DIGITAL INFRASTRU",
+  "source": "openfigi"
+ },
+ "526057104": {
+  "ticker": "LEN",
+  "name": "LENNAR CORP-A",
+  "source": "openfigi"
+ },
+ "058934100": {
+  "ticker": "BBAR",
+  "name": "BBVA ARGENTINA SA-ADR",
+  "source": "openfigi"
+ },
+ "184496107": {
+  "ticker": "CLH",
+  "name": "CLEAN HARBORS INC",
+  "source": "openfigi"
+ },
+ "462260100": {
+  "ticker": "IOVA",
+  "name": "IOVANCE BIOTHERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "G51405101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "110122908": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "74349Y100": {
+  "ticker": "EETH",
+  "name": "PROSHARES ETHER ETF-USD INC",
+  "source": "openfigi"
+ },
+ "682189105": {
+  "ticker": "ON",
+  "name": "ON SEMICONDUCTOR",
+  "source": "openfigi"
+ },
+ "29337E102": {
+  "ticker": "ELVN",
+  "name": "ENLIVEN THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "20464U100": {
+  "ticker": "COMP",
+  "name": "COMPASS INC - CLASS A",
+  "source": "openfigi"
+ },
+ "374163103": {
+  "ticker": "GERN",
+  "name": "GERON CORP",
+  "source": "openfigi"
+ },
+ "78463X889": {
+  "ticker": "SPDW",
+  "name": "STE STR SPDR PT DW EU ETF",
+  "source": "openfigi"
+ },
+ "337738108": {
+  "ticker": "FISV",
+  "name": "FISERV INC",
+  "source": "openfigi"
+ },
+ "78435P105": {
+  "ticker": "SEZL",
+  "name": "SEZZLE INC",
+  "source": "openfigi"
+ },
+ "25461H853": {
+  "ticker": "LABD",
+  "name": "DIRE DLY SP BT BE 3X ETF-USD",
+  "source": "openfigi"
+ },
+ "65340P106": {
+  "ticker": "NXE",
+  "name": "NEXGEN ENERGY LTD",
+  "source": "openfigi"
+ },
+ "09077V100": {
+  "ticker": "BIOA",
+  "name": "BIOAGE LABS INC",
+  "source": "openfigi"
+ },
+ "19260QAK3": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "74350P675": {
+  "ticker": "SQQQ",
+  "name": "PROSHARES ULTRAPRO SHORT QQQ",
+  "source": "openfigi"
+ },
+ "862945102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "20337X109": {
+  "ticker": "VISN",
+  "name": "VISTANCE NETWORKS INC",
+  "source": "openfigi"
+ },
+ "22788C105": {
+  "ticker": "CRWD",
+  "name": "CROWDSTRIKE HOLDINGS INC - A",
+  "source": "openfigi"
+ },
+ "09058V103": {
+  "ticker": "BCRX",
+  "name": "BIOCRYST PHARMACEUTICALS INC",
+  "source": "openfigi"
+ },
+ "G04126101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "939653101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "96684W100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "N81409125": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "292554102": {
+  "ticker": "ECPG",
+  "name": "ENCORE CAPITAL GROUP INC",
+  "source": "openfigi"
+ },
+ "G7490F101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "15872M104": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "586001109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G5353S103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "62914V106": {
+  "ticker": "NIO",
+  "name": "NIO INC - ADR",
+  "source": "openfigi"
+ },
+ "G4035N129": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G8726X106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "87164F105": {
+  "ticker": "SNDX",
+  "name": "SYNDAX PHARMACEUTICALS INC",
+  "source": "openfigi"
+ },
+ "110122958": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G7515A103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "169656105": {
+  "ticker": "CMG",
+  "name": "CHIPOTLE MEXICAN GRILL INC",
+  "source": "openfigi"
+ },
+ "683712103": {
+  "ticker": "OPEN",
+  "name": "OPENDOOR TECHNOLOGIES INC",
+  "source": "openfigi"
+ },
+ "74316X101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G7257A105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "00214Q104": {
+  "ticker": "ARKK",
+  "name": "ARK INNOVATION ETF",
+  "source": "openfigi"
+ },
+ "229663109": {
+  "ticker": "CUBE",
+  "name": "CUBESMART",
+  "source": "openfigi"
+ },
+ "G8118C124": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "191216100": {
+  "ticker": "KO",
+  "name": "COCA-COLA CO/THE",
+  "source": "openfigi"
+ },
+ "05156V102": {
+  "ticker": "AUPH",
+  "name": "AURINIA PHARMACEUTICALS INC",
+  "source": "openfigi"
+ },
+ "28176E908": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "92864V608": {
+  "ticker": "EMPD",
+  "name": "EMPERY DIGITAL INC",
+  "source": "openfigi"
+ },
+ "778920306": {
+  "ticker": "SHAZ",
+  "name": "SHARONAI HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "90400D108": {
+  "ticker": "RARE",
+  "name": "ULTRAGENYX PHARMACEUTICAL IN",
+  "source": "openfigi"
+ },
+ "G54157113": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "666807102": {
+  "ticker": "NOC",
+  "name": "NORTHROP GRUMMAN CORP",
+  "source": "openfigi"
+ },
+ "22890A302": {
+  "ticker": "ORBS",
+  "name": "EIGHTCO HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "913915104": {
+  "ticker": "UTI",
+  "name": "UNIVERSAL TECHNICAL INSTITUT",
+  "source": "openfigi"
+ },
+ "02079K905": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G8431T119": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "25459Y520": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "49338L103": {
+  "ticker": "KEYS",
+  "name": "KEYSIGHT TECHNOLOGIES IN",
+  "source": "openfigi"
+ },
+ "747525103": {
+  "ticker": "QCOM",
+  "name": "QUALCOMM INC",
+  "source": "openfigi"
+ },
+ "G7309T102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "78468R663": {
+  "ticker": "BIL",
+  "name": "SS SPDR BB 1-3M T-BILL ETF",
+  "source": "openfigi"
+ },
+ "020398707": {
+  "ticker": "ALM",
+  "name": "ALMONTY INDUSTRIES INC",
+  "source": "openfigi"
+ },
+ "G19307126": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "37954Y848": {
+  "ticker": "SIL",
+  "name": "GLOBAL X SILVER MINERS ETF",
+  "source": "openfigi"
+ },
+ "60855R100": {
+  "ticker": "MOH",
+  "name": "MOLINA HEALTHCARE INC",
+  "source": "openfigi"
+ },
+ "68375N103": {
+  "ticker": "OPK",
+  "name": "OPKO HEALTH INC",
+  "source": "openfigi"
+ },
+ "921937827": {
+  "ticker": "BSV",
+  "name": "VANGUARD SHORT-TERM BOND ETF",
+  "source": "openfigi"
+ },
+ "88262P102": {
+  "ticker": "TPL",
+  "name": "TEXAS PACIFIC LAND CORP",
+  "source": "openfigi"
+ },
+ "03152W109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G39637205": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "344174107": {
+  "ticker": "FHTX",
+  "name": "FOGHORN THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "74766W108": {
+  "ticker": "QUBT",
+  "name": "QUANTUM COMPUTING INC",
+  "source": "openfigi"
+ },
+ "G3730H106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "136385101": {
+  "ticker": "CNQ",
+  "name": "CANADIAN NATURAL RESOURCES",
+  "source": "openfigi"
+ },
+ "06682J100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "66981J102": {
+  "ticker": "MNSO",
+  "name": "MINISO GROUP HOLDING LTD-ADR",
+  "source": "openfigi"
+ },
+ "248356AB3": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "389637109": {
+  "ticker": "GBTC",
+  "name": "GRAYSCALE BITCOIN TRUST ETF",
+  "source": "openfigi"
+ },
+ "15118V207": {
+  "ticker": "CELH",
+  "name": "CELSIUS HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "G037AX101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "46432F834": {
+  "ticker": "IXUS",
+  "name": "ISHARES CORE INTL STOCK ETF",
+  "source": "openfigi"
+ },
+ "45784G101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "88224Q107": {
+  "ticker": "TXCP",
+  "name": "TEXAS CAPITAL BANCSHARES INC",
+  "source": "openfigi"
+ },
+ "020952107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G25508105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "H8817H100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "80401C118": {
+  "ticker": "SATLW",
+  "name": "SATELLOGIC INC-A -23",
+  "source": "openfigi"
+ },
+ "25253X207": {
+  "ticker": "DMAC",
+  "name": "DIAMEDICA THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "037326105": {
+  "ticker": "ANTX",
+  "name": "AN2 THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "90353TAM2": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "84612H106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G5501C117": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "665859104": {
+  "ticker": "NTRS",
+  "name": "NORTHERN TRUST CORP",
+  "source": "openfigi"
+ },
+ "88166A870": {
+  "ticker": "WEAT",
+  "name": "TEUCRIUM WHEAT FUND",
+  "source": "openfigi"
+ },
+ "172755100": {
+  "ticker": "CRUS",
+  "name": "CIRRUS LOGIC INC",
+  "source": "openfigi"
+ },
+ "G0232F109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "09061G101": {
+  "ticker": "BMRN",
+  "name": "BIOMARIN PHARMACEUTICAL INC",
+  "source": "openfigi"
+ },
+ "011532108": {
+  "ticker": "AGI",
+  "name": "ALAMOS GOLD INC-CLASS A",
+  "source": "openfigi"
+ },
+ "04280A100": {
+  "ticker": "ARWR",
+  "name": "ARROWHEAD PHARMACEUTICALS IN",
+  "source": "openfigi"
+ },
+ "816850101": {
+  "ticker": "SMTC",
+  "name": "SEMTECH CORP",
+  "source": "openfigi"
+ },
+ "63942X106": {
+  "ticker": "NVTS",
+  "name": "NAVITAS SEMICONDUCTOR CORP",
+  "source": "openfigi"
+ },
+ "G1368E106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G8588X103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G6757R113": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "98980L101": {
+  "ticker": "ZM",
+  "name": "ZOOM COMMUNICATIONS INC",
+  "source": "openfigi"
+ },
+ "90138A103": {
+  "ticker": "VNET",
+  "name": "VNET GROUP INC-ADR",
+  "source": "openfigi"
+ },
+ "55087P104": {
+  "ticker": "LYFT",
+  "name": "LYFT INC-A",
+  "source": "openfigi"
+ },
+ "G4036C122": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "49271V100": {
+  "ticker": "KDP",
+  "name": "KEURIG DR PEPPER INC",
+  "source": "openfigi"
+ },
+ "24823R105": {
+  "ticker": "DNLI",
+  "name": "DENALI THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "21874A906": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "23306J309": {
+  "ticker": "DBVT",
+  "name": "DBV TECHNOLOGIES SA-SPON ADR",
+  "source": "openfigi"
+ },
+ "90984P303": {
+  "ticker": "UCB",
+  "name": "UNITED COMMUNITY BANKS/GA",
+  "source": "openfigi"
+ },
+ "G45667105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "09173B107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "406216101": {
+  "ticker": "HAL",
+  "name": "HALLIBURTON CO",
+  "source": "openfigi"
+ },
+ "92189F676": {
+  "ticker": "SMH",
+  "name": "VANECK SEMICONDUCTOR ETF",
+  "source": "openfigi"
+ },
+ "784730103": {
+  "ticker": "SSRM",
+  "name": "SSR MINING INC",
+  "source": "openfigi"
+ },
+ "18915M107": {
+  "ticker": "NET",
+  "name": "CLOUDFLARE INC - CLASS A",
+  "source": "openfigi"
+ },
+ "603170101": {
+  "ticker": "MLYS",
+  "name": "MINERALYS THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "13463J101": {
+  "ticker": "CAMP",
+  "name": "CAMP4 THERAPEUTICS CORP",
+  "source": "openfigi"
+ },
+ "512807306": {
+  "ticker": "LRCX",
+  "name": "LAM RESEARCH CORP",
+  "source": "openfigi"
+ },
+ "48203R104": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G9460G101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "49845K101": {
+  "ticker": "KVYO",
+  "name": "KLAVIYO INC-A",
+  "source": "openfigi"
+ },
+ "45828L108": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "F70289115": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "74275K108": {
+  "ticker": "PCOR",
+  "name": "PROCORE TECHNOLOGIES INC",
+  "source": "openfigi"
+ },
+ "G9831H101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "08205P209": {
+  "ticker": "BNTC",
+  "name": "BENITEC BIOPHARMA INC",
+  "source": "openfigi"
+ },
+ "031162100": {
+  "ticker": "AMGN",
+  "name": "AMGEN INC",
+  "source": "openfigi"
+ },
+ "925550105": {
+  "ticker": "VIAV",
+  "name": "VIAVI SOLUTIONS INC",
+  "source": "openfigi"
+ },
+ "G8901A111": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "617446448": {
+  "ticker": "MS",
+  "name": "MORGAN STANLEY",
+  "source": "openfigi"
+ },
+ "G6858G123": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "06748M196": {
+  "ticker": "VXX",
+  "name": "IPATH SERIES B S&P 500 VIX",
+  "source": "openfigi"
+ },
+ "46435G425": {
+  "ticker": "ESGU",
+  "name": "ISHARES ESG AWARE MSCI USA",
+  "source": "openfigi"
+ },
+ "74350P659": {
+  "ticker": "SPXU",
+  "name": "PROSH ULTRAPRO SHORT S&P 500",
+  "source": "openfigi"
+ },
+ "81369Y860": {
+  "ticker": "XLRE",
+  "name": "SS REAL ESTATE SELECT SECTOR",
+  "source": "openfigi"
+ },
+ "466313103": {
+  "ticker": "JBL",
+  "name": "JABIL INC",
+  "source": "openfigi"
+ },
+ "91823B109": {
+  "ticker": "UWMC",
+  "name": "UWM HOLDINGS CORP",
+  "source": "openfigi"
+ },
+ "98419M100": {
+  "ticker": "XYL",
+  "name": "XYLEM INC",
+  "source": "openfigi"
+ },
+ "37148K209": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "565394103": {
+  "ticker": "CART",
+  "name": "MAPLEBEAR INC",
+  "source": "openfigi"
+ },
+ "86333M108": {
+  "ticker": "LRN",
+  "name": "STRIDE INC",
+  "source": "openfigi"
+ },
+ "29364G103": {
+  "ticker": "ETR",
+  "name": "ENTERGY CORP",
+  "source": "openfigi"
+ },
+ "014442107": {
+  "ticker": "ALEC",
+  "name": "ALECTOR INC",
+  "source": "openfigi"
+ },
+ "G3106N109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "384747101": {
+  "ticker": "GRAL",
+  "name": "GRAIL INC",
+  "source": "openfigi"
+ },
+ "G98659116": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "172967424": {
+  "ticker": "C",
+  "name": "CITIGROUP INC",
+  "source": "openfigi"
+ },
+ "26923N249": {
+  "ticker": "SSK",
+  "name": "REX OSPREY SOL STAKING ETF",
+  "source": "openfigi"
+ },
+ "G16910120": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "74347R107": {
+  "ticker": "SSO",
+  "name": "PROSHARES ULTRA S&P500",
+  "source": "openfigi"
+ },
+ "314352105": {
+  "ticker": "FDXF",
+  "name": "FEDEX FREIGHT HOLDING CO",
+  "source": "openfigi"
+ },
+ "55279B301": {
+  "ticker": "LITS",
+  "name": "LITE STRATEGY INC",
+  "source": "openfigi"
+ },
+ "G1144A105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G63369113": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "422806208": {
+  "ticker": "HEI-A",
+  "name": "HEICO CORP-CLASS A",
+  "source": "openfigi"
+ },
+ "185634201": {
+  "ticker": "CLNN",
+  "name": "CLENE INC",
+  "source": "openfigi"
+ },
+ "H2927K103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "61174X109": {
+  "ticker": "MNST",
+  "name": "MONSTER BEVERAGE CORP",
+  "source": "openfigi"
+ },
+ "008474108": {
+  "ticker": "AEM",
+  "name": "AGNICO EAGLE MINES LTD",
+  "source": "openfigi"
+ },
+ "45258J102": {
+  "ticker": "IMVT",
+  "name": "IMMUNOVANT INC",
+  "source": "openfigi"
+ },
+ "82575P107": {
+  "ticker": "SBSW",
+  "name": "SIBANYE-STILLWATER LTD-ADR",
+  "source": "openfigi"
+ },
+ "03743Q108": {
+  "ticker": "APA",
+  "name": "APA CORP",
+  "source": "openfigi"
+ },
+ "M2197Q115": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G4375F108": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "03210A107": {
+  "ticker": "BDRY",
+  "name": "BREAKWAVE DRY BULK SHIP ETF",
+  "source": "openfigi"
+ },
+ "233051218": {
+  "ticker": "DMXU",
+  "name": "XTRCKR BBG DEV MK EX USE ETF",
+  "source": "openfigi"
+ },
+ "464287226": {
+  "ticker": "AGG",
+  "name": "ISHARES CORE U.S. AGGREGATE",
+  "source": "openfigi"
+ },
+ "89532M101": {
+  "ticker": "TRVI",
+  "name": "TREVI THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "706915105": {
+  "ticker": "PENG",
+  "name": "PENGUIN SOLUTIONS INC",
+  "source": "openfigi"
+ },
+ "698884103": {
+  "ticker": "PAR",
+  "name": "PAR TECHNOLOGY CORP/DEL",
+  "source": "openfigi"
+ },
+ "G8193F109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "09857L108": {
+  "ticker": "BKNG",
+  "name": "BOOKING HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "60770K957": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G5S86M126": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "33734X739": {
+  "ticker": "FAI",
+  "name": "FT BLOOMBERG AI ETF",
+  "source": "openfigi"
+ },
+ "05534B760": {
+  "ticker": "BCE",
+  "name": "BCE INC",
+  "source": "openfigi"
+ },
+ "444097109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "697900108": {
+  "ticker": "PAAS",
+  "name": "PAN AMERICAN SILVER CORP",
+  "source": "openfigi"
+ },
+ "01438T106": {
+  "ticker": "ALDX",
+  "name": "ALDEYRA THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "482480100": {
+  "ticker": "KLAC",
+  "name": "KLA CORP",
+  "source": "openfigi"
+ },
+ "46438F901": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "M20791105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "842587107": {
+  "ticker": "SO",
+  "name": "SOUTHERN CO/THE",
+  "source": "openfigi"
+ },
+ "492327901": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G73944129": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "464287242": {
+  "ticker": "LQD",
+  "name": "ISHR IBX USD INVGD CB ETF-UI",
+  "source": "openfigi"
+ },
+ "85205L107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "03753U106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "91332U101": {
+  "ticker": "U",
+  "name": "UNITY SOFTWARE INC",
+  "source": "openfigi"
+ },
+ "023634207": {
+  "ticker": "NWAX-U",
+  "name": "NEW AMERICA ACQUISITION I CO",
+  "source": "openfigi"
+ },
+ "883556102": {
+  "ticker": "TMO",
+  "name": "THERMO FISHER SCIENTIFIC INC",
+  "source": "openfigi"
+ },
+ "G6301J104": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G4365E111": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G28687104": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "876511106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G8089R100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G1352R105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "H5919C104": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "209115104": {
+  "ticker": "ED",
+  "name": "CONSOLIDATED EDISON INC",
+  "source": "openfigi"
+ },
+ "98980F104": {
+  "ticker": "GTM",
+  "name": "ZOOMINFO TECHNOLOGIES INC",
+  "source": "openfigi"
+ },
+ "G25457105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "78468R390": {
+  "ticker": "QNDX",
+  "name": "SS SPDR PRTFO NASDAQ 100 ETF",
+  "source": "openfigi"
+ },
+ "G3R95P108": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G2132G104": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "311642102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "38747R629": {
+  "ticker": "NVD",
+  "name": "GRANITESH 2XSHT NVDA ETF-USD",
+  "source": "openfigi"
+ },
+ "G13227106": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G9145D101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G1535G125": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G27907107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "10482B101": {
+  "ticker": "BHR",
+  "name": "BRAEMAR HOTELS & RESORTS INC",
+  "source": "openfigi"
+ },
+ "G4939F107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "231021106": {
+  "ticker": "CMI",
+  "name": "CUMMINS INC",
+  "source": "openfigi"
+ },
+ "38747R595": {
+  "ticker": "TSDD",
+  "name": "GRANITESH 2X SHT TSLA ETF",
+  "source": "openfigi"
+ },
+ "G6180J100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "25809KAB1": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "46436E320": {
+  "ticker": "HYGW",
+  "name": "ISHARES HYG PREM INC+ ETF",
+  "source": "openfigi"
+ },
+ "85208P303": {
+  "ticker": "URNM",
+  "name": "SPROTT URANIUM MINERS ETF",
+  "source": "openfigi"
+ },
+ "09203E105": {
+  "ticker": "BDTX",
+  "name": "BLACK DIAMOND THERAPEUTICS I",
+  "source": "openfigi"
+ },
+ "88034P109": {
+  "ticker": "TME",
+  "name": "TENCENT MUSIC ENTERTAINM-ADR",
+  "source": "openfigi"
+ },
+ "861896108": {
+  "ticker": "SNEX",
+  "name": "STONEX GROUP INC",
+  "source": "openfigi"
+ },
+ "020952115": {
+  "ticker": "AMODW",
+  "name": "INSIGHT ACQUISITION CO -CW23",
+  "source": "openfigi"
+ },
+ "018522300": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "67079K100": {
+  "ticker": "SMR",
+  "name": "NUSCALE POWER CORP",
+  "source": "openfigi"
+ },
+ "31488V107": {
+  "ticker": "FERG",
+  "name": "FERGUSON ENTERPRISES INC",
+  "source": "openfigi"
+ },
+ "25400W102": {
+  "ticker": "APPS",
+  "name": "DIGITAL TURBINE INC",
+  "source": "openfigi"
+ },
+ "78464A854": {
+  "ticker": "SPYM",
+  "name": "STE STR SPDR PT S&P 500 ETF",
+  "source": "openfigi"
+ },
+ "15961R105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "054540208": {
+  "ticker": "ACLS",
+  "name": "AXCELIS TECHNOLOGIES INC",
+  "source": "openfigi"
+ },
+ "427096508": {
+  "ticker": "HTGC",
+  "name": "HERCULES CAPITAL INC",
+  "source": "openfigi"
+ },
+ "37954Y327": {
+  "ticker": "COLO",
+  "name": "GLOBAL X MSCI COLOMBIA ETF",
+  "source": "openfigi"
+ },
+ "G27358103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "44955L106": {
+  "ticker": "IAUX",
+  "name": "I-80 GOLD CORP",
+  "source": "openfigi"
+ },
+ "29415C101": {
+  "ticker": "EOSE",
+  "name": "EOS ENERGY ENTERPRISES INC",
+  "source": "openfigi"
+ },
+ "88427A107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "92206C409": {
+  "ticker": "VCSH",
+  "name": "VANGUARD S/T CORP BOND ETF",
+  "source": "openfigi"
+ },
+ "235851102": {
+  "ticker": "DHR",
+  "name": "DANAHER CORP",
+  "source": "openfigi"
+ },
+ "06367V105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "00846U101": {
+  "ticker": "A",
+  "name": "AGILENT TECHNOLOGIES INC",
+  "source": "openfigi"
+ },
+ "45826T509": {
+  "ticker": "ITRG",
+  "name": "INTEGRA RESOURCES CORP",
+  "source": "openfigi"
+ },
+ "389638107": {
+  "ticker": "ETHE",
+  "name": "GRAYSCALE ETHEREUM STAKING E",
+  "source": "openfigi"
+ },
+ "25459Y694": {
+  "ticker": "FAS",
+  "name": "DIRX DLY FINACIAL B3X ETF-UI",
+  "source": "openfigi"
+ },
+ "063679534": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "66510M204": {
+  "ticker": "NAK",
+  "name": "NORTHERN DYNASTY MINERALS",
+  "source": "openfigi"
+ },
+ "23331A109": {
+  "ticker": "DHI",
+  "name": "DR HORTON INC",
+  "source": "openfigi"
+ },
+ "G42386105": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "69047Q102": {
+  "ticker": "OVV",
+  "name": "OVINTIV INC",
+  "source": "openfigi"
+ },
+ "G0180H107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "N90064101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "16679L109": {
+  "ticker": "CHWY",
+  "name": "CHEWY INC - CLASS A",
+  "source": "openfigi"
+ },
+ "30161N101": {
+  "ticker": "EXC",
+  "name": "EXELON CORP",
+  "source": "openfigi"
+ },
+ "253868103": {
+  "ticker": "DLR",
+  "name": "DIGITAL REALTY TRUST INC",
+  "source": "openfigi"
+ },
+ "96208T104": {
+  "ticker": "WEX",
+  "name": "WEX INC",
+  "source": "openfigi"
+ },
+ "750940108": {
+  "ticker": "RAL",
+  "name": "RALLIANT CORP",
+  "source": "openfigi"
+ },
+ "594972AL5": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "912909108": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "099406100": {
+  "ticker": "BOOT",
+  "name": "BOOT BARN HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "653656108": {
+  "ticker": "NICE",
+  "name": "NICE LTD - SPON ADR",
+  "source": "openfigi"
+ },
+ "03945R102": {
+  "ticker": "ACHR",
+  "name": "ARCHER AVIATION INC-A",
+  "source": "openfigi"
+ },
+ "87288V101": {
+  "ticker": "TSSI",
+  "name": "TSS INC",
+  "source": "openfigi"
+ },
+ "08579W103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "36162J906": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "464288281": {
+  "ticker": "EMB",
+  "name": "ISHARES JP MORGAN USD EMERGI",
+  "source": "openfigi"
+ },
+ "929160109": {
+  "ticker": "VMC",
+  "name": "VULCAN MATERIALS CO",
+  "source": "openfigi"
+ },
+ "46434G822": {
+  "ticker": "EWJ",
+  "name": "ISHARES MSCI JAPAN ETF",
+  "source": "openfigi"
+ },
+ "N20944109": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "517125100": {
+  "ticker": "LRMR",
+  "name": "LARIMAR THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "233051226": {
+  "ticker": "EMCS",
+  "name": "XTRACKE MSCI EMER MS ETF-USD",
+  "source": "openfigi"
+ },
+ "69932A204": {
+  "ticker": "SKYD",
+  "name": "SKYDANCE CORP",
+  "source": "openfigi"
+ },
+ "92857W308": {
+  "ticker": "VOD",
+  "name": "VODAFONE GROUP PLC-SP ADR",
+  "source": "openfigi"
+ },
+ "38141G104": {
+  "ticker": "GS",
+  "name": "GOLDMAN SACHS GROUP INC",
+  "source": "openfigi"
+ },
+ "G6858G115": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "21217B100": {
+  "ticker": "CTNM",
+  "name": "CONTINEUM THERAPEUTICS INC-A",
+  "source": "openfigi"
+ },
+ "44952J104": {
+  "ticker": "CRGY",
+  "name": "CRESCENT ENERGY INC-A",
+  "source": "openfigi"
+ },
+ "25461A387": {
+  "ticker": "KORU",
+  "name": "DIREXION DLY M SK BULL 3X-UI",
+  "source": "openfigi"
+ },
+ "72919P202": {
+  "ticker": "PLUG",
+  "name": "PLUG POWER INC",
+  "source": "openfigi"
+ },
+ "29446Y502": {
+  "ticker": "EQX",
+  "name": "EQUINOX GOLD CORP",
+  "source": "openfigi"
+ },
+ "464287168": {
+  "ticker": "DVY",
+  "name": "ISHARES SELECT DIVIDEND ETF",
+  "source": "openfigi"
+ },
+ "G54950103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "14179K101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "30347G103": {
+  "ticker": "FAC",
+  "name": "FACTORIAL ENERGY INC",
+  "source": "openfigi"
+ },
+ "00534A102": {
+  "ticker": "IVVD",
+  "name": "INVIVYD INC",
+  "source": "openfigi"
+ },
+ "690370101": {
+  "ticker": "NXH",
+  "name": "NEIGHBORHOOD INTELLIGENCE IN",
+  "source": "openfigi"
+ },
+ "74347Y748": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "25461H291": {
+  "ticker": "SOXS",
+  "name": "DIREX DAI SEMI BE 3X ETF-USD",
+  "source": "openfigi"
+ },
+ "46429B655": {
+  "ticker": "FLOT",
+  "name": "ISHARES FLOATING RATE BOND E",
+  "source": "openfigi"
+ },
+ "G4977S102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "92206C813": {
+  "ticker": "VCLT",
+  "name": "VANGUARD LONG-TERM CORP BOND",
+  "source": "openfigi"
+ },
+ "G39387108": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "25460G195": {
+  "ticker": "YINN",
+  "name": "DIREXION DLY FTSE CH BL3X-UI",
+  "source": "openfigi"
+ },
+ "G7117W115": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "12662P108": {
+  "ticker": "CVI",
+  "name": "CVR ENERGY INC",
+  "source": "openfigi"
+ },
+ "G8267P108": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "21833P301": {
+  "ticker": "CRBP",
+  "name": "CORBUS PHARMACEUTICALS HOLDI",
+  "source": "openfigi"
+ },
+ "25460G286": {
+  "ticker": "TSLL",
+  "name": "DIRX DLY TSLA BUL 2X ETF-AUI",
+  "source": "openfigi"
+ },
+ "H0036K147": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "53626M104": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "26923W835": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "05965X109": {
+  "ticker": "BSAC",
+  "name": "BANCO SANTANDER-CHILE-ADR",
+  "source": "openfigi"
+ },
+ "64107N206": {
+  "ticker": "LSAK",
+  "name": "LESAKA TECHNOLOGIES INC",
+  "source": "openfigi"
+ },
+ "732908108": {
+  "ticker": "PONY",
+  "name": "PONY AI INC",
+  "source": "openfigi"
+ },
+ "74449F100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "925283103": {
+  "ticker": "VSNT",
+  "name": "VERSANT MEDIA GROUP INC",
+  "source": "openfigi"
+ },
+ "462260950": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "83417M104": {
+  "ticker": "SEDG",
+  "name": "SOLAREDGE TECHNOLOGIES INC",
+  "source": "openfigi"
+ },
+ "496719105": {
+  "ticker": "KINS",
+  "name": "KINGSTONE COS INC",
+  "source": "openfigi"
+ },
+ "233331107": {
+  "ticker": "DTE",
+  "name": "DTE ENERGY COMPANY",
+  "source": "openfigi"
+ },
+ "05351W103": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "070830104": {
+  "ticker": "BBWI",
+  "name": "BATH & BODY WORKS INC",
+  "source": "openfigi"
+ },
+ "46138E339": {
+  "ticker": "SPMO",
+  "name": "INVESCO S&P 500 MOMENTUM ETF",
+  "source": "openfigi"
+ },
+ "25460G500": {
+  "ticker": "GUSH",
+  "name": "DIREXION DAILY S&P OIL & GAS",
+  "source": "openfigi"
+ },
+ "127190304": {
+  "ticker": "CACI",
+  "name": "CACI INTERNATIONAL INC -CL A",
+  "source": "openfigi"
+ },
+ "577096100": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "668771116": {
+  "ticker": "GENVR",
+  "name": "GEN DIGITAL INC - CVR",
+  "source": "openfigi"
+ },
+ "46429B598": {
+  "ticker": "INDA",
+  "name": "ISHARES MSCI INDIA ETF",
+  "source": "openfigi"
+ },
+ "46436E551": {
+  "ticker": "XJH",
+  "name": "ISHARE ESG SS S&P MIDCAP ETF",
+  "source": "openfigi"
+ },
+ "46090F100": {
+  "ticker": "PDBC",
+  "name": "INVESCO OPTIMUM YIELD DIVERS",
+  "source": "openfigi"
+ },
+ "69012T305": {
+  "ticker": "OTLK",
+  "name": "OUTLOOK THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "75955J402": {
+  "ticker": "RLMD",
+  "name": "RELMADA THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "869367102": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "00373V100": {
+  "ticker": "ABVEF",
+  "name": "ABOVE FOOD INGREDIENTS INC",
+  "source": "openfigi"
+ },
+ "58463J304": {
+  "ticker": "MPT",
+  "name": "MEDICAL PROPERTIES TRUST INC",
+  "source": "openfigi"
+ },
+ "922908736": {
+  "ticker": "VUG",
+  "name": "VANGUARD MRNGSTAR GR ETF-SUI",
+  "source": "openfigi"
+ },
+ "67092P854": {
+  "ticker": "NUHY",
+  "name": "NUVEEN ESG HI YLD CORP BND",
+  "source": "openfigi"
+ },
+ "03237H101": {
+  "ticker": "AMLX",
+  "name": "AMYLYX PHARMACEUTICALS INC",
+  "source": "openfigi"
+ },
+ "012653101": {
+  "ticker": "ALB",
+  "name": "ALBEMARLE CORP",
+  "source": "openfigi"
+ },
+ "G77676107": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G1352R121": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "20459V105": {
+  "ticker": "GPGI",
+  "name": "GPGI INC",
+  "source": "openfigi"
+ },
+ "090040106": {
+  "ticker": "BILI",
+  "name": "BILIBILI INC-SPONSORED ADR",
+  "source": "openfigi"
+ },
+ "71654V101": {
+  "ticker": "PBR-A",
+  "name": "PETROLEO BRASIL-SP PREF  ADR",
+  "source": "openfigi"
+ },
+ "112463104": {
+  "ticker": "BKD",
+  "name": "BROOKDALE SENIOR LIVING INC",
+  "source": "openfigi"
+ },
+ "88579Y101": {
+  "ticker": "MMM",
+  "name": "3M CO",
+  "source": "openfigi"
+ },
+ "49427F108": {
+  "ticker": "KRC",
+  "name": "KILROY REALTY CORP",
+  "source": "openfigi"
+ },
+ "05587G203": {
+  "ticker": "BKTI",
+  "name": "BK TECHNOLOGIES CORP",
+  "source": "openfigi"
+ },
+ "024061103": {
+  "ticker": "DCH",
+  "name": "DAUCH CORPORATION",
+  "source": "openfigi"
+ },
+ "00704R109": {
+  "ticker": "ANL",
+  "name": "ADLAI NORTYE GROUP LTD",
+  "source": "openfigi"
+ },
+ "233051127": {
+  "ticker": "MIDE",
+  "name": "XTRAC S&P MC 400 SC&SCRN ETF",
+  "source": "openfigi"
+ },
+ "33738R621": {
+  "ticker": "RND",
+  "name": "FT BBG R&D LEADERS ETF",
+  "source": "openfigi"
+ },
+ "464286772": {
+  "ticker": "EWY",
+  "name": "ISHARES MSCI SOUTH KOREA ETF",
+  "source": "openfigi"
+ },
+ "46578C108": {
+  "ticker": "IE",
+  "name": "IVANHOE ELECTRIC INC / US",
+  "source": "openfigi"
+ },
+ "20454B104": {
+  "ticker": "CMPX",
+  "name": "COMPASS THERAPEUTICS INC",
+  "source": "openfigi"
+ },
+ "91680M107": {
+  "ticker": "UPST",
+  "name": "UPSTART HOLDINGS INC",
+  "source": "openfigi"
+ },
+ "46429B267": {
+  "ticker": "GOVT",
+  "name": "ISHARES US TREASURY BOND ETF",
+  "source": "openfigi"
+ },
+ "33734X721": {
+  "ticker": "RCTR",
+  "name": "FT BLOOMBERGNUCLEARPOWER ETF",
+  "source": "openfigi"
+ },
+ "55306N104": {
+  "ticker": "MKSI",
+  "name": "MKS INC",
+  "source": "openfigi"
+ },
+ "G13311116": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "01749D105": {
+  "ticker": "ALGM",
+  "name": "ALLEGRO MICROSYSTEMS INC",
+  "source": "openfigi"
+ },
+ "52490G102": {
+  "ticker": "LEGN",
+  "name": "LEGEND BIOTECH CORP-ADR",
+  "source": "openfigi"
+ },
+ "05464C101": {
+  "ticker": "AXON",
+  "name": "AXON ENTERPRISE INC",
+  "source": "openfigi"
+ },
+ "G75389125": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "G49667101": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "72352L106": {
+  "ticker": "PINS",
+  "name": "PINTEREST INC- CLASS A",
+  "source": "openfigi"
+ },
+ "N72482156": {
+  "ticker": null,
+  "source": "openfigi-none"
+ },
+ "531229755": {
+  "ticker": "FWONK",
+  "name": "LIBERTY MEDIA CORP-C",
+  "source": "openfigi"
+ },
+ "42727J102": {
+  "ticker": "HRTG",
+  "name": "HERITAGE INSURANCE HOLDINGS",
+  "source": "openfigi"
+ },
+ "85208P808": {
+  "ticker": "URNJ",
+  "name": "SPROTT JR URANIUM MINERS ETF",
+  "source": "openfigi"
  }
 }
