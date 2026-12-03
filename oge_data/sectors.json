@@ -119,6 +119,10 @@
 "sic": "6321",
 "sic_desc": "Accident & Health Insurance"
 },
+"AFRM": {
+"sic": "6141",
+"sic_desc": "Personal Credit Institutions"
+},
 "AGNT": {
 "sic": "6531",
 "sic_desc": "Real Estate Agents & Managers (For Others)"
@@ -146,6 +150,10 @@
 "AIN": {
 "sic": "2221",
 "sic_desc": "Broadwoven Fabric Mills, Man Made Fiber & Silk"
+},
+"AIR": {
+"sic": "3720",
+"sic_desc": "Aircraft & Parts"
 },
 "AJG": {
 "sic": "6411",
@@ -182,6 +190,10 @@
 "ALHC": {
 "sic": "6324",
 "sic_desc": "Hospital & Medical Service Plans"
+},
+"ALK": {
+"sic": "4512",
+"sic_desc": "Air Transportation, Scheduled"
 },
 "ALKS": {
 "sic": "2834",
@@ -239,6 +251,10 @@
 "sic": "6282",
 "sic_desc": "Investment Advice"
 },
+"AMPH": {
+"sic": "2834",
+"sic_desc": "Pharmaceutical Preparations"
+},
 "AMR": {
 "sic": "1221",
 "sic_desc": "Bituminous Coal & Lignite Surface Mining"
@@ -274,6 +290,10 @@
 "ANGI": {
 "sic": "7310",
 "sic_desc": "Services-Advertising"
+},
+"ANIP": {
+"sic": "2834",
+"sic_desc": "Pharmaceutical Preparations"
 },
 "AON": {
 "sic": "6411",
@@ -358,6 +378,10 @@
 "ARR": {
 "sic": "6798",
 "sic_desc": "Real Estate Investment Trusts"
+},
+"ARWR": {
+"sic": "2834",
+"sic_desc": "Pharmaceutical Preparations"
 },
 "ASML": {
 "sic": "3559",
@@ -591,6 +615,10 @@
 "sic": "6199",
 "sic_desc": "Finance Services"
 },
+"BMRN": {
+"sic": "2834",
+"sic_desc": "Pharmaceutical Preparations"
+},
 "BMY": {
 "sic": "2834",
 "sic_desc": "Pharmaceutical Preparations"
@@ -715,6 +743,10 @@
 "sic": "7374",
 "sic_desc": "Services-Computer Processing & Data Preparation"
 },
+"CASY": {
+"sic": "5500",
+"sic_desc": "Retail-Auto Dealers & Gasoline Stations"
+},
 "CAT": {
 "sic": "3531",
 "sic_desc": "Construction Machinery & Equip"
@@ -763,6 +795,10 @@
 "sic": "4899",
 "sic_desc": "Communications Services, NEC"
 },
+"CCS": {
+"sic": "1531",
+"sic_desc": "Operative Builders"
+},
 "CDNS": {
 "sic": "7372",
 "sic_desc": "Services-Prepackaged Software"
@@ -778,6 +814,10 @@
 "CEG": {
 "sic": "4911",
 "sic_desc": "Electric Services"
+},
+"CELH": {
+"sic": "2086",
+"sic_desc": "Bottled & Canned Soft Drinks & Carbonated Waters"
 },
 "CERT": {
 "sic": "7372",
@@ -854,6 +894,10 @@
 "CLX": {
 "sic": "2842",
 "sic_desc": "Specialty Cleaning, Polishing and Sanitation Preparations"
+},
+"CMC": {
+"sic": "3312",
+"sic_desc": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)"
 },
 "CMCSA": {
 "sic": "4841",
@@ -1603,6 +1647,10 @@
 "sic": "5070",
 "sic_desc": "Wholesale-Hardware & Plumbing & Heating Equipment & Supplies"
 },
+"FFIN": {
+"sic": "6022",
+"sic_desc": "State Commercial Banks"
+},
 "FFIV": {
 "sic": "3576",
 "sic_desc": "Computer Communications Equipment"
@@ -1719,6 +1767,10 @@
 "sic": "4833",
 "sic_desc": "Television Broadcasting Stations"
 },
+"FWRD": {
+"sic": "4731",
+"sic_desc": "Arrangement of  Transportation of  Freight & Cargo"
+},
 "G": {
 "sic": "8742",
 "sic_desc": "Services-Management Consulting Services"
@@ -1771,6 +1823,10 @@
 "sic": "3561",
 "sic_desc": "Pumps & Pumping Equipment"
 },
+"GH": {
+"sic": "8071",
+"sic_desc": "Services-Medical Laboratories"
+},
 "GILD": {
 "sic": "2836",
 "sic_desc": "Biological Products, (No Diagnostic Substances)"
@@ -1798,6 +1854,10 @@
 "GM": {
 "sic": "3711",
 "sic_desc": "Motor Vehicles & Passenger Car Bodies"
+},
+"GME": {
+"sic": "5734",
+"sic_desc": "Retail-Computer & Computer Software Stores"
 },
 "GNRC": {
 "sic": "3621",
@@ -1875,6 +1935,10 @@
 "sic": "7372",
 "sic_desc": "Services-Prepackaged Software"
 },
+"GWW": {
+"sic": "5000",
+"sic_desc": "Wholesale-Durable Goods"
+},
 "HAL": {
 "sic": "1389",
 "sic_desc": "Oil & Gas Field Services, NEC"
@@ -1926,6 +1990,10 @@
 "HIG": {
 "sic": "6331",
 "sic_desc": "Fire, Marine & Casualty Insurance"
+},
+"HII": {
+"sic": "3730",
+"sic_desc": "Ship & Boat Building & Repairing"
 },
 "HIW": {
 "sic": "6798",
@@ -2067,6 +2135,10 @@
 "sic": "3674",
 "sic_desc": "Semiconductors & Related Devices"
 },
+"ICLR": {
+"sic": "8731",
+"sic_desc": "Services-Commercial Physical & Biological Research"
+},
 "IDCC": {
 "sic": "6794",
 "sic_desc": "Patent Owners & Lessors"
@@ -2078,6 +2150,10 @@
 "IFF": {
 "sic": "2860",
 "sic_desc": "Industrial Organic Chemicals"
+},
+"ILMN": {
+"sic": "3826",
+"sic_desc": "Laboratory Analytical Instruments"
 },
 "INGR": {
 "sic": "2040",
@@ -2195,9 +2271,17 @@
 "sic": "7373",
 "sic_desc": "Services-Computer Integrated Systems Design"
 },
+"JLL": {
+"sic": "6531",
+"sic_desc": "Real Estate Agents & Managers (For Others)"
+},
 "JNJ": {
 "sic": "2834",
 "sic_desc": "Pharmaceutical Preparations"
+},
+"JOBY": {
+"sic": "3721",
+"sic_desc": "Aircraft"
 },
 "JOE": {
 "sic": "6552",
@@ -2218,6 +2302,10 @@
 "KBDC": {
 "sic": "",
 "sic_desc": ""
+},
+"KBR": {
+"sic": "1600",
+"sic_desc": "Heavy Construction Other Than Bldg Const - Contractors"
 },
 "KD": {
 "sic": "7373",
@@ -2250,6 +2338,10 @@
 "KLAC": {
 "sic": "3827",
 "sic_desc": "Optical Instruments & Lenses"
+},
+"KLIC": {
+"sic": "3674",
+"sic_desc": "Semiconductors & Related Devices"
 },
 "KMB": {
 "sic": "2670",
@@ -2343,6 +2435,10 @@
 "sic": "1531",
 "sic_desc": "Operative Builders"
 },
+"LGND": {
+"sic": "2834",
+"sic_desc": "Pharmaceutical Preparations"
+},
 "LH": {
 "sic": "8071",
 "sic_desc": "Services-Medical Laboratories"
@@ -2399,6 +2495,10 @@
 "sic": "4931",
 "sic_desc": "Electric & Other Services Combined"
 },
+"LOPE": {
+"sic": "8200",
+"sic_desc": "Services-Educational Services"
+},
 "LOW": {
 "sic": "5211",
 "sic_desc": "Retail-Lumber & Other Building Materials Dealers"
@@ -2406,6 +2506,10 @@
 "LPLA": {
 "sic": "6200",
 "sic_desc": "Security & Commodity Brokers, Dealers, Exchanges & Services"
+},
+"LPX": {
+"sic": "2400",
+"sic_desc": "Lumber & Wood Products (No Furniture)"
 },
 "LQDA": {
 "sic": "2834",
@@ -2699,6 +2803,10 @@
 "sic": "7389",
 "sic_desc": "Services-Business Services, NEC"
 },
+"MSEX": {
+"sic": "4941",
+"sic_desc": "Water Supply"
+},
 "MSFT": {
 "sic": "7372",
 "sic_desc": "Services-Prepackaged Software"
@@ -2891,6 +2999,10 @@
 "sic": "1531",
 "sic_desc": "Operative Builders"
 },
+"NVT": {
+"sic": "3550",
+"sic_desc": "Special Industry Machinery (No Metalworking Machinery)"
+},
 "NWN": {
 "sic": "4924",
 "sic_desc": "Natural Gas Distribution"
@@ -2931,6 +3043,10 @@
 "sic": "2834",
 "sic_desc": "Pharmaceutical Preparations"
 },
+"OI": {
+"sic": "3221",
+"sic_desc": "Glass Containers"
+},
 "OII": {
 "sic": "1389",
 "sic_desc": "Oil & Gas Field Services, NEC"
@@ -2938,6 +3054,10 @@
 "OKE": {
 "sic": "4923",
 "sic_desc": "Natural Gas Transmisison & Distribution"
+},
+"OKLO": {
+"sic": "4911",
+"sic_desc": "Electric Services"
 },
 "OKTA": {
 "sic": "7372",
@@ -2975,6 +3095,10 @@
 "sic": "3674",
 "sic_desc": "Semiconductors & Related Devices"
 },
+"OSW": {
+"sic": "7997",
+"sic_desc": "Services-Membership Sports & Recreation Clubs"
+},
 "OTIS": {
 "sic": "3600",
 "sic_desc": "Electronic & Other Electrical Equipment (No Computer Equip)"
@@ -2994,6 +3118,10 @@
 "OXY": {
 "sic": "1311",
 "sic_desc": "Crude Petroleum & Natural Gas"
+},
+"P": {
+"sic": "3572",
+"sic_desc": "Computer Storage Devices"
 },
 "PAA": {
 "sic": "4610",
@@ -3030,6 +3158,10 @@
 "PAYX": {
 "sic": "8700",
 "sic_desc": "Services-Engineering, Accounting, Research, Management"
+},
+"PB": {
+"sic": "6022",
+"sic_desc": "State Commercial Banks"
 },
 "PBH": {
 "sic": "2834",
@@ -3127,6 +3259,10 @@
 "sic": "3714",
 "sic_desc": "Motor Vehicle Parts & Accessories"
 },
+"PHM": {
+"sic": "1531",
+"sic_desc": "Operative Builders"
+},
 "PI": {
 "sic": "3679",
 "sic_desc": "Electronic Components, NEC"
@@ -3210,6 +3346,10 @@
 "POOL": {
 "sic": "5090",
 "sic_desc": "Wholesale-Misc Durable Goods"
+},
+"POST": {
+"sic": "2040",
+"sic_desc": "Grain Mill Products"
 },
 "POWI": {
 "sic": "3674",
@@ -3347,6 +3487,10 @@
 "sic": "7389",
 "sic_desc": "Services-Business Services, NEC"
 },
+"QTWO": {
+"sic": "7372",
+"sic_desc": "Services-Prepackaged Software"
+},
 "QXO": {
 "sic": "5030",
 "sic_desc": "Wholesale-Lumber & Other Construction Materials"
@@ -3418,6 +3562,10 @@
 "RF": {
 "sic": "6021",
 "sic_desc": "National Commercial Banks"
+},
+"RGA": {
+"sic": "6311",
+"sic_desc": "Life Insurance"
 },
 "RGEN": {
 "sic": "2836",
@@ -3579,6 +3727,10 @@
 "sic": "7372",
 "sic_desc": "Services-Prepackaged Software"
 },
+"SAN": {
+"sic": "6029",
+"sic_desc": "Commercial Banks, NEC"
+},
 "SANM": {
 "sic": "3672",
 "sic_desc": "Printed Circuit Boards"
@@ -3691,9 +3843,17 @@
 "sic": "1389",
 "sic_desc": "Oil & Gas Field Services, NEC"
 },
+"SLG": {
+"sic": "6798",
+"sic_desc": "Real Estate Investment Trusts"
+},
 "SLM": {
 "sic": "6141",
 "sic_desc": "Personal Credit Institutions"
+},
+"SLV": {
+"sic": "6221",
+"sic_desc": "Commodity Contracts Brokers & Dealers"
 },
 "SLVM": {
 "sic": "2621",
@@ -3803,6 +3963,10 @@
 "sic": "6361",
 "sic_desc": "Title Insurance"
 },
+"STE": {
+"sic": "3842",
+"sic_desc": "Orthopedic, Prosthetic & Surgical Appliances & Supplies"
+},
 "STEP": {
 "sic": "6282",
 "sic_desc": "Investment Advice"
@@ -3826,6 +3990,10 @@
 "STZ": {
 "sic": "2080",
 "sic_desc": "Beverages"
+},
+"SUNB": {
+"sic": "7359",
+"sic_desc": "Services-Equipment Rental & Leasing, NEC"
 },
 "SW": {
 "sic": "2650",
@@ -3899,6 +4067,10 @@
 "sic": "7370",
 "sic_desc": "Services-Computer Programming, Data Processing, Etc."
 },
+"TENB": {
+"sic": "7372",
+"sic_desc": "Services-Prepackaged Software"
+},
 "TER": {
 "sic": "3825",
 "sic_desc": "Instruments For Meas & Testing of  Electricity & Elec Signals"
@@ -3922,6 +4094,10 @@
 "THRM": {
 "sic": "3714",
 "sic_desc": "Motor Vehicle Parts & Accessories"
+},
+"THRY": {
+"sic": "7310",
+"sic_desc": "Services-Advertising"
 },
 "TILE": {
 "sic": "2273",
@@ -4075,6 +4251,10 @@
 "sic": "5812",
 "sic_desc": "Retail-Eating  Places"
 },
+"TXT": {
+"sic": "3720",
+"sic_desc": "Aircraft & Parts"
+},
 "TYL": {
 "sic": "7372",
 "sic_desc": "Services-Prepackaged Software"
@@ -4094,6 +4274,10 @@
 "UCTT": {
 "sic": "3674",
 "sic_desc": "Semiconductors & Related Devices"
+},
+"UDR": {
+"sic": "6798",
+"sic_desc": "Real Estate Investment Trusts"
 },
 "UE": {
 "sic": "6500",
@@ -4139,6 +4323,10 @@
 "sic": "4210",
 "sic_desc": "Trucking & Courier Services (No Air)"
 },
+"UPST": {
+"sic": "6199",
+"sic_desc": "Finance Services"
+},
 "UPWK": {
 "sic": "7374",
 "sic_desc": "Services-Computer Processing & Data Preparation"
@@ -4170,6 +4358,10 @@
 "V": {
 "sic": "7389",
 "sic_desc": "Services-Business Services, NEC"
+},
+"VAC": {
+"sic": "6531",
+"sic_desc": "Real Estate Agents & Managers (For Others)"
 },
 "VCEL": {
 "sic": "2836",
@@ -4367,6 +4559,10 @@
 "sic": "2860",
 "sic_desc": "Industrial Organic Chemicals"
 },
+"WLY": {
+"sic": "2731",
+"sic_desc": "Books: Publishing or  Publishing & Printing"
+},
 "WM": {
 "sic": "4953",
 "sic_desc": "Refuse Systems"
@@ -4478,6 +4674,10 @@
 "YELP": {
 "sic": "7200",
 "sic_desc": "Services-Personal Services"
+},
+"YOU": {
+"sic": "7372",
+"sic_desc": "Services-Prepackaged Software"
 },
 "YUM": {
 "sic": "5812",
