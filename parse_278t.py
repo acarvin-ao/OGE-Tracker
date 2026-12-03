@@ -78,7 +78,7 @@ SEC_URL = "https://www.sec.gov/files/company_tickers.json"
 SEC_SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 SECTOR_CACHE = DATA_DIR / "sectors.json"
 SECTOR_OVERRIDES_PATH = Path("sector_overrides.csv")
-PARSER_VERSION = 5  # bump to force re-parsing after changing the logic
+PARSER_VERSION = 6  # bump to force re-parsing after changing the logic
 
 # The fixed value bands on OGE forms. OCR often garbles the digits, so
 # parsed amounts are snapped to the nearest real band.
@@ -105,17 +105,18 @@ def page_rows(pdf_path: Path) -> tuple[list[tuple[str, bool]], int]:
         for page in pdf.pages:
             text = page.extract_text() or ""
             if len(text.strip()) >= 80:
-                found = len(parse_lines(text, 0, False))
-                dates = len(re.findall(DATE, text))
+                found = sum(1 for r in parse_lines(text, 0, False) if not r.get("garbled"))
+                dates = max(len(re.findall(DATE, text)), len(re.findall(r"(?m)^\s*\d{1,4}[.)]?\s+\S.*\$", text)))
                 electronic = "electronically signed" in text.lower() or "integrity.gov" in text.lower()
                 # Keep the text layer unless it looks like a transactions
                 # page whose rows mostly failed to parse (a garbled scan).
-                if electronic or not looks_like_transactions(text) or found >= dates * 0.6:
+                if electronic or not looks_like_transactions(text) or found >= dates * 0.9:
                     out.append((text, False))
                     continue
             ocr_text = ocr_page(page)
             ocr_count += 1
-            if len(parse_lines(ocr_text, 0, True)) >= len(parse_lines(text, 0, False)):
+            good = lambda rows: sum(1 for r in rows if not r.get("garbled"))
+            if good(parse_lines(ocr_text, 0, True)) > good(parse_lines(text, 0, False)):
                 out.append((ocr_text, True))
             else:
                 out.append((text, False))
@@ -167,14 +168,29 @@ def ocr_page(page) -> str:
 # inside descriptions. Everything around it is loose, because OCR turns
 # column borders into stray characters like | [ ) !
 DATE = r"\d{1,2}\s*/\s*\d{1,2}\s*[/1lI|]\s*\d{2,4}"
+# Looser: OCR sometimes reads the first slash as "1" or drops it ("9110/2026"
+# for 9/10/2026, "912/2026" for 9/2/2026). Only used where a row's layout
+# already says "this is the date column".
+LOOSE_DATE = r"[,.]?\d[\dlI|/,]{1,8}?\s*/?\s*20\d{2}(?!\d)"
 ROW_RE = re.compile(
     r"^\s*(?:(?P<num>\d{1,4})[.)]?\s+)?[|_\-\s]*(?P<desc>.+?)\s*[|_]?\s+"
     r"(?P<type>[A-Za-z0-9'’:.()\[\]■-]{3,20}(?:\s*\((?:partial|full)\))?)\s*[|]?\s+"
     r"(?P<date>" + DATE + r")[)!|\]:;,.]*\s+"
     r"(?:(?P<notif>yes|no|ye5|n0|na|nn|ves|vee|wee|y|n|[YVN][A-Za-z]{1,3})\b[|\]\s]*)?"
-    r"[|\[\]\s]*(?P<amount>(?:over|0ver|[$S§¢]|\d{1,3}[,.]\d{3}).*?)\s*$",
+    r"[|\[\]\s]*(?P<amount>(?:over|0ver|[$S§¢]|\d{1,3}[,.]\d{3}(?![\d.]*%)).*?)\s*$",
     re.I,
 )
+LOOSE_ROW_RE = re.compile(
+    r"^\s*(?:(?P<num>\d{1,4})[.)]?\s+|[\dnSsTt=O]{1,4}\s+)?(?P<desc>.+?)\s+"
+    r"(?P<type>[^\s]{3,20}(?:\s*\((?:partial|full)\))?)\s+"
+    r"(?P<date>" + LOOSE_DATE + r")[)!|\]:;,.]*\s+"
+    r"(?:(?P<notif>[^\s$]{1,4})\s+)?"
+    r"[|\[\]\s]*(?P<amount>(?:over|0ver|[$S§¢]).*?)\s*$",
+    re.I,
+)
+# A line that starts with a row number and ends with an amount is a row,
+# even when its middle is too garbled to read.
+NUMBERED_RE = re.compile(r"^\s*(\d{1,4})[.)]?\s+\S.*(?:\$|\bover\b|\d{1,3}[,. ]\d{3})", re.I)
 NUM_ONLY_RE = re.compile(r"^\s*(\d{1,4})[.)]?\s+(?:YES|NO|Y|N)\b", re.I)
 HEADER_HINTS = ("DESCRIPTION", "NOTIFICATION", "DAYS AGO", "Page ", "Privacy Act",
                 "OGE Form", "Endnotes", "Summary of Contents", "Filer's Information")
@@ -190,7 +206,9 @@ def classify_type(token: str) -> str | None:
     if ("rch" in t or "urcha" in t or "chas" in t or "un:h" in token.lower() or "rt:h" in token.lower()
             or re.match(r"[lid]?[op]?[ou][unr]?[cnt]?h", t)):
         return "buy"
-    if re.fullmatch(r"[s5a][ae][l1t][eo]", t):
+    if "rdla" in t or "rdlas" in t or re.search(r"r[cd]h?a?s", t):
+        return "buy"
+    if re.fullmatch(r"[s5a][aeo][l1t][eo]", t):
         return "sell"
     if t.startswith(("sal", "sa1", "5al")) or "sale" in t:
         return "sell"
@@ -226,9 +244,61 @@ def parse_amount(text: str) -> tuple[int | None, int | None, bool]:
     return band[0], band[1], exact
 
 
-def to_iso(date_text: str, year_hint: int | None = None) -> str | None:
-    m = re.match(r"(\d{1,2})/(\d{1,2})[/1lI|](\d{2,4})$", re.sub(r"\s", "", date_text))
+def month_day_candidates(md: str) -> list[tuple[int, int]]:
+    """Possible (month, day) readings of OCR text before the year, most
+    likely first. "9/10" -> 9/10; "9110" -> 9/10 (slash read as 1);
+    "912" -> 9/12 or 9/2 (slash dropped or read as 1)."""
+    md = re.sub(r"[lI|]", "/", md).strip("/")
+    out = []
+    if "/" in md:
+        a, _, b = md.partition("/")
+        if a.isdigit() and b.isdigit():
+            out.append((int(a), int(b)))
+        return out
+    if not md.isdigit():
+        return out
+    n = len(md)
+    if n == 2:
+        out.append((int(md[0]), int(md[1])))
+    elif n == 3:
+        out += [(int(md[0]), int(md[1:])), (int(md[:2]), int(md[2])), ]
+        if md[1] == "1":
+            out.append((int(md[0]), int(md[2])))
+    elif n == 4:
+        out.append((int(md[:2]), int(md[2:])))
+        if md[1] == "1":
+            out.append((int(md[0]), int(md[2:])))
+        if md[2] == "1":
+            out.append((int(md[:2]), int(md[3])))
+    elif n == 5:
+        if md[1] == "1":
+            out.append((int(md[0]), int(md[2:4])))   # rare; best effort
+        if md[2] == "1":
+            out.append((int(md[:2]), int(md[3:])))
+    return [(m, d) for m, d in out if 1 <= m <= 12 and 1 <= d <= 31]
+
+
+def to_iso(date_text: str, year_hint: int | None = None, _loose: bool = True) -> str | None:
+    compact = re.sub(r"(?<=\d),(?=\d)", "/", re.sub(r"\s", "", date_text))
+    m = re.match(r"(\d{1,2})/(\d{1,2})[/1lI|](\d{2,4})$", compact)
     if not m:
+        if not _loose:
+            return None
+        loose = re.match(r"[,.]?([\dlI|/]{2,8}?)(20\d{2})$", compact)
+        if not loose:
+            return None
+        year_txt, md = loose.group(2), loose.group(1)
+        # The slash before the year is usually there, but OCR may read it as "1".
+        if md.endswith("/"):
+            md = md[:-1]
+        elif md.endswith(("1", "l", "I", "|")):
+            md = md[:-1]
+        else:
+            return None
+        for mm_i, dd_i in month_day_candidates(md):
+            got = to_iso(f"{mm_i}/{dd_i}/{year_txt}", year_hint, _loose=False)
+            if got:
+                return got
         return None
     mm, dd, yy = m.group(1), m.group(2), m.group(3)
     if int(mm) > 12 and len(mm) == 2:          # "41/28/2025": a stray leading digit
@@ -259,6 +329,10 @@ def parse_lines(text: str, page_no: int, was_ocr: bool, year_hint: int | None = 
         if not line:
             continue
         m = ROW_RE.match(line)
+        if not (m and len(m.group("desc")) >= 2):
+            m = LOOSE_ROW_RE.match(line)
+            if m and not to_iso(m.group("date"), year_hint):
+                m = None
         if m and len(m.group("desc")) >= 2:
             low, high, exact = parse_amount(m.group("amount"))
             num = m.group("num") or pending_num
@@ -277,6 +351,24 @@ def parse_lines(text: str, page_no: int, was_ocr: bool, year_hint: int | None = 
             rows.append(last)
             pending_num = None
             continue
+        # A numbered line with an amount that neither pattern could read:
+        # keep it as a flagged row rather than losing it (or worse, gluing
+        # it onto the row above).
+        nr = NUMBERED_RE.match(line)
+        if nr and len(line) > 25 and not any(h.lower() in line.lower() for h in HEADER_HINTS):
+            amount = re.search(r"((?:over|0ver|[$S§¢]).*)$", line, re.I)
+            low, high, exact = parse_amount(amount.group(1)) if amount else (None, None, False)
+            last = {
+                "row": int(nr.group(1)), "page": page_no,
+                "description": re.sub(r"^\s*\d{1,4}[.)]?\s+", "", line)[:120],
+                "type_raw": "", "type": classify_type(line.split()[-6] if len(line.split()) > 6 else ""),
+                "date": None, "amount_min": low, "amount_max": high, "amount_exact": False,
+                "ocr": was_ocr, "garbled": True,
+            }
+            rows.append(last)
+            pending_num = None
+            last = None          # never wrap text onto a garbled row
+            continue
         # Some forms put "12  YES" on its own line above the description.
         n = NUM_ONLY_RE.match(line)
         if n and len(line) < 20:
@@ -287,13 +379,31 @@ def parse_lines(text: str, page_no: int, was_ocr: bool, year_hint: int | None = 
         # wrapped amount like "$5,000,000".
         if (last and len(line) <= 60 and not MONEY_ONLY_RE.match(line)
                 and not any(h.lower() in line.lower() for h in HEADER_HINTS)
-                and not re.search(DATE, line) and last.get("_wraps", 0) < 2):
+                and not re.search(DATE, line) and not re.match(r"\s*\d{1,4}[.)]?\s+\S", line)
+                and not re.search(r"[$§]\s?\d|\bover\b", line, re.I)
+                and last.get("_wraps", 0) < 2):
             last["description"] += " " + line
             last["_wraps"] = last.get("_wraps", 0) + 1
         else:
             last = None
-    for i, r in enumerate(rows, start=1):
+    # Row numbers run 1, 2, 3... OCR garbles some ("2S2", "3TT", "n" for 77)
+    # or drops them. Where a row's number is missing or out of sequence but
+    # its neighbors agree, infer it, and strip the garbled number from the
+    # description.
+    for i, r in enumerate(rows):
         r.pop("_wraps", None)
+        prev = rows[i - 1]["row"] if i else None
+        nxt = rows[i + 1]["row"] if i + 1 < len(rows) else None
+        if prev is None:
+            if r["row"] is None and nxt is not None:
+                r["row"] = nxt - 1
+                r["description"] = re.sub(r"^[\dnSsTt=O]{1,4}\s+", "", r["description"])
+            continue
+        if r["row"] != prev + 1 and (nxt == prev + 2 or nxt is None or r["row"] is None):
+            if r["row"] is None or nxt == prev + 2:
+                r["row"] = prev + 1
+                r["description"] = re.sub(r"^[\dnSsTt=O]{1,4}\s+", "", r["description"])
+    for i, r in enumerate(rows, start=1):
         if r["row"] is None:
             r["row"] = 10_000 + i
     return rows
@@ -338,6 +448,10 @@ def norm_tokens(name: str) -> list[str]:
     # Share-class suffixes, including OCR mangling like "INC Cl A" -> "INCCIA"
     text = re.sub(r"INC\s*C[LI1]\s*[AB]\b", "INC", text)
     text = re.sub(r"\bC[LI1]\s*[AB]\b", " ", text)
+    # Common OCR misreadings of suffixes: "Corn"/"Coro" for Corp, "Grouo" for Group
+    text = re.sub(r"\b(CORN|CORO|C0RP|CORD)\s*$", "CORP", text.strip())
+    text = re.sub(r"\bGROU[OP0]\b", "GROUP", text)
+    text = re.sub(r"(?<=[A-Z])CORN$", " CORP", text)
     # Suffixes glued on by OCR: "WALMARTINC" -> "WALMART INC"
     text = re.sub(r"(?<=[A-Z&]{3})(INC|CORP|PLC|LTD)\b", r" \1", text)
     text = text.replace("&", " & ")
@@ -540,6 +654,21 @@ def lookup_sectors(tickers: set[str], ciks: dict) -> dict:
 # Main
 # --------------------------------------------------------------------------
 
+def row_gaps(rows: list[dict]) -> tuple[int, list[int]]:
+    """Rows are numbered consecutively, so gaps are rows the parser missed.
+    Misread row numbers ("4173" for 173) would fake huge gaps, so numbers
+    that jump far past the run before them are ignored."""
+    nums = sorted({r["row"] for r in rows if r["row"] < 10_000})
+    kept = []
+    for n in nums:
+        if not kept or n - kept[-1] <= 25:
+            kept.append(n)
+    if not kept:
+        return 0, []
+    missing = sorted(set(range(kept[0], kept[-1] + 1)) - set(kept))
+    return kept[-1] - kept[0] + 1, missing
+
+
 def norm_key(text: str) -> str:
     return re.sub(r"[^A-Z0-9]", "", text.upper())
 
@@ -601,14 +730,23 @@ def main() -> int:
             parsed = parse_pdf(pdf, year_hint=int(f["date"][:4]) if f["date"][:4].isdigit() else None)
             cached = {"hash": digest, "version": PARSER_VERSION, **parsed}
             cache_path.write_text(json.dumps(cached))
+        expected, missing = row_gaps(cached["rows"])
         entry.update(rows=len(cached["rows"]), ocr_pages=cached["ocr_pages"],
-                     status="parsed" if cached["rows"] else "no rows found (may need OCR or a manual look)")
+                     expected_rows=expected, missing_rows=missing,
+                     status=("no rows found (may need OCR or a manual look)" if not cached["rows"]
+                             else f"parsed; {len(missing)} of {expected} numbered rows not found"
+                             if missing else "parsed"))
+        if missing:
+            print(f"    ! {len(missing)} of {expected} rows not found in {pdf.name}: "
+                  f"{', '.join(map(str, missing[:20]))}{' …' if len(missing) > 20 else ''}")
 
         posted = datetime.strptime(f["date"], "%Y-%m-%d").date() if re.match(r"\d{4}-\d{2}-\d{2}", f["date"]) else None
         for r in cached["rows"]:
             ticker, company, conf = matcher.match(r["description"])
             klass = asset_class(r["description"])
             reasons = []
+            if r.get("garbled"):
+                reasons.append("row partly unreadable; check the original")
             if r["ocr"]:
                 reasons.append("read by OCR")
             if not r["type"]:
