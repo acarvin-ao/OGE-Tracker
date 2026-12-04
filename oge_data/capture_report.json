@@ -1,0 +1,1098 @@
+[
+ {
+  "person": "Scott Turner",
+  "posted": "2025-03-25",
+  "doc_type": "278 Transaction",
+  "rows": 7,
+  "expected_rows": 7,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 7
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/BF782DF3A2A5684F85258C58002C87DB/$FILE/Eric-Scott-Turner-03.04.2025-278T.pdf"
+ },
+ {
+  "person": "Chris Wright",
+  "posted": "2025-04-18",
+  "doc_type": "278 Transaction",
+  "rows": 124,
+  "expected_rows": 124,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 124
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/5057175949E7195F85258C70002C8C7C/$FILE/Christopher-A-Wright-03.19.2025-278T.pdf"
+ },
+ {
+  "person": "Doug Burgum",
+  "posted": "2025-05-14",
+  "doc_type": "278 Transaction",
+  "rows": 104,
+  "expected_rows": 107,
+  "capture": 97.2,
+  "missing_rows": [
+   24,
+   61,
+   67
+  ],
+  "thin_pages": [],
+  "checks": {
+   "digital": 104
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/E15FC684C226F64785258C8A002C72AC/$FILE/Douglas-J-Burgum-04.30.2025-278T.pdf"
+ },
+ {
+  "person": "Keith Sonderling",
+  "posted": "2025-05-14",
+  "doc_type": "278 Transaction",
+  "rows": 33,
+  "expected_rows": 33,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 33
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/7ADAE025CB4460B285258C8A002C85CE/$FILE/Keith-Sonderling-04.21.2025-278T.pdf"
+ },
+ {
+  "person": "Pam Bondi",
+  "posted": "2025-05-14",
+  "doc_type": "278 Transaction",
+  "rows": 2,
+  "expected_rows": 2,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 2
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/102E39A4A731A68785258C8A002C7208/$FILE/Pam-Bondi-05.05.2025-278T.pdf"
+ },
+ {
+  "person": "Sean Duffy",
+  "posted": "2025-05-14",
+  "doc_type": "278 Transaction",
+  "rows": 38,
+  "expected_rows": 38,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 38
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/FED6F4F51D33882F85258C8A002C760E/$FILE/Sean-Duffy-04.23.2025-278T.pdf"
+ },
+ {
+  "person": "Troy Edgar",
+  "posted": "2025-05-14",
+  "doc_type": "278 Transaction",
+  "rows": 63,
+  "expected_rows": 63,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 63
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/2F120963CF1EABAE85258C8A002C7650/$FILE/Troy-D-Edgar-05.01.2025-278T.pdf"
+ },
+ {
+  "person": "Robert F. Kennedy Jr.",
+  "posted": "2025-05-17",
+  "doc_type": "278 Transaction",
+  "rows": 9,
+  "expected_rows": 9,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 9
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/B410FFBD2E16727285258C8D002C7DC5/$FILE/Robert-F-Kennedy-Jr-05.09.2025-278T.pdf"
+ },
+ {
+  "person": "Tulsi Gabbard",
+  "posted": "2025-06-03",
+  "doc_type": "278 Transaction",
+  "rows": 13,
+  "expected_rows": 13,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 13
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/B4CE0F89A53C856485258C9E002C8AF2/$FILE/Tulsi-Gabbard-05.21.2025-278T.pdf"
+ },
+ {
+  "person": "Pete Hegseth",
+  "posted": "2025-06-07",
+  "doc_type": "278 Transaction",
+  "rows": 29,
+  "expected_rows": 29,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 29
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/1D97817A20B559D085258CA2002C8C51/$FILE/Pete-Hegseth-04.11.2025-278T.pdf"
+ },
+ {
+  "person": "Linda McMahon",
+  "posted": "2025-07-11",
+  "doc_type": "278 Transaction",
+  "rows": 155,
+  "expected_rows": 155,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 155
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/F0E40BA53AD5CBA385258CC4002C8CCF/$FILE/Linda-E-McMahon-05.30.2025-278T.pdf"
+ },
+ {
+  "person": "Todd Blanche",
+  "posted": "2025-07-12",
+  "doc_type": "278 Transaction",
+  "rows": 15,
+  "expected_rows": 15,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 15
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/9E22E6BED062C62D85258CC5002C7DEA/$FILE/Todd-Blanche-06.03.2025-278T.pdf"
+ },
+ {
+  "person": "Chris Wright",
+  "posted": "2025-07-15",
+  "doc_type": "278 Transaction",
+  "rows": 173,
+  "expected_rows": 173,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 173
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/22DA3D3F7F65344C85258CC8002C8F08/$FILE/Christopher-A-Wright-04.29.2025-278T.pdf"
+ },
+ {
+  "person": "Doug Burgum",
+  "posted": "2025-07-15",
+  "doc_type": "278 Transaction",
+  "rows": 6,
+  "expected_rows": 9,
+  "capture": 66.7,
+  "missing_rows": [
+   4,
+   8,
+   9
+  ],
+  "thin_pages": [],
+  "checks": {
+   "digital": 6
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/4570FD57E16F594E85258CC8002C7DA3/$FILE/Douglas-J-Burgum-06.12.2025-278T.pdf"
+ },
+ {
+  "person": "Lee Zeldin",
+  "posted": "2025-07-15",
+  "doc_type": "278 Transaction",
+  "rows": 3,
+  "expected_rows": 3,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 3
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/2BFB742EED1C86DA85258CC8002C8F28/$FILE/Lee-Zeldin-06.17.2025-278T.pdf"
+ },
+ {
+  "person": "Howard Lutnick",
+  "posted": "2025-07-16",
+  "doc_type": "278 Transaction",
+  "rows": 10,
+  "expected_rows": 10,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 10
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/66A69EB879848CF885258CC9002C8582/$FILE/Howard-Lutnick-06.17.2025-278T.pdf"
+ },
+ {
+  "person": "Kristi Noem",
+  "posted": "2025-08-02",
+  "doc_type": "278 Transaction",
+  "rows": 1,
+  "expected_rows": 1,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/2B62CBA20DBEA2EF85258CDA002C951F/$FILE/Kristi-Noem-07.23.2025-278T.pdf"
+ },
+ {
+  "person": "Scott Bessent",
+  "posted": "2025-08-14",
+  "doc_type": "278 Transaction",
+  "rows": 24,
+  "expected_rows": 24,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 24
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/BA716BA5B423A76685258CE6002C8303/$FILE/Scott-Bessent-07.14.2025-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2025-08-19",
+  "doc_type": "278 Transaction (Amended 08/12/2025)",
+  "rows": 4,
+  "expected_rows": 45,
+  "capture": 6.7,
+  "missing_rows": [
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70
+  ],
+  "thin_pages": [],
+  "checks": {
+   "digital": 4
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/024D876AAE518C5085258CEB006E7E2E/$FILE/Donald-J-Trump-08.12.2025-278T(2)%20AMENDED.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2025-08-19",
+  "doc_type": "278 Transaction",
+  "rows": 38,
+  "expected_rows": 0,
+  "capture": null,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 38
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/5315A095A2EE1B9185258CEB006E7E36/$FILE/Donald-J-Trump-08.12.2025-278T(3).pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2025-08-19",
+  "doc_type": "278 Transaction",
+  "rows": 507,
+  "expected_rows": 507,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 30,
+   "confirmed": 435,
+   "disagreed": 7,
+   "resolved": 35
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/E9C024E25C9E4B2085258CEB006E7E23/$FILE/Donald-J-Trump-08.12.2025-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2025-09-06",
+  "doc_type": "278 Transaction",
+  "rows": 11,
+  "expected_rows": 0,
+  "capture": null,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 11
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/322B8A28DB21CC9285258CFD002C0D0B/$FILE/Donald%20J.%20Trump%209.3.25%20278-T.pdf"
+ },
+ {
+  "person": "Lori Chavez-DeRemer",
+  "posted": "2025-09-09",
+  "doc_type": "278 Transaction",
+  "rows": 100,
+  "expected_rows": 100,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 100
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/B8D0AFF6500BD71F85258D00002BFAF9/$FILE/Lori-Chavez-DeRemer-07.02.2025-278T.pdf"
+ },
+ {
+  "person": "Michael Faulkender",
+  "posted": "2025-09-09",
+  "doc_type": "278 Transaction",
+  "rows": 1,
+  "expected_rows": 1,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/AF83B6CFCFDD7C7985258D00002BFE32/$FILE/Michael-W-Faulkender-06.26.2025-278T.pdf"
+ },
+ {
+  "person": "Chris Wright",
+  "posted": "2025-09-19",
+  "doc_type": "278 Transaction",
+  "rows": 2,
+  "expected_rows": 2,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 2
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/B30D247EB32A424585258D0A002C189C/$FILE/Christopher-A-Wright-07.01.2025-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2025-11-15",
+  "doc_type": "278 Transaction",
+  "rows": 47,
+  "expected_rows": 0,
+  "capture": null,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 47
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/18353894FE440B3685258D430031A337/$FILE/Donald%20J.%20Trump%2010.20.2025%20278-T%20(2).pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2025-11-15",
+  "doc_type": "278 Transaction",
+  "rows": 63,
+  "expected_rows": 33,
+  "capture": 84.8,
+  "missing_rows": [
+   36,
+   40,
+   48,
+   49,
+   51
+  ],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 61,
+   "confirmed": 2
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/2C89623DC721F62585258D430031A32A/$FILE/Donald%20J.%20Trump%2010.20.2025%20278-T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2025-11-15",
+  "doc_type": "278 Transaction",
+  "rows": 36,
+  "expected_rows": 18,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 36
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/AA799A2729B4D1BE85258D430031A320/$FILE/Donald%20J.%20Trump%2010.17.2025%20278-T.pdf"
+ },
+ {
+  "person": "Lee Zeldin",
+  "posted": "2025-11-18",
+  "doc_type": "278 Transaction",
+  "rows": 1,
+  "expected_rows": 1,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/1F2CA5D27DDE1D9085258D460031984D/$FILE/Lee-Zeldin-09-24-2025-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2025-11-22",
+  "doc_type": "278 Transaction",
+  "rows": 25,
+  "expected_rows": 9,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 25
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/903A217DC18563EC85258D4A0031B044/$FILE/Donald%20J.%20Trump%2011.14.2025%20278-T.pdf"
+ },
+ {
+  "person": "Doug Burgum",
+  "posted": "2025-11-27",
+  "doc_type": "278 Transaction",
+  "rows": 14,
+  "expected_rows": 14,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 14
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/7C0B79B66E94715885258D4F00317C5D/$FILE/Doug-Burgum-09.18.2025-278T.pdf"
+ },
+ {
+  "person": "Howard Lutnick",
+  "posted": "2025-12-10",
+  "doc_type": "278 Transaction",
+  "rows": 10,
+  "expected_rows": 10,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 10
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/8C12E5475578E84385258D5C00345940/$FILE/Howard-Lutnick-11.05.2025-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2025-12-20",
+  "doc_type": "278 Transaction",
+  "rows": 65,
+  "expected_rows": 72,
+  "capture": 70.8,
+  "missing_rows": [
+   19,
+   20,
+   22,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   64,
+   65,
+   82,
+   83
+  ],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 43,
+   "confirmed": 18,
+   "disagreed": 4
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/87BFE542A2751E0285258D6600346FCD/$FILE/Donald%20J.%20Trump%2012.18.2025%20278-T.pdf"
+ },
+ {
+  "person": "Scott Bessent",
+  "posted": "2025-12-31",
+  "doc_type": "278 Transaction",
+  "rows": 2,
+  "expected_rows": 2,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 2
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/FE9B4FD2E26CCFAC85258D7100343B09/$FILE/Scott-Bessent-12.05.2025-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-01-16",
+  "doc_type": "278 Transaction",
+  "rows": 191,
+  "expected_rows": 191,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 26,
+   "confirmed": 128,
+   "resolved": 16,
+   "disagreed": 21
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/268353939B7DACB585258D81003471B1/$FILE/Donald-J-Trump%201.14.2026-278T.pdf"
+ },
+ {
+  "person": "Doug Burgum",
+  "posted": "2026-01-21",
+  "doc_type": "278 Transaction",
+  "rows": 3,
+  "expected_rows": 3,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 3
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/056ABAA54A1FAC1585258D8600344DDF/$FILE/Douglas-J-Burgum-11.13.2025-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-03-04",
+  "doc_type": "278 Transaction",
+  "rows": 179,
+  "expected_rows": 188,
+  "capture": 93.6,
+  "missing_rows": [
+   60,
+   67,
+   77,
+   99,
+   166,
+   167,
+   172,
+   175,
+   176,
+   177,
+   178,
+   179
+  ],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 62,
+   "confirmed": 113,
+   "resolved": 3,
+   "disagreed": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/174165F6E1E120B185258DB000347F54/$FILE/Donald%20J.%20Trump%202.26.2026%20278-T%20(1).pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-03-04",
+  "doc_type": "278 Transaction",
+  "rows": 67,
+  "expected_rows": 81,
+  "capture": 77.8,
+  "missing_rows": [
+   23,
+   26,
+   27,
+   38,
+   44,
+   46,
+   53,
+   59,
+   61,
+   62,
+   63,
+   64,
+   66,
+   67,
+   69,
+   76,
+   84,
+   87
+  ],
+  "thin_pages": [],
+  "checks": {
+   "disagreed": 4,
+   "confirmed": 29,
+   "one reading": 33,
+   "resolved": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/BCF60D94B8F1E59285258DB000347F61/$FILE/Donald%20J.%20Trump%202.26.2026%20278-T%20(2).pdf"
+ },
+ {
+  "person": "Chris Wright",
+  "posted": "2026-04-01",
+  "doc_type": "278 Transaction",
+  "rows": 2,
+  "expected_rows": 2,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 2
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/22F95E0EAFBF6F1D85258DCC002DDF75/$FILE/Christopher-A-Wright-01.13.2026-278T.pdf"
+ },
+ {
+  "person": "Linda McMahon",
+  "posted": "2026-04-01",
+  "doc_type": "278 Transaction",
+  "rows": 1,
+  "expected_rows": 1,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/6439C8BBFB85065585258DCC002DC69B/$FILE/Linda-McMahon-07.02.2025-278T.pdf"
+ },
+ {
+  "person": "Scott Turner",
+  "posted": "2026-04-01",
+  "doc_type": "278 Transaction",
+  "rows": 1,
+  "expected_rows": 1,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/3A9FB168C78ABC2885258DCC002DDC8D/$FILE/Eric-Scott-Turner-01.16.2026-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-04-25",
+  "doc_type": "278 Transaction",
+  "rows": 165,
+  "expected_rows": 175,
+  "capture": 94.3,
+  "missing_rows": [
+   11,
+   40,
+   41,
+   42,
+   43,
+   44,
+   47,
+   151,
+   153,
+   154
+  ],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 108,
+   "confirmed": 49,
+   "disagreed": 3,
+   "resolved": 5
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/CD75555856A7D2E485258DE4002DD4A0/$FILE/Donald-J-Trump-4.20.2026-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-05-14",
+  "doc_type": "278 Transaction",
+  "rows": 3614,
+  "expected_rows": 3642,
+  "capture": 99.1,
+  "missing_rows": [
+   12,
+   384,
+   671,
+   691,
+   840,
+   841,
+   842,
+   843,
+   844,
+   845,
+   848,
+   1087,
+   1182,
+   1183,
+   1184,
+   1648,
+   1846,
+   1879,
+   2676,
+   2677,
+   2686,
+   2687,
+   2688,
+   2689,
+   2771,
+   2772,
+   2773,
+   2775,
+   2869,
+   3282,
+   3365,
+   3379,
+   3484,
+   3585
+  ],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 1264,
+   "confirmed": 2077,
+   "resolved": 120,
+   "disagreed": 153
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/405E4EC4E27BE8D185258DF7002DD1C0/$FILE/Trump%2C%20Donald%20J.-05.08.2026-278T(2).pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-05-14",
+  "doc_type": "278 Transaction",
+  "rows": 53,
+  "expected_rows": 69,
+  "capture": 72.5,
+  "missing_rows": [
+   24,
+   25,
+   34,
+   47,
+   48,
+   49,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68
+  ],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 33,
+   "confirmed": 16,
+   "disagreed": 3,
+   "resolved": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/5326D3AF5BE7C25385258DF7002DD1B7/$FILE/Trump%2C%20Donald%20J.-05.08.2026-278T.pdf"
+ },
+ {
+  "person": "Doug Burgum",
+  "posted": "2026-05-21",
+  "doc_type": "278 Transaction",
+  "rows": 20,
+  "expected_rows": 20,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 20
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/4AFD3C0AAAA300E285258DFE002D984E/$FILE/Douglas-J-Burgum-02.27.2026-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-07-01",
+  "doc_type": "278 Transaction",
+  "rows": 1150,
+  "expected_rows": 1150,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 115,
+   "confirmed": 996,
+   "resolved": 13,
+   "disagreed": 26
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/F9CA13B970439E8F85258E27002DDF15/$FILE/Donald-J-Trump-06.25.2026-278T%20(2).pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-07-01",
+  "doc_type": "278 Transaction",
+  "rows": 1371,
+  "expected_rows": 1375,
+  "capture": 99.8,
+  "missing_rows": [
+   283,
+   722,
+   779
+  ],
+  "thin_pages": [],
+  "checks": {
+   "confirmed": 1107,
+   "resolved": 29,
+   "disagreed": 56,
+   "one reading": 180
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/AC43530823BD60D485258E27002DDEF7/$FILE/Donald-J-Trump-06.25.2026-278T.pdf"
+ },
+ {
+  "person": "Markwayne Mullin",
+  "posted": "2026-07-25",
+  "doc_type": "278 Transaction",
+  "rows": 68,
+  "expected_rows": 68,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 68
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/038F222E7B084F8C85258E3F002DB296/$FILE/Markwayne-Mullin-06.24.2026-278T.pdf"
+ },
+ {
+  "person": "Markwayne Mullin",
+  "posted": "2026-07-25",
+  "doc_type": "278 Transaction",
+  "rows": 30,
+  "expected_rows": 30,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 30
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/E856C1C9F19C67C785258E3F002DB290/$FILE/Markwayne-Mullin-06.26.2026-278T.pdf"
+ },
+ {
+  "person": "Doug Burgum",
+  "posted": "2026-08-05",
+  "doc_type": "278 Transaction",
+  "rows": 6,
+  "expected_rows": 6,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 6
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/B215A2D9D7B0CC0E85258E4A002D8CC2/$FILE/Douglas-J-Burgum-05.12.2026-278T.pdf"
+ },
+ {
+  "person": "Sean Duffy",
+  "posted": "2026-08-08",
+  "doc_type": "278 Transaction",
+  "rows": 1,
+  "expected_rows": 1,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/890743E0467213D285258E4D002D98F0/$FILE/Sean-Duffy-06.09.2026-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-08-22",
+  "doc_type": "278 Transaction",
+  "rows": 1029,
+  "expected_rows": 1051,
+  "capture": 97.6,
+  "missing_rows": [
+   12,
+   13,
+   59,
+   78,
+   173,
+   174,
+   175,
+   252,
+   329,
+   371,
+   396,
+   429,
+   528,
+   552,
+   571,
+   583,
+   649,
+   816,
+   817,
+   846,
+   937,
+   938,
+   1031,
+   1032,
+   1034
+  ],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 1029
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/2BF91F890F718ACB85258E5B002DE16B/$FILE/Donald-J-Trump-08.12.2026-278T.pdf"
+ },
+ {
+  "person": "Eric Ueland",
+  "posted": "2026-09-10",
+  "doc_type": "278 Transaction",
+  "rows": 37,
+  "expected_rows": 37,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 37
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/D4003325FAE6858085258E6E002DF6AB/$FILE/Eric-M-Ueland-08.06.2026-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-09-22",
+  "doc_type": "278 Transaction",
+  "rows": 1153,
+  "expected_rows": 1156,
+  "capture": 99.7,
+  "missing_rows": [
+   77,
+   254,
+   259
+  ],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 82,
+   "confirmed": 1061,
+   "disagreed": 8,
+   "resolved": 2
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/E590116FC9631E9885258E7A002DE209/$FILE/Donald-J-Trump-09.8.2026-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-10-08",
+  "doc_type": "278 Transaction",
+  "rows": 502,
+  "expected_rows": 517,
+  "capture": 97.1,
+  "missing_rows": [
+   364,
+   365,
+   366,
+   367,
+   368,
+   369,
+   370,
+   371,
+   372,
+   373,
+   374,
+   375,
+   376,
+   377,
+   379
+  ],
+  "thin_pages": [
+   13
+  ],
+  "checks": {
+   "confirmed": 453,
+   "resolved": 10,
+   "disagreed": 2,
+   "one reading": 37
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/0BDCCCE7DE13AEFA85258E8A002DE2B5/$FILE/Donald-J-Trump.09.17.2026-278T.pdf"
+ },
+ {
+  "person": "Donald J. Trump",
+  "posted": "2026-11-19",
+  "doc_type": "278 Transaction",
+  "rows": 751,
+  "expected_rows": 751,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "one reading": 81,
+   "confirmed": 501,
+   "resolved": 157,
+   "disagreed": 12
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/20A6220DE9740AF085258EB400334364/$FILE/Donald-J-Trump-11.01.2026-278T%20optimized%20version.pdf"
+ },
+ {
+  "person": "Lee Zeldin",
+  "posted": "2026-11-21",
+  "doc_type": "278 Transaction",
+  "rows": 1,
+  "expected_rows": 1,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 1
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/F6D7A4BD04B7AEE685258EB600334EBA/$FILE/Lee-Zeldin-10.19.2026-278T.pdf"
+ },
+ {
+  "person": "Doug Burgum",
+  "posted": "2026-11-26",
+  "doc_type": "278 Transaction",
+  "rows": 2,
+  "expected_rows": 2,
+  "capture": 100.0,
+  "missing_rows": [],
+  "thin_pages": [],
+  "checks": {
+   "digital": 2
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/C3A67886D03C683985258EBB00331765/$FILE/Douglas-J-Burgum-08.31.2026-278T.pdf"
+ },
+ {
+  "person": "Doug Burgum",
+  "posted": "2026-11-26",
+  "doc_type": "278 Transaction",
+  "rows": 27,
+  "expected_rows": 28,
+  "capture": 96.4,
+  "missing_rows": [
+   19
+  ],
+  "thin_pages": [],
+  "checks": {
+   "digital": 27
+  },
+  "url": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index/E17EA676768FB1EE85258EBB0033176B/$FILE/Douglas-J-Burgum-08.31.2026-278T(1).pdf"
+ }
+]

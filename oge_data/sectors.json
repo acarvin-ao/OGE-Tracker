@@ -571,6 +571,10 @@
 "sic": "3826",
 "sic_desc": "Laboratory Analytical Instruments"
 },
+"BJ": {
+"sic": "5331",
+"sic_desc": "Retail-Variety Stores"
+},
 "BJRI": {
 "sic": "5812",
 "sic_desc": "Retail-Eating  Places"
@@ -622,6 +626,10 @@
 "BMY": {
 "sic": "2834",
 "sic_desc": "Pharmaceutical Preparations"
+},
+"BNL": {
+"sic": "6798",
+"sic_desc": "Real Estate Investment Trusts"
 },
 "BNY": {
 "sic": "6022",
@@ -958,6 +966,10 @@
 "COHR": {
 "sic": "3827",
 "sic_desc": "Optical Instruments & Lenses"
+},
+"COHU": {
+"sic": "3825",
+"sic_desc": "Instruments For Meas & Testing of  Electricity & Elec Signals"
 },
 "COIN": {
 "sic": "6199",
@@ -1311,6 +1323,10 @@
 "sic": "2821",
 "sic_desc": "Plastic Materials, Synth Resins & Nonvulcan Elastomers"
 },
+"DOX": {
+"sic": "7371",
+"sic_desc": "Services-Computer Programming Services"
+},
 "DPZ": {
 "sic": "5140",
 "sic_desc": "Wholesale-Groceries & Related Products"
@@ -1343,6 +1359,10 @@
 "sic": "8090",
 "sic_desc": "Services-Misc Health & Allied Services, NEC"
 },
+"DVLT": {
+"sic": "7389",
+"sic_desc": "Services-Business Services, NEC"
+},
 "DVN": {
 "sic": "1311",
 "sic_desc": "Crude Petroleum & Natural Gas"
@@ -1366,6 +1386,10 @@
 "EBAY": {
 "sic": "7389",
 "sic_desc": "Services-Business Services, NEC"
+},
+"EBC": {
+"sic": "6035",
+"sic_desc": "Savings Institution, Federally Chartered"
 },
 "ECG": {
 "sic": "1531",
@@ -2007,6 +2031,10 @@
 "sic": "3663",
 "sic_desc": "Radio & Tv Broadcasting & Communications Equipment"
 },
+"HLNE": {
+"sic": "6282",
+"sic_desc": "Investment Advice"
+},
 "HLT": {
 "sic": "7011",
 "sic_desc": "Hotels & Motels"
@@ -2230,6 +2258,10 @@
 "ITW": {
 "sic": "3560",
 "sic_desc": "General Industrial Machinery & Equipment"
+},
+"IVZ": {
+"sic": "6282",
+"sic_desc": "Investment Advice"
 },
 "J": {
 "sic": "1600",
@@ -2950,6 +2982,10 @@
 "NRG": {
 "sic": "4911",
 "sic_desc": "Electric Services"
+},
+"NRSN": {
+"sic": "2834",
+"sic_desc": "Pharmaceutical Preparations"
 },
 "NSC": {
 "sic": "4011",
