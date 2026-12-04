@@ -241,6 +241,78 @@
       "tickers": [],
       "components": [],
       "why": "Sets the federal budget and reviews all major regulations, so its reach is government-wide; add tickers for specific matters."
+    },
+    {
+      "name": "EPA",
+      "sectors": [
+        "Oil & gas",
+        "Chemicals & materials",
+        "Utilities & power",
+        "Autos & vehicles"
+      ],
+      "tickers": [],
+      "components": [],
+      "why": "Sets emissions, chemical and vehicle pollution rules for energy, chemical and auto companies."
+    },
+    {
+      "name": "SBA",
+      "sectors": [
+        "Banks & lending"
+      ],
+      "tickers": [],
+      "components": [],
+      "why": "Guarantees small-business loans made through banks and other lenders."
+    },
+    {
+      "name": "USTR",
+      "sectors": [
+        "Autos & vehicles",
+        "Mining & metals",
+        "Semiconductors & electronics",
+        "Food, agriculture & tobacco"
+      ],
+      "tickers": [],
+      "components": [],
+      "why": "Negotiates trade deals and tariffs, which hit automakers, metals, chips and farm exports hardest."
+    },
+    {
+      "name": "CIA",
+      "sectors": [],
+      "tickers": [
+        "PLTR"
+      ],
+      "components": [],
+      "why": "Buys data-analysis and technology services; add tickers for other known contractors."
+    },
+    {
+      "name": "ODNI",
+      "sectors": [
+        "Software & internet",
+        "Aerospace & defense"
+      ],
+      "tickers": [],
+      "components": [
+        {
+          "match": "Federal Housing Finance",
+          "sectors": [
+            "Real estate & homebuilding",
+            "Banks & lending"
+          ],
+          "tickers": [
+            "FNMA",
+            "FMCC"
+          ],
+          "why": "FHFA regulates Fannie Mae, Freddie Mac and the home-loan banks."
+        }
+      ],
+      "why": "Oversees intelligence agencies that buy software, satellites and data from contractors."
+    },
+    {
+      "name": "White House",
+      "sectors": [],
+      "tickers": [],
+      "components": [],
+      "why": "The Vice President's and Chief of Staff's reach is government-wide; add tickers for specific matters."
     }
   ]
 }

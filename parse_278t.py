@@ -78,7 +78,7 @@ SEC_URL = "https://www.sec.gov/files/company_tickers.json"
 SEC_SUBMISSIONS = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
 SECTOR_CACHE = DATA_DIR / "sectors.json"
 SECTOR_OVERRIDES_PATH = Path("sector_overrides.csv")
-PARSER_VERSION = 6  # bump to force re-parsing after changing the logic
+PARSER_VERSION = 7  # bump to force re-parsing after changing the logic
 
 # The fixed value bands on OGE forms. OCR often garbles the digits, so
 # parsed amounts are snapped to the nearest real band.
@@ -96,62 +96,85 @@ def looks_like_transactions(text: str) -> bool:
     return len(re.findall(r"\$\s?\d", text)) >= 3 or len(re.findall(r"\d{1,2}/\d{1,2}/\d{2,4}", text)) >= 3
 
 
-def page_rows(pdf_path: Path) -> tuple[list[tuple[str, bool]], int]:
-    """Return (text, was_ocr) per page. A page is OCRed when it has no text
-    layer, or when its text layer is too garbled to yield any rows (some
-    scans come with poor built-in OCR)."""
-    out, ocr_count = [], 0
-    with pdfplumber.open(pdf_path) as pdf:
-        for page in pdf.pages:
-            text = page.extract_text() or ""
-            if len(text.strip()) >= 80:
-                found = sum(1 for r in parse_lines(text, 0, False) if not r.get("garbled"))
-                dates = max(len(re.findall(DATE, text)), len(re.findall(r"(?m)^\s*\d{1,4}[.)]?\s+\S.*\$", text)))
-                electronic = "electronically signed" in text.lower() or "integrity.gov" in text.lower()
-                # Keep the text layer unless it looks like a transactions
-                # page whose rows mostly failed to parse (a garbled scan).
-                if electronic or not looks_like_transactions(text) or found >= dates * 0.9:
-                    out.append((text, False))
-                    continue
-            ocr_text = ocr_page(page)
-            ocr_count += 1
-            good = lambda rows: sum(1 for r in rows if not r.get("garbled"))
-            if good(parse_lines(ocr_text, 0, True)) > good(parse_lines(text, 0, False)):
-                out.append((ocr_text, True))
-            else:
-                out.append((text, False))
-    return out, ocr_count
-
-
 _ocr_warned = False
+
+
+def _long_runs(mask, k, axis):
+    """Pixels that belong to an unbroken dark run at least k long."""
+    import numpy as np
+    m = mask if axis == 1 else mask.T
+    h, w = m.shape
+    if w < k:
+        return np.zeros_like(mask)
+    cs = np.zeros((h, w + 1), dtype=np.int32)
+    cs[:, 1:] = np.cumsum(m, axis=1)
+    starts = (cs[:, k:] - cs[:, :-k]) == k
+    cover = np.zeros((h, w + 1), dtype=np.int32)
+    cover[:, :w - k + 1] += starts
+    cover[:, k:] -= starts
+    covered = np.cumsum(cover, axis=1)[:, :w] > 0
+    return covered if axis == 1 else covered.T
 
 
 def remove_rules(image):
     """Erase table grid lines, which otherwise wreck Tesseract's reading of
-    the rows between them."""
+    the rows between them. Only pixels in long straight runs are erased, so
+    letters touching a line survive."""
     try:
         import numpy as np
         from PIL import Image
     except ImportError:
         return image
     a = np.array(image.convert("L"))
-    dark = a < 160
-    a = a.copy()
-    for r in np.where(dark.mean(axis=1) > 0.35)[0]:
-        a[max(r - 1, 0):r + 2, :] = 255
-    for c in np.where(dark.mean(axis=0) > 0.35)[0]:
-        a[:, max(c - 1, 0):c + 2] = 255
-    return Image.fromarray(a)
+    dark = a < 170
+    lines = (_long_runs(dark, max(25, int(a.shape[1] * 0.04)), 1)
+             | _long_runs(dark, max(25, int(a.shape[0] * 0.04)), 0))
+    lines = lines | np.roll(lines, 1, 0) | np.roll(lines, -1, 0)
+    out = a.copy()
+    out[lines] = 255
+    return Image.fromarray(out)
 
 
-def ocr_page(page) -> str:
+def _words_to_lines(image, psm: int) -> str:
+    """OCR word by word, then rebuild table rows from the words' positions.
+    Works better than Tesseract's own line order on wide, sparse tables."""
+    import statistics
+    import pytesseract
+    d = pytesseract.image_to_data(image, config=f"--psm {psm}", output_type=pytesseract.Output.DICT)
+    words = [(d["top"][i] + d["height"][i] / 2, d["left"][i], d["height"][i], t.strip())
+             for i, t in enumerate(d["text"]) if t.strip()]
+    if not words:
+        return ""
+    tall = statistics.median(w[2] for w in words)
+    words.sort()
+    lines, cur, center = [], [], None
+    for y, x, _, t in words:
+        if center is None or abs(y - center) <= tall * 0.6:
+            cur.append((x, t))
+            center = y if center is None else center + (y - center) / len(cur)
+        else:
+            lines.append(cur)
+            cur, center = [(x, t)], y
+    lines.append(cur)
+    return "\n".join(" ".join(t for _, t in sorted(line)) for line in lines)
+
+
+def ocr_page(page, year_hint: int | None = None) -> str:
     global _ocr_warned
     try:
         import pytesseract
         image = remove_rules(page.to_image(resolution=300).original)
-        # psm 6 = treat the page as one uniform block, which keeps table
-        # rows on single lines.
-        return pytesseract.image_to_string(image, config="--psm 6")
+        # psm 6 = read the page as one block, which keeps table rows on
+        # single lines. If that reads poorly, also try rebuilding rows from
+        # word positions, and keep whichever passes the form's checks better.
+        first = pytesseract.image_to_string(image, config="--psm 6")
+        rows = parse_lines(first, 0, True, year_hint)
+        valid = sum(1 for r in rows if row_score(r, year_hint) >= FULLY_VALID)
+        if rows and valid >= 0.8 * len(rows):
+            return first
+        second = _words_to_lines(image, 11)
+        valid2 = sum(1 for r in parse_lines(second, 0, True, year_hint) if row_score(r, year_hint) >= FULLY_VALID)
+        return second if valid2 > valid else first
     except Exception as err:
         if not _ocr_warned:
             print(f"  ! OCR unavailable ({err}); scanned pages will be skipped")
@@ -343,6 +366,11 @@ def parse_lines(text: str, page_no: int, was_ocr: bool, year_hint: int | None = 
                 "type_raw": m.group("type"),
                 "type": classify_type(m.group("type")),
                 "date": to_iso(m.group("date"), year_hint),
+                # Readings that needed guesswork, which the other reading of
+                # the page can overrule without counting as a disagreement.
+                "date_guessed": not re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", re.sub(r"\s", "", m.group("date"))),
+                "type_guessed": re.sub(r"[^a-z() ]", "", m.group("type").lower()).strip()
+                                not in ("purchase", "sale", "sale (partial)", "exchange"),
                 "amount_min": low,
                 "amount_max": high,
                 "amount_exact": exact,
@@ -409,13 +437,170 @@ def parse_lines(text: str, page_no: int, was_ocr: bool, year_hint: int | None = 
     return rows
 
 
+# --------------------------------------------------------------------------
+# Cross-checking two readings of each scanned page
+# --------------------------------------------------------------------------
+# A scanned report usually comes with the scanner's own text layer, and we
+# can run our own OCR too. Each scanned page is read both ways; the two sets
+# of rows are lined up by row number and compared. Rows the readings agree
+# on are confirmed. Where they differ, the reading that passes the form's
+# own rules (a real date, a real OGE value band, buy/sell, a readable name)
+# wins; if both or neither pass, the row is flagged for a human to check.
+
+FULLY_VALID = 4.0
+
+
+def row_score(r: dict, year_hint: int | None) -> float:
+    """How well a parsed row fits the 278-T form's rules (max 4)."""
+    score = 0.0
+    if r["date"] and (not year_hint or year_hint - 1 <= int(r["date"][:4]) <= year_hint):
+        score += 1
+    if r["type"]:
+        score += 1
+    if r["amount_min"] is not None:
+        score += 1 if r["amount_exact"] else 0.5
+    desc = r["description"].replace(" ", "")
+    if len(desc) >= 3 and sum(c.isalpha() for c in desc) / len(desc) >= 0.7:
+        score += 1
+    if r.get("garbled"):
+        score -= 1
+    return score
+
+
+def _field_values(r: dict, year_hint: int | None) -> dict:
+    """The row's trade details, with values that break the form's rules
+    treated as unread."""
+    d = r["date"]
+    if d and year_hint and not (year_hint - 1 <= int(d[:4]) <= year_hint):
+        d = None
+    return {"type": r["type"], "date": d,
+            "amount": (r["amount_min"], r["amount_max"]) if r["amount_min"] is not None and r["amount_exact"] else None}
+
+
+def merge_readings(a: dict, b: dict, year_hint: int | None) -> dict:
+    """Combine two readings of the same numbered row, field by field."""
+    sa, sb = row_score(a, year_hint), row_score(b, year_hint)
+    base, other = (a, b) if sa >= sb else (b, a)
+    fa, fo = _field_values(base, year_hint), _field_values(other, year_hint)
+    out = dict(base)
+    filled, conflicts = [], []
+    for field in ("type", "date", "amount"):
+        mine, theirs = fa[field], fo[field]
+        if mine == theirs:
+            continue
+        guessed = f"{field}_guessed"
+        if (mine is not None and theirs is not None and field != "amount"
+                and base.get(guessed) and not other.get(guessed)):
+            # This reading had to guess (e.g. "912/2026": 9/12 or 9/2?); the
+            # other read the field cleanly, so trust it.
+            out[field] = theirs
+            out[guessed] = False
+            filled.append(field)
+            continue
+        if (mine is not None and theirs is not None and field != "amount"
+                and other.get(guessed) and not base.get(guessed)):
+            continue
+        if mine is None and theirs is not None:
+            filled.append(field)
+            if field == "amount":
+                out["amount_min"], out["amount_max"], out["amount_exact"] = theirs[0], theirs[1], True
+            else:
+                out[field] = theirs
+        elif mine is not None and theirs is not None:
+            conflicts.append(field)
+    if conflicts:
+        out["check"] = "disagreed"
+        out["other_reading"] = {k: other[k] for k in ("description", "type", "date", "amount_min", "amount_max")}
+        out["conflicts"] = conflicts
+    elif filled:
+        out["check"] = "resolved"        # one reading filled in what the other couldn't read
+    else:
+        out["check"] = "confirmed"
+    if out.get("garbled") and not conflicts and _field_values(out, year_hint)["type"] and out["date"]:
+        out["garbled"] = False
+    return out
+
+
+def reconcile(text_rows: list[dict], ocr_rows: list[dict], year_hint: int | None) -> tuple[list[dict], Counter]:
+    stats = Counter()
+    by_text = {r["row"]: r for r in text_rows if r["row"] < 10_000}
+    by_ocr = {r["row"]: r for r in ocr_rows if r["row"] < 10_000}
+    numbers = set(by_text) | set(by_ocr)
+    # Keep to the row numbers this page plausibly holds; a misread number
+    # from one reading shouldn't invent a row that belongs elsewhere.
+    anchor = sorted(by_text) if len(by_text) >= 3 else sorted(by_ocr)
+    if len(anchor) >= 3:
+        lo, hi = anchor[0] - 2, anchor[-1] + 2
+        numbers = {n for n in numbers if lo <= n <= hi}
+    merged = []
+    for n in sorted(numbers):
+        a, b = by_text.get(n), by_ocr.get(n)
+        if a and b:
+            pick = merge_readings(a, b, year_hint)
+        else:
+            pick = dict(a or b)
+            pick["check"] = "one reading"
+        stats[pick["check"]] += 1
+        merged.append(pick)
+    extras = [dict(r, check="one reading") for r in (text_rows if len(by_text) >= len(by_ocr) else ocr_rows)
+              if r["row"] >= 10_000]
+    stats["one reading"] += len(extras)
+    return merged + extras, stats
+
+
 def parse_pdf(pdf_path: Path, year_hint: int | None = None) -> dict:
-    pages, ocr_pages = page_rows(pdf_path)
-    rows = []
-    for page_no, (text, was_ocr) in enumerate(pages, start=1):
-        rows += parse_lines(text, page_no, was_ocr, year_hint)
-    return {"rows": rows, "pages": len(pages), "ocr_pages": ocr_pages,
-            "empty_pages": sum(1 for t, _ in pages if not t.strip())}
+    rows, stats, page_counts = [], Counter(), []
+    ocr_pages = empty_pages = dual_pages = 0
+    with pdfplumber.open(pdf_path) as pdf:
+        for page_no, page in enumerate(pdf.pages, start=1):
+            text = page.extract_text() or ""
+            has_text = len(text.strip()) >= 80
+            electronic = "electronically signed" in text.lower() or "integrity.gov" in text.lower()
+            scanned = bool(page.images) and not electronic
+            text_rows = parse_lines(text, page_no, False, year_hint) if has_text else []
+            if has_text and (electronic or not scanned or not looks_like_transactions(text)):
+                # Born-digital page (or a cover/endnote page): one reading is exact.
+                page_rows = text_rows
+                for r in page_rows:
+                    r["check"] = "digital"
+            else:
+                ocr_text = ocr_page(page, year_hint)
+                ocr_pages += 1
+                ocr_rows = parse_lines(ocr_text, page_no, True, year_hint)
+                if text_rows and ocr_rows:
+                    dual_pages += 1
+                    page_rows, page_stats = reconcile(text_rows, ocr_rows, year_hint)
+                    stats.update(page_stats)
+                else:
+                    page_rows = text_rows or ocr_rows
+                    for r in page_rows:
+                        r["check"] = "one reading"
+                    stats["one reading"] += len(page_rows)
+                if not text.strip() and not ocr_text.strip():
+                    empty_pages += 1
+            rows += page_rows
+            page_counts.append(len(page_rows))
+    # A row number should appear once per report. If a misread number made
+    # one appear twice, keep the better-checked reading.
+    rank = {"digital": 4, "confirmed": 3, "resolved": 2, "one reading": 1, "disagreed": 0}
+    best = {}
+    for r in rows:
+        if r["row"] >= 10_000:
+            continue
+        cur = best.get(r["row"])
+        if cur is None or (rank.get(r.get("check"), 0), row_score(r, year_hint)) > (rank.get(cur.get("check"), 0), row_score(cur, year_hint)):
+            best[r["row"]] = r
+    keep = {id(r) for r in best.values()}
+    rows = [r for r in rows if r["row"] >= 10_000 or id(r) in keep]
+    # A full page of trades holds a steady number of rows; a page with far
+    # fewer than usual (other than the last) probably lost some.
+    busy = [n for n in page_counts if n >= 5]
+    typical = sorted(busy)[len(busy) // 2] if busy else 0
+    last_with_rows = max((i for i, n in enumerate(page_counts) if n), default=-1)
+    thin_pages = [i + 1 for i, n in enumerate(page_counts)
+                  if typical >= 10 and 0 < n < typical * 0.7 and i < last_with_rows]
+    return {"rows": rows, "pages": len(page_counts), "ocr_pages": ocr_pages, "dual_pages": dual_pages,
+            "checks": dict(stats), "thin_pages": thin_pages, "empty_pages": empty_pages}
 
 
 # --------------------------------------------------------------------------
@@ -654,6 +839,47 @@ def lookup_sectors(tickers: set[str], ciks: dict) -> dict:
 # Main
 # --------------------------------------------------------------------------
 
+LOW_CAPTURE = 98.0   # percent of numbered rows read; below this, the alert calls it out
+
+
+def capture_summary(f: dict, entry: dict) -> str:
+    c = entry.get("checks", {})
+    confirmed = c.get("confirmed", 0) + c.get("digital", 0)
+    flagged = c.get("disagreed", 0)
+    rate = entry.get("capture")
+    head = f"{f['person']}, {f['doc_type']} posted {f['date']}: "
+    if rate is None:
+        return "!! " + head + "no numbered rows found; check this report by hand"
+    line = (f"{head}{entry['expected_rows'] - len(entry['missing_rows'])} of {entry['expected_rows']} rows read "
+            f"({rate:g}%); {confirmed} confirmed, {c.get('resolved', 0)} resolved by the form's rules, "
+            f"{flagged} disagreements to check, {c.get('one reading', 0)} read only once")
+    if rate < LOW_CAPTURE or entry.get("thin_pages"):
+        line = "!! LOW CAPTURE: " + line
+        if entry.get("missing_rows"):
+            line += f". Missing rows: {', '.join(map(str, entry['missing_rows'][:15]))}"
+        if entry.get("thin_pages"):
+            line += f". Thin pages: {', '.join(map(str, entry['thin_pages']))}"
+    return line
+
+
+def write_capture_report(out_filings: list[dict], capture_lines: list[str]) -> None:
+    """Save a capture report for every transaction report, and alert on the
+    ones first seen recently."""
+    report = [{k: e.get(k) for k in ("person", "posted", "doc_type", "rows", "expected_rows", "capture",
+                                     "missing_rows", "thin_pages", "checks", "url")}
+              for e in out_filings if e["is_278t"] and e.get("expected_rows") is not None]
+    (DATA_DIR / "capture_report.json").write_text(json.dumps(report, indent=1))
+    low = [r for r in report if r["capture"] is not None and r["capture"] < LOW_CAPTURE]
+    print(f"\nCapture check: {len(report)} transaction reports; {len(low)} below {LOW_CAPTURE:g}% "
+          f"(details in oge_data/capture_report.json)")
+    url, email = os.environ.get("NOTIFY_URL", "").strip(), os.environ.get("NOTIFY_EMAIL", "").strip()
+    if capture_lines and (url or email):
+        import oge_watch
+        lines = sorted(capture_lines, key=lambda l: not l.startswith("!!"))
+        title = "OGE capture check: problems found" if lines[0].startswith("!!") else "OGE capture check: all rows read"
+        oge_watch.notify(url or oge_watch.DEFAULT_NTFY, "\n\n".join(lines), email, title=title)
+
+
 def row_gaps(rows: list[dict]) -> tuple[int, list[int]]:
     """Rows are numbered consecutively, so gaps are rows the parser missed.
     Misread row numbers ("4173" for 173) would fake huge gaps, so numbers
@@ -705,6 +931,9 @@ def main() -> int:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     out_filings, transactions, unmatched, used_cache = [], [], Counter(), set()
+    # Reports first found in the last few days get a capture report by alert.
+    recent_cutoff = (datetime.now() - timedelta(days=3)).strftime("%Y-%m-%d")
+    capture_lines = []
     for f in sorted(filings, key=lambda r: (r["date"], r["person"])):
         filing_id = hashlib.sha1(f"{f['person']}|{f['date']}|{f['doc_type']}|{f['pdf_url'] or f['request_url']}".encode()).hexdigest()[:10]
         entry = {
@@ -731,14 +960,21 @@ def main() -> int:
             cached = {"hash": digest, "version": PARSER_VERSION, **parsed}
             cache_path.write_text(json.dumps(cached))
         expected, missing = row_gaps(cached["rows"])
+        checks = Counter(r.get("check", "digital") for r in cached["rows"])
         entry.update(rows=len(cached["rows"]), ocr_pages=cached["ocr_pages"],
                      expected_rows=expected, missing_rows=missing,
+                     thin_pages=cached.get("thin_pages", []), checks=dict(checks),
+                     capture=round(100 * (expected - len(missing)) / expected, 1) if expected else None,
                      status=("no rows found (may need OCR or a manual look)" if not cached["rows"]
                              else f"parsed; {len(missing)} of {expected} numbered rows not found"
                              if missing else "parsed"))
         if missing:
             print(f"    ! {len(missing)} of {expected} rows not found in {pdf.name}: "
                   f"{', '.join(map(str, missing[:20]))}{' …' if len(missing) > 20 else ''}")
+        if cached.get("thin_pages"):
+            print(f"    ! pages with fewer rows than usual in {pdf.name}: {', '.join(map(str, cached['thin_pages']))}")
+        if f.get("first_seen", "")[:10] >= recent_cutoff:
+            capture_lines.append(capture_summary(f, entry))
 
         posted = datetime.strptime(f["date"], "%Y-%m-%d").date() if re.match(r"\d{4}-\d{2}-\d{2}", f["date"]) else None
         for r in cached["rows"]:
@@ -747,8 +983,14 @@ def main() -> int:
             reasons = []
             if r.get("garbled"):
                 reasons.append("row partly unreadable; check the original")
-            if r["ocr"]:
-                reasons.append("read by OCR")
+            check = r.get("check", "one reading" if r["ocr"] else "digital")
+            if check == "disagreed":
+                o = r.get("other_reading", {})
+                reasons.append(f"two readings of the scan disagree on {' and '.join(r.get('conflicts', ['details']))} (other reading: "
+                               f"{o.get('description', '')[:40]}, {o.get('type') or '?'}, {o.get('date') or '?'}, "
+                               f"{'$' + format(o['amount_min'], ',') if o.get('amount_min') else '?'}); check the original")
+            elif check == "one reading":
+                reasons.append("scanned page read only once; not cross-checked")
             if not r["type"]:
                 reasons.append("unclear buy/sell")
             if r["amount_min"] is None:
@@ -783,6 +1025,7 @@ def main() -> int:
                 "amount_min": r["amount_min"],
                 "amount_max": r["amount_max"],
                 "review": reasons,
+                "check": check,
                 "page": r["page"],
                 "row": r["row"],
             })
@@ -829,7 +1072,8 @@ def main() -> int:
     # can say so; then anyone found in filings who has since been removed.
     for p in oge_watch.PEOPLE:
         seen.add(p["label"])
-        people.append({"name": p["label"], "role": p["role"], "agency": p.get("agency", "")})
+        people.append({"name": p["label"], "role": p["role"], "agency": p.get("agency", ""),
+                       "start": p.get("start"), "end": p.get("end"), "approx": p.get("approx", False)})
     for f in sorted(filings, key=lambda f: order.get(f["person"], 10_000)):
         if f["person"] not in seen:
             seen.add(f["person"])
@@ -857,6 +1101,8 @@ def main() -> int:
 
     flagged = sum(1 for t in transactions if t["review"])
     matched = sum(1 for t in transactions if t["ticker"])
+    write_capture_report(out_filings, capture_lines)
+
     if dropped:
         print(f"\n(Skipped {dropped} trades repeated in amended or re-posted reports.)")
     print(f"\n{len(transactions)} transactions from {sum(1 for e in out_filings if e['rows'])} reports; "

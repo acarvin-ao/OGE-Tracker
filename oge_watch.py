@@ -73,85 +73,113 @@ from pathlib import Path
 # request. Roster as of November 2026. Entries marked "unverified" were not
 # re-checked against a recent source; if a name is wrong the watcher simply
 # finds no filings for it.
-def P(label, role, agency, search, first):
-    return {"label": label, "role": role, "agency": agency, "search": search, "first": first}
+def P(label, role, agency, search, first, start=None, end=None, approx=False):
+    """start/end: dates in office (YYYY-MM-DD, or YYYY-MM when only the
+    month is known); end None means still serving; start None for nominees.
+    approx marks dates inferred from news reports rather than stated."""
+    return {"label": label, "role": role, "agency": agency, "search": search, "first": first,
+            "start": start, "end": end, "approx": approx}
 
 
+# Grouped by agency, in the order agencies appear on the page. Within an
+# agency, a current head is listed next to the person they replaced.
+# Dates: Senate.gov, agency releases and Wikipedia's appointment lists,
+# checked December 2026.
 PEOPLE = [
-    P("Donald J. Trump", "President", "White House", "Trump", r"^Donald"),
+    # ---- White House ----
+    P("Donald J. Trump", "President", "White House", "Trump", r"^Donald", "2025-01-20"),
+    P("JD Vance", "Vice President", "White House", "Vance", r"^(James|JD|J\.? ?D)", "2025-01-20"),
+    P("Susie Wiles", "White House Chief of Staff", "White House", "Wiles", r"^Susa?n?|^Susie", "2025-01-20"),
 
-    # ---- Cabinet secretaries (current) ----
-    P("Marco Rubio", "Secretary of State", "State", "Rubio", r"^Marco"),
-    P("Scott Bessent", "Secretary of the Treasury", "Treasury", "Bessent", r"^(Scott|William)"),
-    P("Pete Hegseth", "Secretary of Defense / War", "Defense", "Hegseth", r"^Pete"),
-    P("Todd Blanche", "Attorney General (from Aug 2026); earlier Deputy Attorney General", "Justice", "Blanche", r"^Todd"),
-    P("Doug Burgum", "Secretary of the Interior", "Interior", "Burgum", r"^Doug"),
-    P("Brooke Rollins", "Secretary of Agriculture", "Agriculture", "Rollins", r"^Brooke"),
-    P("Howard Lutnick", "Secretary of Commerce", "Commerce", "Lutnick", r"^Howard"),
-    P("Keith Sonderling", "Secretary of Labor (from Oct 2026); earlier Deputy Secretary", "Labor", "Sonderling", r"^Keith"),
-    P("Robert F. Kennedy Jr.", "Secretary of Health and Human Services", "Health and Human Services", "Kennedy", r"^Robert"),
-    P("Scott Turner", "Secretary of Housing and Urban Development", "Housing and Urban Development", "Turner", r"^(Eric|Scott)"),
-    P("Sean Duffy", "Secretary of Transportation", "Transportation", "Duffy", r"^Sean"),
-    P("Chris Wright", "Secretary of Energy", "Energy", "Wright", r"^Chris"),
-    P("Linda McMahon", "Secretary of Education", "Education", "McMahon", r"^Linda"),
-    P("Doug Collins", "Secretary of Veterans Affairs", "Veterans Affairs", "Collins", r"^Doug"),
-    P("Markwayne Mullin", "Secretary of Homeland Security", "Homeland Security", "Mullin", r"^Markwayne"),
-    # ---- Cabinet secretaries (former, second term) ----
-    P("Kristi Noem", "Former Secretary of Homeland Security", "Homeland Security", "Noem", r"^Kristi"),
-    P("Pam Bondi", "Former Attorney General", "Justice", "Bondi", r"^Pam"),
-    P("Lori Chavez-DeRemer", "Former Secretary of Labor", "Labor", "DeRemer", r"^Lori"),
-
-    # ---- Defense ----
-    P("Steve Feinberg", "Deputy Secretary of Defense / War", "Defense", "Feinberg", r"^Steph|^Steve"),
-    P("Elbridge Colby", "Under Secretary for Policy", "Defense", "Colby", r"^Elbridge"),
-    P("Michael Duffey", "Under Secretary for Acquisition and Sustainment", "Defense", "Duffey", r"^Michael"),
-    P("Emil Michael", "Under Secretary for Research and Engineering", "Defense", "Michael", r"^Emil"),
-    P("Anthony Tata", "Under Secretary for Personnel and Readiness", "Defense", "Tata", r"^Anthony"),
-    P("Bradley Hansell", "Under Secretary for Intelligence and Security", "Defense", "Hansell", r"^Brad"),
-    P("Jules Hurst", "Under Secretary (Comptroller) / CFO", "Defense", "Hurst", r"^Jules"),
-
-    # ---- Justice ----
-    P("Stanley Woodward", "Associate Attorney General", "Justice", "Woodward", r"^Stanley"),
-    P("D. John Sauer", "Solicitor General (unverified)", "Justice", "Sauer", r"^(Dean|D\.? ?John|John)"),
-    P("Kash Patel", "Director, FBI", "Justice", "Patel", r"^Kash"),
-    P("Robert Cekada", "Director, ATF", "Justice", "Cekada", r"^Robert"),
-    P("Terrance Cole", "Administrator, DEA (unverified)", "Justice", "Cole", r"^Terr"),
-    P("John Eisenberg", "Assistant Attorney General, National Security Division (unverified)", "Justice", "Eisenberg", r"^John"),
-    P("Adam Candeub", "Nominee, Assistant Attorney General for Antitrust", "Justice", "Candeub", r"^Adam"),
-    P("Gail Slater", "Former Assistant Attorney General for Antitrust", "Justice", "Slater", r"^(Abigail|Gail)"),
+    # ---- State ----
+    P("Marco Rubio", "Secretary of State", "State", "Rubio", r"^Marco", "2025-01-21"),
 
     # ---- Treasury ----
-    P("Francis Brooke", "Deputy Secretary of the Treasury", "Treasury", "Brooke", r"^Francis"),
-    P("Erin Browne", "Under Secretary for International Affairs", "Treasury", "Browne", r"^Erin"),
-    P("Jonathan McKernan", "Under Secretary for Domestic Finance", "Treasury", "McKernan", r"^Jonathan"),
-    P("John Hurley", "Under Secretary for Terrorism and Financial Intelligence", "Treasury", "Hurley", r"^John"),
+    P("Scott Bessent", "Secretary of the Treasury", "Treasury", "Bessent", r"^(Scott|William)", "2025-01-28"),
+    P("Francis Brooke", "Deputy Secretary of the Treasury (confirmed Aug 2026; earlier acting Under Secretary for International Affairs)", "Treasury", "Brooke", r"^Francis", "2026-08-07"),
+    P("Michael Faulkender", "Former Deputy Secretary of the Treasury", "Treasury", "Faulkender", r"^Michael", "2025-03-28", "2025-08-22"),
+    P("Erin Browne", "Under Secretary for International Affairs", "Treasury", "Browne", r"^Erin", "2026-08-07"),
+    P("Jonathan McKernan", "Under Secretary for Domestic Finance", "Treasury", "McKernan", r"^Jonathan", "2025-10-10"),
+    P("John Hurley", "Former Under Secretary for Terrorism and Financial Intelligence", "Treasury", "Hurley", r"^John", "2025-07-31", "2026-04-28"),
 
-    # ---- Energy ----
-    P("James Danly", "Deputy Secretary of Energy", "Energy", "Danly", r"^James"),
-    P("Kyle Haustveit", "Under Secretary of Energy", "Energy", "Haustveit", r"^Kyle"),
-    P("Dario Gil", "Under Secretary for Science", "Energy", "Gil", r"^Dar"),
-    P("Brandon Williams", "Under Secretary for Nuclear Security / NNSA Administrator (unverified)", "Energy", "Williams", r"^Brandon"),
+    # ---- Defense ----
+    P("Pete Hegseth", "Secretary of Defense / War", "Defense", "Hegseth", r"^Pete", "2025-01-25"),
+    P("Steve Feinberg", "Deputy Secretary of Defense / War", "Defense", "Feinberg", r"^Steph|^Steve", "2025-03-17"),
+    P("Elbridge Colby", "Under Secretary for Policy", "Defense", "Colby", r"^Elbridge", "2025-04-09"),
+    P("Michael Duffey", "Under Secretary for Acquisition and Sustainment", "Defense", "Duffey", r"^Michael", "2025-06-05"),
+    P("Emil Michael", "Under Secretary for Research and Engineering", "Defense", "Michael", r"^Emil", "2025-05-20"),
+    P("Anthony Tata", "Under Secretary for Personnel and Readiness", "Defense", "Tata", r"^Anthony", "2025-07-18"),
+    P("Bradley Hansell", "Under Secretary for Intelligence and Security", "Defense", "Hansell", r"^Brad", "2025-07-25"),
+    P("Jules Hurst", "Under Secretary (Comptroller) / CFO (confirmed Aug 2026; earlier performing the duties of two under secretary posts)", "Defense", "Hurst", r"^Jules", "2025-03-17"),
+
+    # ---- Justice ----
+    P("Todd Blanche", "Attorney General (acting from Apr 2026, confirmed Aug 2026); Deputy Attorney General before that", "Justice", "Blanche", r"^Todd", "2025-03-06"),
+    P("Pam Bondi", "Former Attorney General", "Justice", "Bondi", r"^Pam", "2025-02-05", "2026-04-02"),
+    P("Stanley Woodward", "Associate Attorney General", "Justice", "Woodward", r"^Stanley", "2025-11-14"),
+    P("D. John Sauer", "Solicitor General", "Justice", "Sauer", r"^(Dean|D\.? ?John|John)", "2025-04-04"),
+    P("Kash Patel", "Director, FBI", "Justice", "Patel", r"^Kash", "2025-02-21"),
+    P("Robert Cekada", "Director, ATF", "Justice", "Cekada", r"^Robert", "2026-04-30"),
+    P("Terrance Cole", "Administrator, DEA", "Justice", "Cole", r"^Terr", "2025-07-24"),
+    P("John Eisenberg", "Assistant Attorney General, National Security Division", "Justice", "Eisenberg", r"^John", "2025-06-05"),
+    P("Adam Candeub", "Nominee, Assistant Attorney General for Antitrust", "Justice", "Candeub", r"^Adam"),
+    P("Gail Slater", "Former Assistant Attorney General for Antitrust", "Justice", "Slater", r"^(Abigail|Gail)", "2025-03-12", "2026-02-12"),
+    P("Ed Martin", "Former Pardon Attorney (not Senate-confirmed)", "Justice", "Martin", r"^(Edward|Ed\b)", "2025-05-15", "2026-08", True),
+
+    # ---- Interior, Agriculture ----
+    P("Doug Burgum", "Secretary of the Interior", "Interior", "Burgum", r"^Doug", "2025-02-01"),
+    P("Brooke Rollins", "Secretary of Agriculture", "Agriculture", "Rollins", r"^Brooke", "2025-02-13"),
 
     # ---- Commerce ----
-    P("Paul Dabbar", "Deputy Secretary of Commerce", "Commerce", "Dabbar", r"^Paul"),
-    P("Jeffrey Kessler", "Under Secretary for Industry and Security (export controls)", "Commerce", "Kessler", r"^Jeff"),
-    P("William Kimmitt", "Under Secretary for International Trade (unverified)", "Commerce", "Kimmitt", r"^William"),
-    P("Neil Jacobs", "Under Secretary for Oceans and Atmosphere / NOAA (unverified)", "Commerce", "Jacobs", r"^Neil"),
-    P("John Squires", "Under Secretary for Intellectual Property / USPTO (unverified)", "Commerce", "Squires", r"^John"),
+    P("Howard Lutnick", "Secretary of Commerce", "Commerce", "Lutnick", r"^Howard", "2025-02-21"),
+    P("Paul Dabbar", "Deputy Secretary of Commerce", "Commerce", "Dabbar", r"^Paul", "2025-06-26"),
+    P("Jeffrey Kessler", "Under Secretary for Industry and Security (export controls)", "Commerce", "Kessler", r"^Jeff", "2025-03-20"),
+    P("William Kimmitt", "Under Secretary for International Trade", "Commerce", "Kimmitt", r"^William", "2025-08-08"),
+    P("Neil Jacobs", "Under Secretary for Oceans and Atmosphere / NOAA", "Commerce", "Jacobs", r"^Neil", "2025-11-14"),
+    P("John Squires", "Under Secretary for Intellectual Property / USPTO", "Commerce", "Squires", r"^John", "2025-09-22"),
+
+    # ---- Labor ----
+    P("Keith Sonderling", "Secretary of Labor (acting from Apr 2026, confirmed Sept 2026); Deputy Secretary before that", "Labor", "Sonderling", r"^Keith", "2025-03-18", None, True),
+    P("Lori Chavez-DeRemer", "Former Secretary of Labor", "Labor", "DeRemer", r"^Lori", "2025-03-11", "2026-04-20"),
+
+    # ---- HHS, HUD, Transportation ----
+    P("Robert F. Kennedy Jr.", "Secretary of Health and Human Services", "Health and Human Services", "Kennedy", r"^Robert", "2025-02-13"),
+    P("Scott Turner", "Secretary of Housing and Urban Development", "Housing and Urban Development", "Turner", r"^(Eric|Scott)", "2025-02-05"),
+    P("Sean Duffy", "Secretary of Transportation", "Transportation", "Duffy", r"^Sean", "2025-01-28"),
+
+    # ---- Energy ----
+    P("Chris Wright", "Secretary of Energy", "Energy", "Wright", r"^Chris", "2025-02-03"),
+    P("James Danly", "Deputy Secretary of Energy", "Energy", "Danly", r"^James", "2025-06-11"),
+    P("Kyle Haustveit", "Under Secretary of Energy", "Energy", "Haustveit", r"^Kyle", "2026-05-22"),
+    P("Dario Gil", "Under Secretary for Science", "Energy", "Gil", r"^Dar", "2025-09-26"),
+    P("Brandon Williams", "Under Secretary for Nuclear Security / NNSA Administrator", "Energy", "Williams", r"^Brandon", "2025-09-26"),
+
+    # ---- Education, Veterans Affairs ----
+    P("Linda McMahon", "Secretary of Education", "Education", "McMahon", r"^Linda", "2025-03-03"),
+    P("Doug Collins", "Secretary of Veterans Affairs", "Veterans Affairs", "Collins", r"^Doug", "2025-02-05"),
 
     # ---- Homeland Security ----
-    P("Troy Edgar", "Deputy Secretary of Homeland Security", "Homeland Security", "Edgar", r"^Troy"),
-    P("Pedro Allende", "Under Secretary for Science and Technology", "Homeland Security", "Allende", r"^Pedro"),
-    P("Matthew Kozma", "Under Secretary for Intelligence and Analysis", "Homeland Security", "Kozma", r"^Matt"),
-    P("Rodney Scott", "Commissioner, Customs and Border Protection", "Homeland Security", "Scott", r"^Rodney"),
-    P("Joseph Edlow", "Director, Citizenship and Immigration Services", "Homeland Security", "Edlow", r"^Joseph"),
-    P("Cameron Hamilton", "Administrator, FEMA", "Homeland Security", "Hamilton", r"^Cameron"),
+    P("Markwayne Mullin", "Secretary of Homeland Security", "Homeland Security", "Mullin", r"^Markwayne", "2026-03-24"),
+    P("Kristi Noem", "Former Secretary of Homeland Security", "Homeland Security", "Noem", r"^Kristi", "2025-01-25", "2026-03-24"),
+    P("Troy Edgar", "Deputy Secretary of Homeland Security", "Homeland Security", "Edgar", r"^Troy", "2025-03-08"),
+    P("Pedro Allende", "Under Secretary for Science and Technology", "Homeland Security", "Allende", r"^Pedro", "2026-01-20"),
+    P("Matthew Kozma", "Under Secretary for Intelligence and Analysis", "Homeland Security", "Kozma", r"^Matt", "2025-10-27"),
+    P("Rodney Scott", "Commissioner, Customs and Border Protection", "Homeland Security", "Scott", r"^Rodney", "2025-06-23"),
+    P("Joseph Edlow", "Director, Citizenship and Immigration Services", "Homeland Security", "Edlow", r"^Joseph", "2025-07-18"),
+    P("Cameron Hamilton", "Administrator, FEMA", "Homeland Security", "Hamilton", r"^Cameron", "2026-08-10"),
 
     # ---- Office of Management and Budget ----
-    P("Russell Vought", "Director, OMB", "OMB", "Vought", r"^Russ"),
-    P("Hal Duncan", "Deputy Director, OMB", "OMB", "Duncan", r"^(Harold|Hal)"),
-    P("Eric Ueland", "Deputy Director for Management, OMB", "OMB", "Ueland", r"^Eric"),
-    P("Dan Bishop", "Former Deputy Director, OMB", "OMB", "Bishop", r"^(James|Dan)"),
+    P("Russell Vought", "Director, OMB", "OMB", "Vought", r"^Russ", "2025-02-07"),
+    P("Hal Duncan", "Deputy Director, OMB", "OMB", "Duncan", r"^(Harold|Hal)", "2026-08-07"),
+    P("Dan Bishop", "Former Deputy Director, OMB", "OMB", "Bishop", r"^(James|Dan)", "2025-03-26", "2025-11-12"),
+    P("Eric Ueland", "Deputy Director for Management, OMB", "OMB", "Ueland", r"^Eric", "2025-06-04", None, True),
+
+    # ---- Other cabinet-level officials ----
+    P("Lee Zeldin", "Administrator, Environmental Protection Agency", "EPA", "Zeldin", r"^Lee", "2025-01-29"),
+    P("Kelly Loeffler", "Administrator, Small Business Administration", "SBA", "Loeffler", r"^Kelly", "2025-02-20"),
+    P("Jamieson Greer", "U.S. Trade Representative", "USTR", "Greer", r"^Jamieson", "2025-02-27"),
+    P("John Ratcliffe", "Director, CIA", "CIA", "Ratcliffe", r"^John", "2025-01-23"),
+    P("Bill Pulte", "Acting Director of National Intelligence (from June 2026); Director, Federal Housing Finance Agency", "ODNI", "Pulte", r"^(William|Bill)", "2025-03-14"),
+    P("Tulsi Gabbard", "Former Director of National Intelligence", "ODNI", "Gabbard", r"^Tulsi", "2025-02-12", "2026-06-19", True),
 ]
 
 # Ignore filings dated before this (keeps first-term and pre-nomination
@@ -168,6 +196,9 @@ COLUMNS = ["docDate", "title", "type", "name", "agency", "level"]
 NAME_COL = 3
 PAGE_SIZE = 100
 USER_AGENT = "oge-watch/1.0 (personal research script)"
+# Used when only --notify-email is given: an ntfy.sh topic is still needed to
+# send through. Topic names are public, so this one is deliberately obscure.
+DEFAULT_NTFY = "https://ntfy.sh/oge-watch-alerts-7f3k9q2m"
 DATA_DIR = Path("oge_data")
 
 
@@ -327,12 +358,15 @@ def download_pdf(f: dict) -> str:
     return ""
 
 
-def notify(url: str, message: str) -> None:
-    """Plain-text POST. Works as-is with ntfy.sh topics; adapt for Slack,
-    Discord, email, etc."""
+def notify(url: str, message: str, email: str = "", title: str = "New OGE filing(s)") -> None:
+    """Plain-text POST to an ntfy.sh topic (works with any service that takes a
+    plain-text POST). With an email address, ntfy also forwards the alert by
+    email; ntfy.sh's free tier allows a handful of emails a day, plenty here."""
+    headers = {"User-Agent": USER_AGENT, "Title": title}
+    if email:
+        headers["Email"] = email
     try:
-        req = urllib.request.Request(url, data=message.encode("utf-8"), method="POST",
-                                     headers={"User-Agent": USER_AGENT, "Title": "New OGE filing(s)"})
+        req = urllib.request.Request(url, data=message.encode("utf-8"), method="POST", headers=headers)
         urllib.request.urlopen(req, timeout=30).read()
     except Exception as err:
         print(f"  (notification failed: {err})")
@@ -413,8 +447,8 @@ def run_once(args) -> int:
             line = f"  {f['date']}  {f['person']}: {f['doc_type']}"
             lines.append(line)
             print(line + f"\n      {where}")
-        if args.notify_url and not first_run:
-            notify(args.notify_url, "\n".join(lines))
+        if not first_run and (args.notify_url or args.notify_email):
+            notify(args.notify_url or DEFAULT_NTFY, "\n".join(lines), args.notify_email)
     else:
         print("\nNo new filings.")
     if first_run:
@@ -428,6 +462,7 @@ def main() -> None:
     ap.add_argument("--only-278t", action="store_true", help="only track periodic transaction reports (278-T)")
     ap.add_argument("--no-download", action="store_true", help="don't download PDFs")
     ap.add_argument("--notify-url", help="POST a plain-text alert here when something new appears (e.g. an ntfy.sh topic)")
+    ap.add_argument("--notify-email", default="", help="also email alerts to this address (sent through ntfy.sh)")
     ap.add_argument("--api-url", help="override the OGE API URL instead of auto-detecting it")
     ap.add_argument("--debug", action="store_true", help="print a raw API row per person (for troubleshooting)")
     args = ap.parse_args()

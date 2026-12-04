@@ -147,6 +147,15 @@ h4 { margin: 22px 0 6px; font-size: 1rem; }
 .people .nm { font-weight: 600; }
 .people .rl { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 400; max-width: 34ch; }
 .people .none td { color: var(--muted); }
+.people .split { display: block; color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+.people td.when-served { min-width: 100px; }
+#officials td:first-child { min-width: 210px; }
+#officials .rl { max-width: 34ch; }
+#officials td:last-child { min-width: 150px; }
+#officials .split { white-space: normal; max-width: 15ch; }
+#officials th, #officials td { padding-left: 9px; padding-right: 9px; }
+#officials td:last-child a, #officials td:nth-child(4) { white-space: nowrap; }
+.people .doc { display: block; color: var(--muted); font-size: 0.78rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 12px 4px; align-items: baseline; }
 .chips .lbl { font-size: 0.85rem; color: var(--muted); margin-right: 4px; }
 .chip { font: inherit; font-size: 0.82rem; border: 0; border-radius: 3px; padding: 2px 8px; background: var(--mark); color: var(--mark-ink); cursor: pointer; }
@@ -195,6 +204,13 @@ footer { padding: 30px 0 60px; border-top: 1px solid var(--rule); margin-top: 40
     <h2 id="h-overlap">Companies traded by more than one official</h2>
     <p class="sub">Each cell counts that official’s purchases (▲) and sales (▼) in the selected period. Select a company to see its timeline alongside any federal actions involving it.</p>
     <div class="panel scroll" id="matrix"></div>
+  </section>
+
+  <section aria-labelledby="h-officials">
+    <h2 id="h-officials">Individual officials</h2>
+    <p class="sub">Every tracked official, alphabetical by last name. Trade figures follow the filters at the top of the page; select a name to see that official’s trades in detail.</p>
+    <div class="panel scroll" id="officials"></div>
+    <p class="note" id="officials-note"></p>
   </section>
 
   <section aria-labelledby="h-agency">
@@ -277,7 +293,7 @@ const deptFor = (person) => {
   if (deptCache.has(person)) return deptCache.get(person);
   const p = personOf(person);
   let out = null;
-  if (p.agency === "White House" || /^President/.test(p.role)) out = { name: "President", all: true };
+  if (/^President/.test(p.role)) out = { name: "President", all: true };
   else {
     const d = DEPTS.find((x) => x.name === p.agency)
       || DEPTS.find((x) => (x.match || []).some((m) => p.role.toLowerCase().includes(m.toLowerCase())));
@@ -408,7 +424,7 @@ function render() {
   const companies = new Set(FILTERED.filter((t) => t.class !== "bond").map(keyOf));
   const reports = DATA.filings.filter((f) => f.rows > 0).length;
   $("lede").innerHTML = `<strong>${FILTERED.length.toLocaleString()} transactions</strong> by <strong>${people.size} officials</strong> across ${companies.size.toLocaleString()} companies and funds, from ${reports} transaction reports. Officials disclose trades weeks after making them, so the most recent activity always lags.`;
-  renderMatrix(); renderAgency(); renderSectors(); renderHeat(); renderFilings(); renderTable();
+  renderMatrix(); renderOfficials(); renderAgency(); renderSectors(); renderHeat(); renderFilings(); renderTable();
 }
 
 function groupByCompany(rows) {
@@ -491,7 +507,14 @@ function renderHeat() {
 function renderFilings() {
   const agency = $("f-agency").value, person = $("f-person").value;
   const list = [...DATA.filings].filter((f) => f.is_278t && (!agency || agencyOf(f.person) === agency) && (!person || f.person === person)).sort((a, b) => b.posted.localeCompare(a.posted)).slice(0, 8);
-  $("filings").innerHTML = list.map((f) => `<li><strong>${esc(f.person)}</strong>, ${f.rows ? `${f.rows} transactions` : esc(f.status)}<br><span class="when">Posted ${fmtDate(f.posted)}${f.url ? ` · <a href="${esc(f.url)}" target="_blank" rel="noopener">${f.needs_request ? "request from OGE" : "original PDF"}</a>` : ""}</span></li>`).join("") || `<li>No transaction reports yet.</li>`;
+  const capture = (f) => {
+    if (!f.expected_rows) return "";
+    const read = f.expected_rows - (f.missing_rows || []).length, c = f.checks || {};
+    const sure = (c.confirmed || 0) + (c.digital || 0) + (c.resolved || 0);
+    const low = f.capture !== null && f.capture < 98;
+    return `<br><span class="when"${low ? ' style="color: var(--sell)"' : ""}>${read.toLocaleString()} of ${f.expected_rows.toLocaleString()} rows read${low ? " (incomplete)" : ""}${c.digital ? "" : ` · ${sure.toLocaleString()} cross-checked`}${c.disagreed ? ` · ${c.disagreed} to check` : ""}</span>`;
+  };
+  $("filings").innerHTML = list.map((f) => `<li><strong>${esc(f.person)}</strong>, ${f.rows ? `${f.rows} transactions` : esc(f.status)}${capture(f)}<br><span class="when">Posted ${fmtDate(f.posted)}${f.url ? ` · <a href="${esc(f.url)}" target="_blank" rel="noopener">${f.needs_request ? "request from OGE" : "original PDF"}</a>` : ""}</span></li>`).join("") || `<li>No transaction reports yet.</li>`;
 }
 
 function txRows(rows, showPerson = true) {
@@ -532,6 +555,56 @@ function ownShare(name, rows, own) {
   return own.length ? `${own.length} (${Math.round(100 * own.length / rows.length)}%)` : "none";
 }
 
+// "Jan 20, 2025", or "Aug 2026" when only the month is known.
+function fmtServiceDate(d) {
+  if (!d) return "";
+  if (/^\d{4}-\d{2}$/.test(d)) return new Date(d + "-15T12:00:00").toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  return fmtDate(d);
+}
+
+function serviceText(p) {
+  if (!p.start) return /nominee/i.test(p.role) ? "Nominee" : "Not recorded";
+  const text = `<span style="white-space:nowrap">${fmtServiceDate(p.start)} –</span> <span style="white-space:nowrap">${p.end ? fmtServiceDate(p.end) : "present"}</span>`;
+  return p.approx ? `${text}<span class="split">some dates approximate</span>` : text;
+}
+
+const lastName = (name) => {
+  const parts = name.replace(/,?\s+(Jr|Sr|II|III|IV)\.?$/i, "").trim().split(/\s+/);
+  return parts[parts.length - 1];
+};
+
+function renderOfficials() {
+  // Trade figures follow every filter except the agency and official pickers,
+  // so the list always shows the whole roster (or the chosen agency).
+  const agency = $("f-agency").value;
+  const all = applyFilters({ ignorePerson: true });
+  const people = DATA.people
+    .filter((p) => !agency || (p.agency || "Other") === agency)
+    .sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)) || a.name.localeCompare(b.name));
+  const clip = (x) => x.length > 30 ? x.slice(0, 29) + "…" : x;
+  const top = (list, k = 3) => list.slice(0, k).map(([name, n]) => `${esc(clip(name))} <span class="ticker">${n}</span>`).join(", ");
+  const filtersOn = ["f-from", "f-to", "f-sector", "f-q"].some((id) => $(id).value) || $("f-type").value || $("f-clean").checked;
+  const rows = people.map((p) => {
+    const mine = all.filter((t) => t.person === p.name), s = summarize(mine);
+    s.sectors = s.sectors.slice(0, 2);
+    const latest = DATA.filings.filter((f) => f.person === p.name).sort((a, b) => b.posted.localeCompare(a.posted))[0];
+    const filing = latest
+      ? `${latest.url ? `<a href="${esc(latest.url)}" target="_blank" rel="noopener">${fmtDate(latest.posted)}</a>` : fmtDate(latest.posted)}<span class="doc">${esc(latest.doc_type)}${latest.needs_request ? " (by request)" : ""}</span>`
+      : `<span class="note">None found</span>`;
+    const head = `<td><span class="nm">${esc(p.name)}</span><span class="rl">${esc(p.role)}${p.agency && !p.role.toLowerCase().includes(p.agency.toLowerCase()) ? ` · ${esc(p.agency)}` : ""}</span></td><td class="when-served">${serviceText(p)}</td>`;
+    if (!s.n) return `<tr class="none" data-person="${esc(p.name)}">${head}<td colspan="5">No trades${filtersOn && DATA.transactions.some((t) => t.person === p.name) ? " matching the filters" : ""}</td><td>${filing}</td></tr>`;
+    const bought = mine.filter((t) => t.type === "buy").reduce((a, t) => a + estValue(t), 0);
+    const sold = mine.filter((t) => t.type === "sell").reduce((a, t) => a + estValue(t), 0);
+    return `<tr data-person="${esc(p.name)}">${head}<td>${s.n.toLocaleString()}</td><td><span class="b">▲${s.buys}</span> <span class="s">▼${s.sells}</span></td><td>${money(Math.round(bought + sold))}<span class="split">(${money(Math.round(bought))} purchased, ${money(Math.round(sold))} sold)</span></td><td>${top(s.sectors)}</td><td>${ownShare(p.name, mine, s.own)}</td><td>${filing}</td></tr>`;
+  }).join("");
+  $("officials").innerHTML = `<table class="people"><thead><tr><th>Official</th><th>Time of service</th><th>Trades</th><th>Direction</th><th>Est. value</th><th>Top sectors</th><th>In their agency’s sectors</th><th>Most recent filing</th></tr></thead><tbody>${rows}</tbody></table>`;
+  $("officials").querySelectorAll("tr[data-person]").forEach((tr) => tr.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;           // let filing links open normally
+    openPerson(tr.dataset.person);
+  }));
+  $("officials-note").textContent = "Estimated value adds the midpoint of each reported range for purchases and sales; open-ended “over” ranges count at their minimum. Most recent filing is the latest document of any kind OGE lists for the official, linked to the original where OGE posts it.";
+}
+
 function renderAgency() {
   const agency = $("f-agency").value;
   const all = applyFilters({ ignoreAgency: true, ignorePerson: true });
@@ -554,7 +627,7 @@ function renderAgency() {
       if (!s.n) return `<tr class="none" data-agency="${esc(a)}">${head}<td colspan="5">No trades</td></tr>`;
       const dep = DEPTS.find((x) => x.name === a);
       const flags = dep && ((dep.sectors || []).length + (dep.tickers || []).length + (dep.components || []).length);
-      const own = a === "White House" ? `<span class="note">oversees every sector</span>` : !flags ? `<span class="note">no sectors set</span>` : `${s.own.length} (${Math.round(100 * s.own.length / s.n)}%)`;
+      const own = !flags ? `<span class="note">no sectors set</span>` : `${s.own.length} (${Math.round(100 * s.own.length / s.n)}%)`;
       return `<tr data-agency="${esc(a)}">${head}<td>${s.n.toLocaleString()}</td><td><span class="b">▲${s.buys}</span> <span class="s">▼${s.sells}</span></td><td>${money(Math.round(s.value))}</td><td>${own}</td><td>${top(s.companies)}</td></tr>`;
     }).join("");
     $("agency").innerHTML = `<table class="people"><thead><tr><th>Agency</th><th>Trades</th><th>Direction</th><th>Est. value</th><th>In own agency’s sectors</th><th>Most-traded</th></tr></thead><tbody>${rows}</tbody></table>`;
