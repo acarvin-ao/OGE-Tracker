@@ -17,9 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -32,11 +32,14 @@ jobs:
       - name: Check OGE for new filings
         env:
           NOTIFY_URL: ${{ secrets.NOTIFY_URL }}
-        run: python oge_watch.py --notify-url "$NOTIFY_URL"
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+        run: python oge_watch.py --notify-url "$NOTIFY_URL" --notify-email "$NOTIFY_EMAIL"
 
       - name: Parse transaction reports
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+          NOTIFY_URL: ${{ secrets.NOTIFY_URL }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
         run: python parse_278t.py
 
       - name: Check Cantor Fitzgerald filings
