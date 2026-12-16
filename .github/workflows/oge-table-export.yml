@@ -1,0 +1,49 @@
+name: OGE table export
+
+# Run by hand from the Actions tab. Saves a copy of OGE's disclosures table
+# (entries since Jan 1, 2025) to oge_data/table_export/.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oge-table-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Copy the OGE table
+        run: python export_oge_table.py
+
+      - name: Commit the copy
+        run: |
+          git config user.name "oge-watch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add oge_data/table_export
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          git commit -m "OGE table export $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            echo "Push rejected; fetching the newer commits and trying again ($attempt of 3)."
+            if ! git pull --rebase; then
+              git rebase --abort
+              echo "Couldn't combine with newer commits. Run this workflow again."
+              exit 1
+            fi
+            sleep 5
+          done
+          exit 1
