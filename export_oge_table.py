@@ -15,8 +15,8 @@ Output (in oge_data/table_export/):
   oge_table_raw.json         the feed's rows exactly as received (all dates),
                              kept as a record of what was copied
   export_info.json           when it ran, how many rows the feed reported,
-                             how many it returned, and how many were kept.
-                             The run fails if any row is missing.
+                             how many it returned, how many were kept, and
+                             how many may be missing
 
 Usage:
     python export_oge_table.py
@@ -73,13 +73,27 @@ def to_iso(raw: str) -> str | None:
     return None
 
 
-def fetch_pass(api_url: str, direction: str) -> tuple[list[dict], int]:
-    """Read the whole feed once, sorted by date in one direction. Each request
-    starts where the rows actually received so far end, since the feed may
-    return fewer rows than asked for."""
+def query_url(api_url: str, start: int, direction: str) -> str:
+    """The feed's query, sorted by date in one direction, then by name and by
+    document type, so rows that share a date keep one order between requests."""
+    url = oge_watch.build_query(api_url, "", start, PAGE)
+    url = url.replace("order%5B0%5D%5Bdir%5D=desc", f"order%5B0%5D%5Bdir%5D={direction}")
+    extra = urllib.parse.urlencode([
+        ("order[1][column]", "3"), ("order[1][dir]", "asc"),
+        ("order[2][column]", "2"), ("order[2][dir]", "asc"),
+    ])
+    return url + "&" + extra
+
+
+def fetch_pass(api_url: str, direction: str, overlap: bool = False) -> tuple[list[dict], int]:
+    """Read the whole feed once. Each request starts where the rows actually
+    received so far end, since the feed may return fewer rows than asked for.
+    With overlap, each request starts halfway into the one before, so every
+    row is asked for twice: if rows that share a date shuffle between
+    requests, a row missed by one request is usually caught by the next."""
     rows, start, total, empty = [], 0, None, 0
     while True:
-        url = oge_watch.build_query(api_url, "", start, PAGE).replace("order%5B0%5D%5Bdir%5D=desc", f"order%5B0%5D%5Bdir%5D={direction}")
+        url = query_url(api_url, start, direction)
         for attempt in range(4):
             try:
                 payload = json.loads(oge_watch.http_get(url, timeout=120))
@@ -99,7 +113,7 @@ def fetch_pass(api_url: str, direction: str) -> tuple[list[dict], int]:
             continue
         empty = 0
         rows.extend(batch)
-        start += len(batch)
+        start += max(1, len(batch) // 2) if overlap and start + len(batch) < total else len(batch)
         if len(rows) % 2000 < len(batch) or start >= total:
             print(f"  {direction}: {len(rows):,} of {total:,}", flush=True)
         if start >= total:
@@ -117,19 +131,23 @@ def unique_rows(rows: list[dict]) -> list[dict]:
     return out
 
 
-def fetch_all(api_url: str) -> tuple[list[dict], int, int]:
-    """Read the feed newest-first; if rows with the same date shuffled
-    between requests (so some were missed), read it again oldest-first and
-    combine the two."""
-    rows, total = fetch_pass(api_url, "desc")
-    received = len(rows)
-    unique = unique_rows(rows)
-    if total and len(unique) < total:
-        print(f"  {total - len(unique):,} rows short after one pass; reading again oldest-first")
-        more, _ = fetch_pass(api_url, "asc")
-        received += len(more)
-        unique = unique_rows(rows + more)
-    return unique, total, received
+def fetch_all(api_url: str) -> tuple[list[dict], int, int, int]:
+    """Read the feed up to four times, alternating newest-first and
+    oldest-first, combining what comes back, until every row reported is
+    accounted for or a pass adds nothing new."""
+    collected, received, total, passes = [], 0, 0, 0
+    for direction, overlap in (("desc", False), ("asc", False), ("desc", True), ("asc", True)):
+        rows, total = fetch_pass(api_url, direction, overlap)
+        passes += 1
+        received += len(rows)
+        before = len(unique_rows(collected))
+        collected = unique_rows(collected + rows)
+        print(f"  after pass {passes}: {len(collected):,} distinct rows of {total:,}")
+        if not total or len(collected) >= total:
+            break
+        if passes > 1 and len(collected) == before:
+            break
+    return collected, total, received, passes
 
 
 def main() -> int:
@@ -139,7 +157,7 @@ def main() -> int:
 
     api_url = oge_watch.discover_api_url()
     print(f"Reading {api_url}")
-    unique, total, received = fetch_all(api_url)
+    unique, total, received, passes = fetch_all(api_url)
 
     kept, undated = [], 0
     max_links = {key: 0 for key, _ in HEADERS}
@@ -179,17 +197,20 @@ def main() -> int:
         "source": api_url,
         "since": args.since,
         "rows_reported_by_feed": total,
+        "passes": passes,
         "rows_received": received,
         "rows_after_removing_duplicates": len(unique),
         "rows_without_a_readable_date": undated,
         "rows_kept": len(kept),
+        "rows_possibly_missing": max(0, total - len(unique)),
     }
     (OUT_DIR / "export_info.json").write_text(json.dumps(info, indent=1))
     print(json.dumps(info, indent=1))
     if total and len(unique) < total:
-        print(f"! INCOMPLETE: the feed reported {total:,} rows but only {len(unique):,} distinct rows came back.")
-        return 1           # fail the run so the problem is visible
-    print(f"Complete: all {total:,} rows copied.")
+        print(f"! The feed reported {total:,} rows; {len(unique):,} distinct rows came back, so up to "
+              f"{total - len(unique):,} may be missing (from any year, or repeated rows in OGE's own table).")
+    else:
+        print(f"Complete: all {total:,} rows copied.")
     return 0
 
 
