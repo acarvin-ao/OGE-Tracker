@@ -15,7 +15,8 @@ Output (in oge_data/table_export/):
   oge_table_raw.json         the feed's rows exactly as received (all dates),
                              kept as a record of what was copied
   export_info.json           when it ran, how many rows the feed reported,
-                             how many it returned, and how many were kept
+                             how many it returned, and how many were kept.
+                             The run fails if any row is missing.
 
 Usage:
     python export_oge_table.py
@@ -40,7 +41,7 @@ from pathlib import Path
 import oge_watch
 
 OUT_DIR = Path("oge_data/table_export")
-PAGE = 500
+PAGE = 100   # the feed returns at most 100 rows per request, whatever is asked
 HEADERS = [("docDate", "Date Added"), ("title", "Title"), ("type", "Type"),
            ("name", "Name"), ("agency", "Agency"), ("level", "Level")]
 
@@ -72,26 +73,63 @@ def to_iso(raw: str) -> str | None:
     return None
 
 
-def fetch_all(api_url: str) -> tuple[list[dict], int]:
-    rows, start, total = [], 0, None
+def fetch_pass(api_url: str, direction: str) -> tuple[list[dict], int]:
+    """Read the whole feed once, sorted by date in one direction. Each request
+    starts where the rows actually received so far end, since the feed may
+    return fewer rows than asked for."""
+    rows, start, total, empty = [], 0, None, 0
     while True:
+        url = oge_watch.build_query(api_url, "", start, PAGE).replace("order%5B0%5D%5Bdir%5D=desc", f"order%5B0%5D%5Bdir%5D={direction}")
         for attempt in range(4):
             try:
-                payload = json.loads(oge_watch.http_get(oge_watch.build_query(api_url, "", start, PAGE), timeout=120))
+                payload = json.loads(oge_watch.http_get(url, timeout=120))
                 break
             except Exception as err:
                 if attempt == 3:
                     raise
-                print(f"  retrying page at {start} after error: {err}")
+                print(f"  retrying at row {start} after error: {err}")
                 time.sleep(5 * (attempt + 1))
         batch = payload.get("data") or []
         total = int(payload.get("recordsFiltered") or payload.get("recordsTotal") or 0)
+        if not batch:
+            empty += 1
+            if start >= total or empty >= 3:
+                return rows, total
+            time.sleep(5)        # an empty page before the end: wait and ask again
+            continue
+        empty = 0
         rows.extend(batch)
-        start += PAGE
-        print(f"  fetched {len(rows):,} of {total:,}", flush=True)
-        if not batch or start >= total:
+        start += len(batch)
+        if len(rows) % 2000 < len(batch) or start >= total:
+            print(f"  {direction}: {len(rows):,} of {total:,}", flush=True)
+        if start >= total:
             return rows, total
-        time.sleep(1)  # be polite to OGE's server
+        time.sleep(0.5)  # be polite to OGE's server
+
+
+def unique_rows(rows: list[dict]) -> list[dict]:
+    seen, out = set(), []
+    for r in rows:
+        key = json.dumps(r, sort_keys=True)
+        if key not in seen:
+            seen.add(key)
+            out.append(r)
+    return out
+
+
+def fetch_all(api_url: str) -> tuple[list[dict], int, int]:
+    """Read the feed newest-first; if rows with the same date shuffled
+    between requests (so some were missed), read it again oldest-first and
+    combine the two."""
+    rows, total = fetch_pass(api_url, "desc")
+    received = len(rows)
+    unique = unique_rows(rows)
+    if total and len(unique) < total:
+        print(f"  {total - len(unique):,} rows short after one pass; reading again oldest-first")
+        more, _ = fetch_pass(api_url, "asc")
+        received += len(more)
+        unique = unique_rows(rows + more)
+    return unique, total, received
 
 
 def main() -> int:
@@ -101,15 +139,7 @@ def main() -> int:
 
     api_url = oge_watch.discover_api_url()
     print(f"Reading {api_url}")
-    raw, total = fetch_all(api_url)
-
-    # Drop exact duplicates that can appear when the table shifts between pages.
-    seen, unique = set(), []
-    for r in raw:
-        key = json.dumps(r, sort_keys=True)
-        if key not in seen:
-            seen.add(key)
-            unique.append(r)
+    unique, total, received = fetch_all(api_url)
 
     kept, undated = [], 0
     max_links = {key: 0 for key, _ in HEADERS}
@@ -149,7 +179,7 @@ def main() -> int:
         "source": api_url,
         "since": args.since,
         "rows_reported_by_feed": total,
-        "rows_received": len(raw),
+        "rows_received": received,
         "rows_after_removing_duplicates": len(unique),
         "rows_without_a_readable_date": undated,
         "rows_kept": len(kept),
@@ -157,7 +187,9 @@ def main() -> int:
     (OUT_DIR / "export_info.json").write_text(json.dumps(info, indent=1))
     print(json.dumps(info, indent=1))
     if total and len(unique) < total:
-        print(f"! The feed reported {total:,} rows but only {len(unique):,} distinct rows came back.")
+        print(f"! INCOMPLETE: the feed reported {total:,} rows but only {len(unique):,} distinct rows came back.")
+        return 1           # fail the run so the problem is visible
+    print(f"Complete: all {total:,} rows copied.")
     return 0
 
 
