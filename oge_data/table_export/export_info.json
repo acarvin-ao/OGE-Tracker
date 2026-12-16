@@ -1,0 +1,10 @@
+{
+ "fetched_at": "2026-12-16T15:31:12+00:00",
+ "source": "https://extapps2.oge.gov/201/Presiden.nsf/API.xsp/v3/rest",
+ "since": "2025-01-01",
+ "rows_reported_by_feed": 16961,
+ "rows_received": 3400,
+ "rows_after_removing_duplicates": 3191,
+ "rows_without_a_readable_date": 0,
+ "rows_kept": 1119
+}
