@@ -1,0 +1,19 @@
+{
+ "ran_at": "2026-12-17T14:02:28+00:00",
+ "people": 2112,
+ "documents_to_read": 812,
+ "documents_read": 812,
+ "could_not_download": 0,
+ "read_by_kind": {
+  "certification": 542,
+  "termination": 56,
+  "ethics agreement": 164,
+  "transaction": 16,
+  "annual": 33,
+  "other": 1
+ },
+ "ocr_used": 117,
+ "titles_found": 767,
+ "confirmed_dates_found": 262,
+ "termination_dates_found": 59
+}
