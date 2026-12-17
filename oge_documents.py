@@ -55,7 +55,9 @@ OUT = Path("oge_data/documents")
 CACHE = OUT / "parsed_cache"          # results per PDF, so reruns skip finished ones
 PARSER_VERSION = 1
 
-DATE_RE = r"(\d{1,2}/\d{1,2}/\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.? \d{1,2},? \d{4})"
+MONTHS = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
+DATE_RE = (r"(\d{1,2}\s?\d?/\d{1,2}/\d{2,4}|\d{1,2}-\d{1,2}-\d{2,4}|" + MONTHS + r" \d{1,2}(?:st|nd|rd|th)?,? \d{4}"
+           r"|\d{1,2} " + MONTHS + r",? \d{4})")
 
 
 def kind_of(doc_type: str) -> str:
@@ -81,12 +83,20 @@ def posted(row: dict) -> bool:
 
 
 def to_iso(text: str) -> str:
-    text = text.strip().replace("Sept", "Sep")
-    for fmt in ("%m/%d/%Y", "%m/%d/%y", "%B %d, %Y", "%b %d, %Y", "%B %d %Y", "%b %d %Y", "%b. %d, %Y"):
+    """A date as YYYY-MM-DD, or "" when it can't be read as a real date in
+    2024-2027 (OCR misreadings such as "April 59 2025" stay blank)."""
+    text = text.strip().rstrip(".,")
+    text = re.sub(r"(?<=\d)\s(?=\d?/)", "", text)                  # OCR: "1 0/7/2025" -> "10/7/2025"
+    text = re.sub(r"(?<=\d)(st|nd|rd|th)\b", "", text)              # "October 7th"
+    text = re.sub(r"\bSept\b\.?", "Sep", text)
+    text = re.sub(r"\b([A-Z][a-z]{2})[a-z]*\.?(?=\s)", lambda m: m.group(1), text)   # month names -> "Oct"
+    text = re.sub(r"\s+", " ", text).replace(" ,", ",")
+    for fmt in ("%m/%d/%Y", "%m/%d/%y", "%m-%d-%Y", "%m-%d-%y", "%b %d, %Y", "%b %d %Y", "%d %b %Y", "%d %b, %Y"):
         try:
-            return datetime.strptime(text, fmt).strftime("%Y-%m-%d")
+            d = datetime.strptime(text, fmt)
         except ValueError:
-            pass
+            continue
+        return d.strftime("%Y-%m-%d") if 2024 <= d.year <= 2027 else ""
     return ""
 
 
@@ -101,7 +111,7 @@ def form_fields(data: bytes) -> dict:
         out = {}
         for name, f in fields.items():
             v = f.get("/V") if hasattr(f, "get") else None
-            if v not in (None, "", "/Off"):
+            if v not in (None, "", "/Off") and len(str(v)) <= 2000:
                 out[str(name)] = str(v)
         return out
     except Exception:
@@ -165,7 +175,7 @@ def read_pdf(data: bytes) -> dict:
 
 LABELS = {
     "name": r"Appointee.?s Name|Filer.?s Name",
-    "title": r"Position Title|Position",
+    "title": r"Position Title|Position(?=\s*:)",
     "agency": r"Agency(?: Name)?",
     "ea_signed": r"Date Ethics Agreement Signed",
     "confirmed": r"Date Confirmed|Date of Confirmation|Date Appointed|Date Entered (?:on )?Duty",
@@ -173,11 +183,20 @@ LABELS = {
 }
 
 
+# OGE's fillable certification names section 1's boxes "to be completed by
+# OGE", "..._2" and so on, in the order the form lists them.
+OGE_BOXES = {"to be completed by OGE": "name", "to be completed by OGE_2": "title",
+             "to be completed by OGE_3": "agency", "to be completed by OGE_4": "ea_signed",
+             "to be completed by OGE_5": "confirmed"}
+
+
 def from_fields(fields: dict) -> dict:
-    out = {}
+    out = {key: fields[box].strip() for box, key in OGE_BOXES.items() if fields.get(box, "").strip()}
     for key, pattern in LABELS.items():
+        if key in out:
+            continue
         for name, value in fields.items():
-            if re.search(pattern, name, re.I) and value.strip():
+            if re.search(pattern, name, re.I) and value.strip() and len(value) < 300:
                 out[key] = value.strip()
                 break
     return out
@@ -234,28 +253,31 @@ def parse_certification(lines: list[str]) -> dict:
 
 
 def parse_report(lines: list[str]) -> dict:
-    """Termination and other 278 reports: filer, position, termination date."""
-    out = {
-        "name": value_after(lines, LABELS["name"]),
-        "title": value_after(lines, r"Position(?: Title)?|Title"),
-        "agency": value_after(lines, r"Agency(?: Name)?"),
-        "terminated": value_after(lines, LABELS["terminated"], want_date=True),
-    }
+    """278e reports (termination, annual, transaction): filer, position,
+    appointment month and termination date."""
+    out = {"name": "", "title": "", "agency": "",
+           "terminated": value_after(lines, LABELS["terminated"], want_date=True)}
+    # Integrity.gov reports: "Filer's Information", then the name, then
+    # "Position, Agency" on the next line.
+    for i, line in enumerate(lines):
+        if re.match(r"(?i)\s*Filer.?s Information\s*$", line) and i + 2 < len(lines):
+            name, pos = lines[i + 1].strip(), lines[i + 2].strip()
+            if not is_label(pos) and not re.search(DATE_RE, pos) and "Positions Held" not in pos:
+                out["name"] = name
+                title, _, agency = pos.rpartition(", ")
+                out["title"], out["agency"] = (title, agency) if title else (pos, "")
+            break
+    if not out["title"]:
+        out["title"] = value_after(lines, r"Position(?: Title)?(?=\s*:)")
+        out["agency"] = out["agency"] or value_after(lines, r"Agency(?: Name)?(?=\s*:)")
     if not out["terminated"]:
         m = re.search(r"(?i)termination[^\n]{0,60}?" + DATE_RE, "\n".join(lines))
         if m:
             out["terminated"] = m.group(1)
-    # Integrity.gov reports: "Filer's Information", then the name, then
-    # "Position, Agency" on the next line.
-    if not out["title"]:
-        for i, line in enumerate(lines):
-            if re.match(r"(?i)\s*Filer.?s Information\s*$", line) and i + 2 < len(lines):
-                name, pos = lines[i + 1].strip(), lines[i + 2].strip()
-                if "," in name and not is_label(pos) and not re.search(DATE_RE, pos):
-                    out["name"] = out["name"] or name
-                    title, _, agency = pos.rpartition(", ")
-                    out["title"], out["agency"] = (title, agency) if title else (pos, out["agency"])
-                break
+    # "Date of Appointment: 03/2021" (month and year) in the report's header.
+    m = re.search(r"(?i)Date of Appointment:\s*(\d{1,2})/(\d{4})", "\n".join(lines))
+    if m:
+        out["appointed_month"] = f"{m.group(2)}-{int(m.group(1)):02d}"
     return out
 
 
@@ -279,6 +301,20 @@ def parse(kind: str, doc: dict) -> dict:
     for k in ("ea_signed", "confirmed", "terminated"):
         if found.get(k):
             found[k + "_iso"] = to_iso(found[k])
+            if not found[k + "_iso"]:
+                found.pop(k + "_iso")
+    posted_on = doc.get("posted", "")
+    c, s_ = found.get("confirmed_iso"), found.get("ea_signed_iso")
+    if c and ((s_ and c < s_) or (posted_on and c > posted_on)):
+        found["note"] = (found.get("note", "") + "; " if found.get("note") else "") + \
+            f"confirmed date {c} out of order with signed {s_ or '?'} / posted {posted_on or '?'}: dropped"
+        found.pop("confirmed_iso")
+    t = found.get("terminated_iso")
+    if t and posted_on and t > posted_on:
+        found["note"] = (found.get("note", "") + "; " if found.get("note") else "") + f"termination date {t} after posting: dropped"
+        found.pop("terminated_iso")
+    if doc.get("ocr") and any(found.get(k) for k in ("title", "confirmed_iso", "terminated_iso")):
+        found["note"] = (found.get("note", "") + "; " if found.get("note") else "") + "read by OCR"
     return found
 
 
@@ -344,7 +380,7 @@ def main() -> int:
             doc = {"version": PARSER_VERSION, **read_pdf(data)}
             cache.write_text(json.dumps(doc))
             time.sleep(0.5)
-        found = parse(r["kind"], doc)
+        found = parse(r["kind"], {**doc, "posted": r["Date Added"]})
         results.append({**r, **found, "status": "read", "ocr": doc["ocr"]})
         text_out.write(json.dumps({"name": r["Name"], "type": r["Type"], "date": r["Date Added"],
                                    "url": r["Type link"], "fields": doc["fields"], "text": doc["text"][:6000],
@@ -354,7 +390,7 @@ def main() -> int:
     text_out.close()
 
     doc_cols = ["Name", "Date Added", "Type", "kind", "Title", "Agency", "status", "ocr",
-                "title", "agency", "ea_signed_iso", "confirmed_iso", "terminated_iso", "note", "Type link"]
+                "title", "agency", "ea_signed_iso", "confirmed_iso", "appointed_month", "terminated_iso", "note", "Type link"]
     with (OUT / "documents.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=doc_cols, extrasaction="ignore")
         w.writeheader()
@@ -368,7 +404,7 @@ def main() -> int:
             by_person[r["Name"]].append(r)
     people_cols = ["Name", "Newest filing", "Newest filing date", "Newest filing posted",
                    "Title from documents", "Title source", "Agency from documents",
-                   "Date confirmed", "Confirmed source", "Termination date", "Termination source"]
+                   "Date confirmed", "Confirmed source", "Appointed (month)", "Termination date", "Termination source"]
     with (OUT / "people.csv").open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=people_cols)
         w.writeheader()
@@ -383,6 +419,8 @@ def main() -> int:
                     row["Agency from documents"] = r.get("agency", "")
                 if r.get("confirmed_iso") and not row.get("Date confirmed"):
                     row["Date confirmed"], row["Confirmed source"] = r["confirmed_iso"], r["Type link"]
+                if r.get("appointed_month") and not row.get("Appointed (month)"):
+                    row["Appointed (month)"] = r["appointed_month"]
                 if r.get("terminated_iso") and not row.get("Termination date"):
                     row["Termination date"], row["Termination source"] = r["terminated_iso"], r["Type link"]
             w.writerow(row)
