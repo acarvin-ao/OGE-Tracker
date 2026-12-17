@@ -70,6 +70,9 @@ import pdfplumber
 
 DATA_DIR = Path("oge_data")
 CACHE_DIR = DATA_DIR / "parsed"
+# Documents received from OGE by request. The PDFs stay outside GitHub;
+# parse_requested.py writes these data files from them.
+REQUESTED_DIR = DATA_DIR / "requested"
 OUT_PATH = Path("docs/data/transactions.json")
 EVENTS_PATH = Path("docs/data/events.json")
 OVERRIDES_PATH = Path("ticker_overrides.csv")
@@ -915,6 +918,94 @@ def ensure_pdf(f: dict) -> Path | None:
     return Path(got) if got else None
 
 
+def _person_key(name: str) -> str:
+    return re.sub(r"[^a-z]", "", (name or "").lower())
+
+
+def _type_matches(doc_type: str, report_type: str, year: str) -> bool:
+    d, t = doc_type.lower(), report_type.lower()
+    if t == "278-t":
+        return d.startswith("278 transaction")
+    if "divestiture" in t:
+        cd = re.search(r"oge-\d{4}-\d+", t)
+        return "divestiture" in d and bool(cd) and cd.group(0) in d
+    for word in ("annual", "nominee", "termination", "new entrant", "candidate"):
+        if word in t:
+            return word in d and (word != "annual" or not year or year in d)
+    return False
+
+
+def attach_requested(pairs: list, transactions: list, matcher) -> int:
+    """Add documents received from OGE by request to their 'by request' filings.
+
+    Each received document is matched to the filing OGE lists as request-only
+    (same person, report type and posting date, which parse_requested.py
+    records). The filing is marked as received and its trades are added.
+    """
+    docs_path, tx_path = REQUESTED_DIR / "requested_documents.csv", REQUESTED_DIR / "requested_transactions.csv"
+    if not docs_path.exists():
+        return 0
+    with docs_path.open(newline="", encoding="utf-8") as fh:
+        docs = list(csv.DictReader(fh))
+    by_doc = {}
+    if tx_path.exists():
+        with tx_path.open(newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                by_doc.setdefault(r["doc_id"], []).append(r)
+    used, attached = set(), 0
+    for d in sorted(docs, key=lambda d: (d["person"], d.get("filer_signed") or "", d["file_name"])):
+        posted = (d.get("matches_oge_entry") or "").split(" | ")[0].strip()
+        cands = [(f, e) for f, e in pairs
+                 if _person_key(f.get("name")) == _person_key(d["person"])
+                 and _type_matches(e["doc_type"], d["report_type"], d.get("report_year", ""))
+                 and (not posted or e["posted"] == posted)]
+        if not cands:
+            print(f"  (received document not matched to a tracked filing: {d['person']}, {d['report_type']}, {d['file_name']})")
+            continue
+        # OGE sometimes lists several same-day reports as separate entries;
+        # give each received document its own entry while any are free.
+        f, e = next((c for c in cands if c[1]["id"] not in used), cands[-1])
+        used.add(e["id"])
+        attached += 1
+        e.update(needs_request=False, url="", received=d["received"], status="received from OGE by request")
+        e.setdefault("received_docs", []).append({"filed": d.get("filer_signed", ""), "received": d["received"]})
+        posted_d = date.fromisoformat(e["posted"]) if re.match(r"\d{4}-\d{2}-\d{2}$", e["posted"]) else None
+        for r in by_doc.get(d["doc_id"], []):
+            desc = r["description"]
+            ticker, company, conf = matcher.match(desc)
+            klass = asset_class(desc)
+            reasons = [c for c in (r.get("check") or "").split("; ") if c]
+            trade_date = r["date"] or None
+            if trade_date and posted_d and not (posted_d - timedelta(days=730) <= date.fromisoformat(trade_date) <= posted_d):
+                reasons.append(f"date outside the report's window (read as {trade_date})")
+            if ticker and conf < 0.95:
+                reasons.append("ticker matched approximately")
+            amin = int(r["amount_min"]) if r["amount_min"] else None
+            amax = int(r["amount_max"]) if r["amount_max"] else None
+            transactions.append({
+                "id": f"{e['id']}-r{d['doc_id'][:6]}-{r['row']}",
+                "filing": e["id"],
+                "person": f["person"],
+                "date": trade_date,
+                "posted": e["posted"],
+                "type": classify_type(r["type"]) or "unknown",
+                "asset": desc,
+                "ticker": ticker,
+                "company": company or desc,
+                "class": klass,
+                "amount_min": amin,
+                "amount_max": amax,
+                "review": reasons,
+                "check": "digital",
+                "page": None,
+                "row": int(r["row"]),
+                "received": d["received"],
+                "filed": d.get("filer_signed", ""),
+            })
+            e["rows"] += 1
+    return attached
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Parse downloaded OGE 278-T PDFs into docs/data/transactions.json")
     ap.add_argument("--reparse", action="store_true", help="ignore the cache and parse every PDF again")
@@ -934,8 +1025,14 @@ def main() -> int:
     # Reports first found in the last few days get a capture report by alert.
     recent_cutoff = (datetime.now() - timedelta(days=3)).strftime("%Y-%m-%d")
     capture_lines = []
+    pairs, id_seen = [], Counter()
     for f in sorted(filings, key=lambda r: (r["date"], r["person"])):
         filing_id = hashlib.sha1(f"{f['person']}|{f['date']}|{f['doc_type']}|{f['pdf_url'] or f['request_url']}".encode()).hexdigest()[:10]
+        # Identical request-only entries (same person, day and type) would
+        # otherwise share an id.
+        id_seen[filing_id] += 1
+        if id_seen[filing_id] > 1:
+            filing_id = f"{filing_id}-{id_seen[filing_id]}"
         entry = {
             "id": filing_id, "person": f["person"], "role": f["role"], "posted": f["date"],
             "doc_type": f["doc_type"], "is_278t": f["is_278t"] == "True",
@@ -943,6 +1040,7 @@ def main() -> int:
             "rows": 0, "ocr_pages": 0, "status": "not a transaction report",
         }
         out_filings.append(entry)
+        pairs.append((f, entry))
         if not entry["is_278t"]:
             continue
         pdf = ensure_pdf(f)
@@ -1029,6 +1127,10 @@ def main() -> int:
                 "page": r["page"],
                 "row": r["row"],
             })
+
+    received = attach_requested(pairs, transactions, matcher)
+    if received:
+        print(f"  {received} documents received from OGE by request added")
 
     # Amended or re-posted reports repeat trades from earlier ones. Keep each
     # trade once, from the most recently posted report that lists it.
