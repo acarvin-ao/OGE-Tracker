@@ -1,5 +1,5 @@
 {
- "ran_at": "2026-12-17T14:02:28+00:00",
+ "ran_at": "2026-12-17T18:50:18+00:00",
  "people": 2112,
  "documents_to_read": 812,
  "documents_read": 812,
@@ -13,7 +13,7 @@
   "other": 1
  },
  "ocr_used": 117,
- "titles_found": 767,
- "confirmed_dates_found": 262,
- "termination_dates_found": 59
+ "titles_found": 718,
+ "confirmed_dates_found": 469,
+ "termination_dates_found": 58
 }
