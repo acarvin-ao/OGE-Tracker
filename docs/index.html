@@ -380,6 +380,10 @@ function formatUpdated(stamp) {
   return `${parts.hour}:${parts.minute}${parts.dayPeriod.toLowerCase()} ET, ${parts.month} ${parts.day}, ${parts.year}`;
 }
 
+// Reports OGE lists as request-only that we have since received from OGE.
+// The documents themselves aren't posted, so there is nothing to link to.
+const receivedNote = (f) => `received from OGE on request ${fmtDate(f.received)}`;
+
 function renderRequests() {
   const people = DATA.people.map((p) => {
     const all = DATA.filings.filter((f) => f.person === p.name);
@@ -514,7 +518,7 @@ function renderFilings() {
     const low = f.capture !== null && f.capture < 98;
     return `<br><span class="when"${low ? ' style="color: var(--sell)"' : ""}>${read.toLocaleString()} of ${f.expected_rows.toLocaleString()} rows read${low ? " (incomplete)" : ""}${c.digital ? "" : ` · ${sure.toLocaleString()} cross-checked`}${c.disagreed ? ` · ${c.disagreed} to check` : ""}</span>`;
   };
-  $("filings").innerHTML = list.map((f) => `<li><strong>${esc(f.person)}</strong>, ${f.rows ? `${f.rows} transactions` : esc(f.status)}${capture(f)}<br><span class="when">Posted ${fmtDate(f.posted)}${f.url ? ` · <a href="${esc(f.url)}" target="_blank" rel="noopener">${f.needs_request ? "request from OGE" : "original PDF"}</a>` : ""}</span></li>`).join("") || `<li>No transaction reports yet.</li>`;
+  $("filings").innerHTML = list.map((f) => `<li><strong>${esc(f.person)}</strong>, ${f.rows ? `${f.rows} transaction${f.rows === 1 ? "" : "s"}` : esc(f.status)}${capture(f)}<br><span class="when">Posted ${fmtDate(f.posted)}${f.received ? ` · ${receivedNote(f)}` : f.url ? ` · <a href="${esc(f.url)}" target="_blank" rel="noopener">${f.needs_request ? "request from OGE" : "original PDF"}</a>` : ""}</span></li>`).join("") || `<li>No transaction reports yet.</li>`;
 }
 
 function txRows(rows, showPerson = true) {
@@ -523,7 +527,7 @@ function txRows(rows, showPerson = true) {
     const f = filings.get(t.filing);
     const cls = t.type === "buy" ? "b" : t.type === "sell" ? "s" : "x";
     const flag = t.review.length ? `<span class="flag" title="${esc(t.review.join("; "))}">check</span>` : "";
-    return `<tr><td>${fmtDate(t.date)}</td>${showPerson ? `<td>${esc(t.person)}</td>` : ""}<td class="${cls}">${t.type === "buy" ? "Buy" : t.type === "sell" ? "Sell" : t.type === "exchange" ? "Exchange" : "Unclear"}</td><td>${esc(t.company)}${t.ticker ? `<span class="ticker">${esc(t.ticker)}</span>` : ""}${t.company !== t.asset ? `<div class="ticker">${esc(t.asset)}</div>` : ""}<div class="ticker">${esc(t.sector)}${oversees(t.person, t.sector, t.ticker) ? `<span class="own-tag">their agency’s sector</span>` : ""}</div></td><td class="amt">${range(t)}</td><td>${f && f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">p. ${t.page}</a>` : ""}${flag}</td></tr>`;
+    return `<tr><td>${fmtDate(t.date)}</td>${showPerson ? `<td>${esc(t.person)}</td>` : ""}<td class="${cls}">${t.type === "buy" ? "Buy" : t.type === "sell" ? "Sell" : t.type === "exchange" ? "Exchange" : "Unclear"}</td><td>${esc(t.company)}${t.ticker ? `<span class="ticker">${esc(t.ticker)}</span>` : ""}${t.company !== t.asset ? `<div class="ticker">${esc(t.asset)}</div>` : ""}<div class="ticker">${esc(t.sector)}${oversees(t.person, t.sector, t.ticker) ? `<span class="own-tag">their agency’s sector</span>` : ""}</div></td><td class="amt">${range(t)}</td><td>${t.received ? `<span class="when" title="Filed ${esc(fmtDate(t.filed))}; ${esc(receivedNote(t))}">by request</span>` : f && f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">p. ${t.page}</a>` : ""}${flag}</td></tr>`;
   }).join("");
 }
 
@@ -589,7 +593,7 @@ function renderOfficials() {
     s.sectors = s.sectors.slice(0, 2);
     const latest = DATA.filings.filter((f) => f.person === p.name).sort((a, b) => b.posted.localeCompare(a.posted))[0];
     const filing = latest
-      ? `${latest.url ? `<a href="${esc(latest.url)}" target="_blank" rel="noopener">${fmtDate(latest.posted)}</a>` : fmtDate(latest.posted)}<span class="doc">${esc(latest.doc_type)}${latest.needs_request ? " (by request)" : ""}</span>`
+      ? `${latest.url ? `<a href="${esc(latest.url)}" target="_blank" rel="noopener">${fmtDate(latest.posted)}</a>` : fmtDate(latest.posted)}<span class="doc">${esc(latest.doc_type)}${latest.received ? " (received on request)" : latest.needs_request ? " (by request)" : ""}</span>`
       : `<span class="note">None found</span>`;
     const head = `<td><span class="nm">${esc(p.name)}</span><span class="rl">${esc(p.role)}${p.agency && !p.role.toLowerCase().includes(p.agency.toLowerCase()) ? ` · ${esc(p.agency)}` : ""}</span></td><td class="when-served">${serviceText(p)}</td>`;
     if (!s.n) return `<tr class="none" data-person="${esc(p.name)}">${head}<td colspan="5">No trades${filtersOn && DATA.transactions.some((t) => t.person === p.name) ? " matching the filters" : ""}</td><td>${filing}</td></tr>`;
@@ -759,7 +763,7 @@ function openPerson(name) {
     <h4>Transactions</h4><div class="scroll"><table class="tx"><thead><tr><th>Traded</th><th>Official</th><th>Direction</th><th>Asset</th><th>Amount</th><th>Source</th></tr></thead><tbody>${txRows([...rows].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 300))}</tbody></table></div>
     ${rows.length > 300 ? `<p class="note">Showing the newest 300. Choose this official in the Official filter to page through them all.</p>` : ""}`
     : `<p class="note">${filings.length ? "No trades match the current filters." : "OGE’s collection has no reports for this official yet. Acting officials and recent nominees often aren’t in it; their reports can be requested from their agency with OGE Form 201."}</p>`;
-  $("d-body").innerHTML += filings.length ? `<h4>Reports on file</h4><ul class="evlist">${filings.map((f) => `<li>${fmtDate(f.posted)}: ${esc(f.doc_type)}${f.rows ? `, ${f.rows} transactions` : ""}${f.url ? ` <a href="${esc(f.url)}" target="_blank" rel="noopener">${f.needs_request ? "request" : "PDF"}</a>` : ""}</li>`).join("")}</ul>` : "";
+  $("d-body").innerHTML += filings.length ? `<h4>Reports on file</h4><ul class="evlist">${filings.map((f) => `<li>${fmtDate(f.posted)}: ${esc(f.doc_type)}${f.rows ? `, ${f.rows} transaction${f.rows === 1 ? "" : "s"}` : ""}${f.received ? ` <span class="when">(${receivedNote(f)})</span>` : f.url ? ` <a href="${esc(f.url)}" target="_blank" rel="noopener">${f.needs_request ? "request" : "PDF"}</a>` : ""}</li>`).join("")}</ul>` : "";
   $("d-body").querySelectorAll("li[data-sector]").forEach((li) => li.addEventListener("click", () => openSector(li.dataset.sector, name)));
   $("d-body").querySelectorAll("tr[data-i]").forEach((tr) => tr.addEventListener("click", () => {
     const key = companies[+tr.dataset.i].key;
